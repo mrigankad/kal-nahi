@@ -30,7 +30,7 @@ npm test
 npm run build
 ```
 
-Then look at the screen you changed in Hindi and in English, on a phone 320 px wide and on a laptop.
+Then look at the screen you changed in Hindi, in English and in Tamil, which has the longest words, on a phone 320 px wide and on a laptop.
 
 ## Adding a test letter
 
@@ -42,3 +42,9 @@ Then look at the screen you changed in Hindi and in English, on a phone 320 px w
 ## Words on the screen
 
 Every sentence has a Hindi and an English version, side by side in the code. Write Hindi the way people say it, not the way a form says it. Keep both short.
+
+The other nine languages are in `words`, one file each. The English sentence is the key.
+
+- **A line sounds wrong?** Change it in `words/<language>.json`. This is the most useful help we can get, and you do not need to know any code.
+- **You added a sentence?** `node --env-file=.env.local scripts/translate-words.mjs` drafts the missing lines with Sarvam 105B. Read them, then run `node scripts/tidy-words.mjs`.
+- `npm test` fails if a language misses a sentence, changes a number or uses the wrong letters.

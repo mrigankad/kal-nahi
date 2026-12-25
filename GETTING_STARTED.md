@@ -40,7 +40,9 @@ A photo reads best when the whole page is in view and the light is even.
 
 **In the browser.** Phones only allow the camera and the microphone on a secure address, so use a deployed copy (step 5) and open it on the phone.
 
-**As an Android app.** You need Node 24, Java 21 and the Android SDK, platform 36.
+**The ready-made app.** Download the APK from the [latest release](https://github.com/mrigankad/kal-nahi/releases/latest). It uses the public copy at kal-nahi.vercel.app.
+
+**Your own Android build.** You need Node 24, Java 21 and the Android SDK, platform 36.
 
 ```bash
 npm run app -- https://your-server.example
@@ -51,7 +53,15 @@ The file is `android/app/build/outputs/apk/debug/app-debug.apk`. To test against
 
 ## 5. Put it online
 
-Any host that runs Next.js will do. On Vercel:
+Any host that runs Next.js will do.
+
+With Docker, on any computer or server:
+
+```bash
+docker run -p 3040:3040 -e SARVAM_API_KEY=your-key ghcr.io/mrigankad/kal-nahi
+```
+
+On Vercel:
 
 ```bash
 vercel link

@@ -4,9 +4,9 @@
 
 ### Answer the letter you keep putting off, today
 
-Take a photo of an official letter. Kal Nahi shows what it wants and by when,<br>asks you one question in Hindi or English, and gives you a reply ready to send.
+Take a photo of an official letter. Kal Nahi shows what it wants and by when,<br>asks you one question in your own language, and gives you a reply ready to send.
 
-**[Open the app](https://kal-nahi.vercel.app)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Watch the film](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@main/docs/media/kal-nahi-film.mp4)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Run it yourself](GETTING_STARTED.md)**
+**[Open the app](https://kal-nahi.vercel.app)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Get it for Android](https://github.com/mrigankad/kal-nahi/releases/latest)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Watch the film](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@main/docs/media/kal-nahi-film.mp4)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Run it yourself](GETTING_STARTED.md)**
 
 <a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@main/docs/media/kal-nahi-film.mp4"><img src="docs/media/hero.webp" alt="Letters pile up in a drawer, the days run out, and then Kal Nahi reads one, matches every fact and writes the reply. Click to watch the 72 second film with sound." width="100%"></a>
 
@@ -37,6 +37,16 @@ Made for the Sarvam Year-End Hackathon 2026, Stop Procrastinating track.
 </tr>
 </table>
 
+### In eleven languages
+
+<img src="docs/media/languages.webp" alt="The same app in Bengali, Tamil, Telugu, Malayalam and Gujarati" width="100%">
+
+हिन्दी · English · বাংলা · मराठी · తెలుగు · தமிழ் · ગુજરાતી · ಕನ್ನಡ · മലയാളം · ਪੰਜਾਬੀ · ଓଡ଼ିଆ
+
+Every screen, the question, the voice that reads it and your spoken answer work in all eleven. The reply goes out in the language of the letter, and the app tells you in yours what it says.
+
+### On a laptop
+
 <img src="docs/media/laptop.webp" alt="On a laptop the letter stays open beside the reply, with the lines that matter marked" width="100%">
 
 On a laptop, your letter stays open beside the reply and you can drop a file on the window. A tablet gets two columns, and a phone gets one.
@@ -60,11 +70,11 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 |---|---|
 | Document AI, Extract | The facts in the letter, and where each one is on the page |
 | Document AI, Parse | A second reading to check the first. Also reads the paper you attach |
-| Sarvam 105B | The simple explanation, and one sentence with what you added |
-| Prism | Kind of letter, warning signs, your yes or no, and whether each sentence is true |
-| Saaras | Your spoken answer |
-| Mayura | Your own words in the other language |
-| Bulbul | Reads the letter, the question and the reply aloud |
+| Sarvam 105B | The simple explanation, the same in your language, and one sentence with what you added |
+| Prism | Kind of letter, warning signs, your yes or no, whether each sentence is true, and whether a translation still means the same |
+| Saaras | Your spoken answer, in any of the eleven languages |
+| Mayura | Your own words, put into the language of the letter |
+| Bulbul | Reads the letter, the question and the reply aloud, in eleven languages |
 
 ## What else it does
 
@@ -72,11 +82,20 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 - **Warns about fakes:** a letter that asks for a PIN, an OTP or money today.
 - **Reminds you** before the last date, and again if nobody answers.
 - **Shows the reply in your language,** so you know what you are sending.
+- **Tells you when it leaves something out.** If a sentence with your words does not pass the checks, the app says so and you can add it yourself.
 - **Runs as an Android app,** with real notifications and the phone's own share menu.
 
 ## Try it
 
 **On the web.** Open [kal-nahi.vercel.app](https://kal-nahi.vercel.app) and choose **See a sample**. No account needed. The companies, people and numbers in the seven samples are made up.
+
+**On Android.** Download the APK from the [latest release](https://github.com/mrigankad/kal-nahi/releases/latest) and open it. Android asks you to allow the install, because the app is not from the Play Store.
+
+**With Docker.** The whole app in one container:
+
+```bash
+docker run -p 3040:3040 -e SARVAM_API_KEY=your-key ghcr.io/mrigankad/kal-nahi
+```
 
 **On your computer.** You need Node 22 or newer. The samples open without a key.
 
@@ -104,7 +123,8 @@ The test letters are made up, and the test photos were made to look like phone p
 ## Limits
 
 - It helps you answer a letter. It is not legal advice, and it does not say who is right.
-- Hindi and English only for now.
+- It reads letters written in Hindi or English. Your own language can be any of the eleven.
+- The sentences for the nine newer languages were drafted by machine and checked by code. Native readers have not gone through them yet. If a line sounds wrong, [tell us](https://github.com/mrigankad/kal-nahi/issues) or fix it in [`words`](words).
 - The public link reads a small number of new letters a day, because every reading costs money. The samples stay open.
 
 ## More
