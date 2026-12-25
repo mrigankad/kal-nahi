@@ -1,5 +1,5 @@
 import 'server-only';
-import { inScript, LANGS, type Lang } from './langs';
+import { inScript, keepsLimit, LANGS, type Lang } from './langs';
 import { datesIn, numbersIn } from './match';
 import { decide, translate, write } from './sarvam';
 
@@ -15,13 +15,12 @@ async function passed(lang: Lang, lines: string[], said: (string | undefined)[])
   const kept = said.map((x, i) => {
     const to = x?.trim();
     // The numbers were checked once already. They must come through untouched.
-    if (!to || !inScript(to, lang) || !same(numbersIn(lines[i]), numbersIn(to)) || !datesIn(lines[i]).every((d) => datesIn(to).includes(d)) || to.length > lines[i].length * 2.5 + 40) return null;
+    if (!to || !inScript(to, lang) || !same(numbersIn(lines[i]), numbersIn(to)) || !datesIn(lines[i]).every((d) => datesIn(to).includes(d)) || !keepsLimit(lines[i], to, lang) || to.length > lines[i].length * 2.5 + 40) return null;
     return to;
   });
   if (!kept.some(Boolean)) return kept;
-  const limit = (x: string) => /\bby \d|\bwithin \d|\bbefore \d/i.test(x);
   const keys = lines.map((_, i) => `line_${i + 1}`), at = (xs: unknown[]) => Object.fromEntries(keys.map((k, i) => [k, xs[i]]));
-  const checks = await decide({ english: at(lines), translated: at(kept) }, Object.fromEntries(keys.map((k, i) => [k, { type: 'noul' as const, instructions: `Does translated.${k} say the same thing as english.${k}, with nothing added or left out?${limit(lines[i]) ? ` english.${k} gives a last date. If translated.${k} says "on" that day instead of "by" that day, the answer is no.` : ''}` }]))).catch(() => null);
+  const checks = await decide({ english: at(lines), translated: at(kept) }, Object.fromEntries(keys.map((k) => [k, { type: 'noul' as const, instructions: `Does translated.${k} say the same thing as english.${k}, with nothing added or left out?` }]))).catch(() => null);
   return kept.map((x, i) => (x && (checks?.[keys[i]].noul ?? 0) >= 0.5 ? x : null));
 }
 

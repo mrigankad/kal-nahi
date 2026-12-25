@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { dayMonth, weekday } from '../lib/dates';
-import { guess, inScript, isMain, LANGS, type Lang } from '../lib/langs';
+import { guess, inScript, isMain, keepsLimit, LANGS, type Lang } from '../lib/langs';
 import { datesIn, numbersIn, strangers, type Facts } from '../lib/match';
 import { finder } from '../lib/words';
 import { collect } from '../scripts/words.mjs';
@@ -65,4 +65,10 @@ describe('a day said the way people say it', () => {
     expect(strangers('It comes on Monday.', said(x))).toEqual([]);
     expect(strangers('It comes on Friday.', said(x))).toContain('Friday');
   });
+});
+
+describe('a last date stays a last date', () => {
+  it('refuses "on 9 February" for "by 9 February"', () => expect(keepsLimit('Send it by 9 February.', '৯ ফেব্রুয়ারি জমা দিন।', 'bn')).toBe(false));
+  it('accepts "by"', () => expect(keepsLimit('Send it by 9 February.', '৯ ফেব্রুয়ারির মধ্যে জমা দিন।', 'bn')).toBe(true));
+  it('leaves other lines alone', () => expect(keepsLimit('The bank wants your papers', 'ব্যাংক কাগজ চায়', 'bn')).toBe(true));
 });

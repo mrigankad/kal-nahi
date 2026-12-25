@@ -21,3 +21,11 @@ export const guess = (wanted: readonly string[]): Lang => wanted.map((w) => w.sl
 export const isMain = (l: Lang): l is Main => l === 'hi' || l === 'en';
 /** Does this text use the letters of that language? */
 export const inScript = (text: string, l: Lang) => new RegExp(`[${LANGS[l].script}]`).test(text);
+
+/** The words for "by" or "within" a date. A deadline that lost them would read as "on that day". */
+const BY: Record<Exclude<Lang, Main>, RegExp> = {
+  bn: /মধ্যে|আগে|পর্যন্ত/, mr: /पर्यंत|आधी|पूर्वी|च्या आत/, te: /లోగా|లోపు|లోపల|నాటికి|ముందు|కల్లా/, ta: /க்குள்|ுக்குள்|முன்/, gu: /સુધી|પહેલા|અંદર/,
+  kn: /ೊಳಗೆ|ಒಳಗೆ|ಮೊದಲು|ವೇಳೆಗೆ/, ml: /മുമ്പ|മുൻപ|നകം|ക്കകം|ുള്ളിൽ/, pa: /ਤੱਕ|ਤਕ|ਪਹਿਲਾਂ|ਅੰਦਰ/, or: /ସୁଦ୍ଧା|ପୂର୍ବରୁ|ଭିତରେ|ମଧ୍ୟରେ/,
+};
+/** True when the English gives a last date or a number of days, and the translation still says so. Lines with no limit always pass. */
+export const keepsLimit = (en: string, to: string, l: Lang) => isMain(l) || !/\b(?:by|before|within)\s+(?:the\s+)?\d/i.test(en) || BY[l].test(to);
