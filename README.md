@@ -125,7 +125,7 @@ The test letters are made up, and the test photos were made to look like phone p
 - It helps you answer a letter. It is not legal advice, and it does not say who is right.
 - It reads letters written in Hindi or English. Your own language can be any of the eleven.
 - The sentences for the nine newer languages were drafted by machine and checked by code. Native readers have not gone through them yet. If a line sounds wrong, [tell us](https://github.com/mrigankad/kal-nahi/issues) or fix it in [`words`](words).
-- The public link reads a small number of new letters a day, because every reading costs money. The samples stay open.
+- On the public link and in the Android app, the seven samples are open to everyone. Reading your own letters there is not switched on yet. It works today when you run the app yourself with a Sarvam key.
 
 ## More
 
