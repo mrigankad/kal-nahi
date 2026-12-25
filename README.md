@@ -6,9 +6,9 @@
 
 Take a photo of an official letter. Kal Nahi shows what it wants and by when,<br>asks you one question in your own language, and gives you a reply ready to send.
 
-**[Open the app](https://kal-nahi.vercel.app)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Get it for Android](https://github.com/mrigankad/kal-nahi/releases/latest)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Watch the film](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@main/docs/media/kal-nahi-film.mp4)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Run it yourself](GETTING_STARTED.md)**
+**[Open the app](https://kal-nahi.vercel.app)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Get it for Android](https://github.com/mrigankad/kal-nahi/releases/latest)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Watch the film](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.1.0/docs/media/kal-nahi-film.mp4)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Run it yourself](GETTING_STARTED.md)**
 
-<a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@main/docs/media/kal-nahi-film.mp4"><img src="docs/media/hero.webp" alt="Letters pile up in a drawer, the days run out, and then Kal Nahi reads one, matches every fact and writes the reply. Click to watch the 72 second film with sound." width="100%"></a>
+<a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.1.0/docs/media/kal-nahi-film.mp4"><img src="docs/media/hero.webp" alt="Letters pile up in a drawer, the days run out, and then Kal Nahi reads one, matches every fact and writes the reply. Click to watch the 72 second film with sound." width="100%"></a>
 
 <sub>Click for the full film, 72 seconds, with sound</sub>
 
