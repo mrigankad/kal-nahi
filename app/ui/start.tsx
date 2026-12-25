@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import type { Both, Info, Lang } from '@/lib/types';
+import type { Both, Info } from '@/lib/types';
 import * as I from './icons';
 import { Logo, Opening } from './logo';
-import { useT } from './parts';
+import { LangList, useT } from './parts';
 
 type Kind = Info['kind'];
 const KINDS: { kind: Kind; name: Both; eg: Both; art: string; sample: string }[] = [
@@ -42,7 +42,7 @@ const Spoken = ({ text, from }: { text: string; from: number }) => <>{text.split
 
 /** The short tour on the first visit: language, what it does, and the letter you have in mind. */
 export function Start({ done, first = false }: { done: (then: string) => void; first?: boolean }) {
-  const { t, lang, setLang } = useT();
+  const { t, lang } = useT();
   const [step, setStep] = useState(0);
   const [kind, setKind] = useState<Kind | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
@@ -86,7 +86,7 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
 
       <div className="scene" key={`a${step}`} aria-hidden="true">
         {step === 0 && <Film name="drawer" wait={opening ? 1250 : 0} />}
-        {step === 1 && <Film key={lang} name={`scan-${lang}`} />}
+        {step === 1 && <Film key={lang} name={lang === 'hi' ? 'scan-hi' : 'scan-en'} />}
         {step === 2 && <Film name="voice" loop />}
         {step === LAST && <Film name="ready" />}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,7 +94,7 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
         {step === 1 && (
           <div className="float a card">
             <span className="small soft">{t('बुधवार तक का समय है', 'You have until Wednesday')}</span>
-            <span className="row" style={{ justifyContent: 'space-between' }}><b className="b" style={{ fontSize: 21, lineHeight: '28px' }}>{t('6 जनवरी', '6 January')}</b><b className="b small vio">{t('12 दिन बाकी', '12 days left')}</b></span>
+            <span className="row until"><b className="b" style={{ fontSize: 21, lineHeight: '28px' }}>{t('6 जनवरी', '6 January')}</b><b className="b small vio">{t('12 दिन बाकी', '12 days left')}</b></span>
             <span className="bars" style={{ height: 16, marginTop: 6 }}>{Array.from({ length: 21 }, (_, i) => <i key={i} className={i < 9 ? 'gone' : ''} style={{ animationDelay: `${2.5 + i * 0.03}s` }} />)}</span>
           </div>
         )}
@@ -111,9 +111,7 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
         <p className="soft">{words[step].note}</p>
         {step === 0 && (
           <div className="langs" role="group" aria-label={t('भाषा', 'Language')}>
-            {([['hi', 'हिन्दी', 'नमस्ते'], ['en', 'English', 'Hello']] as [Lang, string, string][]).map(([l, name, hello]) => (
-              <button key={l} lang={l} className={`tile ${lang === l ? 'on' : ''}`} aria-pressed={lang === l} onClick={() => setLang(l)}><span><b className="b">{name}</b><br /><span className="small soft">{hello}</span></span>{lang === l && <span className="tick"><I.Check n={14} /></span>}</button>
-            ))}
+            <LangList />
           </div>
         )}
         {step === 3 && (

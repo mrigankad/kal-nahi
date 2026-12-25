@@ -1,24 +1,37 @@
 'use client';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { addDays, daysBetween, monthYear, today, weekdayShort } from '@/lib/dates';
 import { useSpeak } from '@/lib/client';
-import type { Both, Box, Lang, Letter } from '@/lib/types';
+import { LANGS, type Lang } from '@/lib/langs';
+import type { Both, Box, Letter } from '@/lib/types';
 import * as I from './icons';
 
-export const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: 'hi', setLang: () => {} });
-/** t('हिन्दी', 'English') or t({ hi, en }) */
+export type Say = (en: string, wanted?: boolean) => string;
+export const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void; say: Say; prepare: (lines: string[]) => Promise<void> }>({ lang: 'hi', setLang: () => {}, say: (en) => en, prepare: async () => {} });
+/** t('हिन्दी', 'English') or t({ hi, en }). The other languages are found by the English sentence. */
 export function useT() {
-  const { lang, setLang } = useContext(LangCtx);
-  const t = (a: string | Both, b?: string) => (typeof a === 'string' ? (lang === 'hi' ? a : b!) : a[lang]);
-  return { t, lang, setLang };
+  const { lang, setLang, say, prepare } = useContext(LangCtx);
+  const t = (a: string | Both, b?: string) => {
+    const [hi, en] = typeof a === 'string' ? [a, b!] : [a.hi, a.en];
+    return lang === 'hi' ? hi : lang === 'en' ? en : say(en, typeof a !== 'string');
+  };
+  return { t, lang, setLang, prepare };
+}
+
+export function LangList({ done }: { done?: () => void }) {
+  const { lang, setLang } = useT();
+  return <>{(Object.keys(LANGS) as Lang[]).map((l) => <button key={l} lang={l} className={`choice lang ${lang === l ? 'on' : ''}`} aria-pressed={lang === l} onClick={() => { setLang(l); done?.(); }}>{LANGS[l].name}</button>)}</>;
 }
 
 export function LangButton({ wide, white }: { wide?: boolean; white?: boolean }) {
-  const { t, lang, setLang } = useT();
+  const { t, lang } = useT();
+  const [open, setOpen] = useState(false);
   return (
-    <button className={wide ? 'pill' : 'round v'} style={white ? { background: '#fff' } : undefined} onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} aria-label={t('Switch to English', 'हिन्दी में देखें')} lang={lang === 'hi' ? 'en' : 'hi'}>
-      {wide ? t('English', 'हिन्दी') : t('EN', 'हि')}
-    </button>
+    <>
+      <button className={wide ? 'pill' : 'round v'} style={white ? { background: '#fff' } : undefined} onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={`${t('भाषा', 'Language')}: ${LANGS[lang].name}`}>{wide ? <><I.Globe />{LANGS[lang].name}</> : LANGS[lang].short}</button>
+      {open && createPortal(<Sheet title={t('अपनी भाषा चुनें', 'Choose your language')} close={() => setOpen(false)}><div className="langs"><LangList done={() => setOpen(false)} /></div></Sheet>, document.body)}
+    </>
   );
 }
 

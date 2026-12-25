@@ -9,6 +9,7 @@ export const Back = () => <S n={20} box={20}><path d="M16 10H4.5M9 5l-5 5 5 5" {
 export const Down = () => <S n={12} box={12}><path d="M2.5 4.5 6 8l3.5-3.5" {...line} strokeWidth={1.8} /></S>;
 export const Next = () => <S n={16} box={16}><path d="m6 3.5 4.5 4.500L6 12.500" {...line} /></S>;
 export const Check = ({ n = 18 }) => <S n={n} box={18}><path d="m3.5 9.500 3.700 3.700 7.300-8" {...line} strokeWidth={2.4} /></S>;
+export const Globe = () => <S n={18} box={18}><path d="M9 1.800a7.200 7.200 0 1 0 0 14.400A7.200 7.200 0 0 0 9 1.800ZM2 9h14M9 1.800c2 2 3 4.400 3 7.200s-1 5.200-3 7.200c-2-2-3-4.400-3-7.200s1-5.200 3-7.200Z" {...line} strokeWidth={1.7} /></S>;
 export const Cross = () => <S n={22} box={22}><path d="m5.500 5.500 11 11M16.500 5.500l-11 11" {...line} strokeWidth={2.4} /></S>;
 export const Plus = () => <S n={18} box={18}><circle cx="9" cy="9" r="8" fill="currentColor" /><path d="M9 5.600v6.800M5.600 9h6.800" stroke="var(--cut, #fff)" strokeWidth="1.8" strokeLinecap="round" /></S>;
 export const Home = () => <S><path fillRule="evenodd" clipRule="evenodd" fill="currentColor" d="M10.2 2.900a3 3 0 0 1 3.600 0l5.600 4.200A4 4 0 0 1 21 10.300V17a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-6.700a4 4 0 0 1 1.600-3.200zM12 14a1 1 0 0 0-1 1v2a1 1 0 1 0 2 0v-2a1 1 0 0 0-1-1" /></S>;

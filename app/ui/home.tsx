@@ -184,10 +184,10 @@ export function All({ letters, go, open, remove }: { letters: Letter[]; go: Go; 
           <div className="col" style={{ position: 'relative', height: '100%', padding: 18 }}>
             <p><b className="b num" style={{ fontSize: 38, lineHeight: '44px' }}>{waiting.length}</b> <b className="h2">{t('बाकी', 'waiting')}</b></p>
             <p className="small soft">{t(`${closed.length} हो गईं`, `${closed.length} done`)}</p>
-            <p className="row small soft" style={{ marginTop: 'auto', gap: 6 }}><span className="vio" style={{ scale: '0.75' }}><I.Lock /></span>{t('इसी डिवाइस पर सेव है', 'Saved on this device')}</p>
+            <p className="row small soft" style={{ marginTop: 'auto', gap: 6, maxWidth: '58%' }}><span className="vio" style={{ scale: '0.75' }}><I.Lock /></span>{t('इसी डिवाइस पर सेव है', 'Saved on this device')}</p>
           </div>
         </section>
-        <div className="row" style={{ gap: 8 }}>
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <button className="pill" aria-pressed={!done} style={done ? undefined : { background: 'var(--violet)', color: '#fff' }} onClick={() => setDone(false)}>{t('पहले आख़िरी तारीख़', 'Soonest first')}</button>
           <button className="pill" aria-pressed={done} style={done ? { background: 'var(--violet)', color: '#fff' } : undefined} onClick={() => setDone(true)}>{t('हो गया', 'Done')}</button>
         </div>

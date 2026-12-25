@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import type { Answer, Info, Lang, Letter, Paper, Raw, Reply } from './types';
+import { inScript, type Lang } from './langs';
+import type { Answer, Info, Letter, Paper, Raw, Reply } from './types';
 
 // The website and its server share an address. The Android app is told where the server is when it is built.
 const API = process.env.NEXT_PUBLIC_API ?? '';
@@ -20,7 +21,9 @@ async function ask<T>(path: string, body: FormData | object): Promise<T> {
 
 export const readLetter = (file: Blob) => { const f = new FormData(); f.append('file', file, 'letter'); return ask<{ raw: Raw }>('/api/read', f).then((r) => r.raw); };
 export const explainLetter = (raw: Raw) => ask<{ info: Info }>('/api/explain', { raw }).then((r) => r.info);
-export const getReply = (l: Letter, answer: Answer, said: string) => ask<{ reply: Reply }>('/api/reply', { raw: l.raw, info: l.info, due: l.due, answer, said }).then((r) => r.reply);
+/** The screen's language is a hint for what the person said, when the letters fit it. Marathi and Hindi look alike. */
+export const getReply = (l: Letter, answer: Answer, said: string, lang: Lang) => ask<{ reply: Reply }>('/api/reply', { raw: l.raw, info: l.info, due: l.due, answer, said, spoken: said && lang !== 'en' && inScript(said, lang) ? lang : undefined }).then((r) => r.reply);
+export const sayLines = (lang: Lang, lines: string[]) => ask<{ lines: (string | null)[] }>('/api/say', { lang, lines }).then((r) => r.lines);
 export const understand = (question: string, names: string[], given: { audio: Blob } | { typed: string }) => {
   const f = new FormData();
   f.append('question', question);

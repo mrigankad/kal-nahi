@@ -15,7 +15,7 @@ function useStory({ letter: l }: Pick<LetterProps, 'letter'>) {
   const when = l.due.state !== 'known' ? t('चिट्ठी में आख़िरी तारीख़ नहीं लिखी है।', 'The letter gives no last date.')
     : left! < 0 ? t(`आख़िरी तारीख़ ${dayMonth(l.due.date, lang)} थी, वह निकल गई है।`, `The last date was ${dayMonth(l.due.date, lang)}. It has passed.`)
     : t(`आख़िरी तारीख़ ${dayMonth(l.due.date, lang)} है। ${left} दिन बाकी हैं।`, `The last date is ${dayMonth(l.due.date, lang)}. You have ${left} days.`);
-  return `${t(l.info.headline)}${lang === 'hi' ? '। ' : '. '}${t(l.info.todo)} ${when}`;
+  return `${t(l.info.headline)}${/[\u0900-\u0b7f]/.test(t(l.info.headline)) ? '। ' : '. '}${t(l.info.todo)} ${when}`;
 }
 
 export function Remind({ letter: l, close }: Pick<LetterProps, 'letter'> & { close: () => void }) {
@@ -63,8 +63,8 @@ export function Deadline({ letter: l, src, go, back, update }: LetterProps) {
         <div style={{ marginTop: -8 }}><h2 className="title">{t(info.headline)}</h2><p className="soft" style={{ fontSize: 16 }}>{t(info.todo)}</p></div>
         {due.state === 'known' ? (
           <section className="tint col" style={{ gap: 12 }}>
-            <div className="row" style={{ alignItems: 'end' }}>
-              <div className="grow"><p className="small soft">{left! < 0 ? t('आख़िरी तारीख़ थी', 'The last date was') : info.action === 'pay' ? t(`${weekday(due.date, lang)} तक भरें`, `Pay by ${weekday(due.date, lang)}`) : t(`${weekday(due.date, lang)} तक का समय है`, `You have until ${weekday(due.date, lang)}`)}</p><p className="b num" style={{ fontSize: 26, lineHeight: '34px' }}>{dayMonth(due.date, lang)}</p></div>
+            <div className="row until">
+              <div><p className="small soft">{left! < 0 ? t('आख़िरी तारीख़ थी', 'The last date was') : info.action === 'pay' ? t(`${weekday(due.date, lang)} तक भरें`, `Pay by ${weekday(due.date, lang)}`) : t(`${weekday(due.date, lang)} तक का समय है`, `You have until ${weekday(due.date, lang)}`)}</p><p className="b num" style={{ fontSize: 26, lineHeight: '34px' }}>{dayMonth(due.date, lang)}</p></div>
               <b className="b vio num">{left! < 0 ? t(`${-left!} दिन पहले निकली`, `${-left!} days ago`) : left === 0 ? t('आज ही', 'Today') : t(`${left} दिन बाकी`, left === 1 ? '1 day left' : `${left} days left`)}</b>
             </div>
             <div className="bars" aria-hidden="true">{Array.from({ length: span }, (_, i) => <i key={i} className={i < span - Math.max(0, left!) ? 'gone' : ''} />)}</div>
@@ -204,7 +204,7 @@ export function Warning({ letter: l, back, update }: LetterProps) {
         <Top title={t('रुककर देखें', 'Stop and check')} back={back} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <div className="art"><img className="whole" src="/art/hook.webp" alt="" /></div>
-        <div><h2 className="title">{t('अभी पैसे मत भेजिए', 'Do not send money yet')}</h2><p className="soft">{t(`इस चिट्ठी में ${n} निशान हैं। ये सबूत नहीं हैं।`, `This letter shows ${n} warning ${n === 1 ? 'sign' : 'signs'}. They are not proof.`)}</p></div>
+        <div><h2 className="title">{t('अभी पैसे मत भेजिए', 'Do not send money yet')}</h2><p className="soft">{n === 1 ? t('इस चिट्ठी में 1 निशान है। यह सबूत नहीं है।', 'This letter shows 1 warning sign. It is not proof.') : t(`इस चिट्ठी में ${n} निशान हैं। ये सबूत नहीं हैं।`, `This letter shows ${n} warning signs. They are not proof.`)}</p></div>
         <section className="card list">{l.info.signs.map((s) => <div key={s} className="row"><span className="round" style={{ background: 'var(--yellow)', color: 'var(--amber)', borderRadius: 14 }}>{SIGNS[s].icon}</span><span className="grow"><b className="b">{t(SIGNS[s].title)}</b><br /><span className="small soft">{t(SIGNS[s].note)}</span></span></div>)}</section>
         <p className="tint" style={{ borderRadius: 20 }}>{t('पूछने के लिए नंबर इस चिट्ठी से नहीं, अपने पुराने बिल या कार्ड से लें।', 'To ask, take the number from an old bill or your card, not from this letter.')}</p>
         {told && <p role="status" className="b vio">{t('संदेश कॉपी हो गया। अब उन्हें भेजें।', 'The message is copied. Now send it to them.')}</p>}

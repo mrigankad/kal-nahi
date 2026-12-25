@@ -16,7 +16,7 @@ import { byDue, Hear, isOpen, leftOf, nameOf, Sheet, Top, troubleText, useT } fr
 const SHAPE = [0.25, 0.42, 0.7, 0.5, 0.86, 1, 0.64, 0.9, 0.55, 0.74, 0.38, 0.25];
 
 export function Question({ letter: l, go, back, update }: LetterProps) {
-  const { t, lang } = useT();
+  const { t, lang, prepare } = useT();
   const [state, setState] = useState<'idle' | 'on' | 'think' | 'heard' | 'write'>('idle');
   const [level, setLevel] = useState(0);
   const [said, setSaid] = useState(l.said ?? '');
@@ -34,7 +34,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
     setState('think');
     setNote('');
     try {
-      const r = await understand(question, [l.raw.sender.value ?? '', lang === 'hi' ? l.info.item.hi : l.info.item.en], given);
+      const r = await understand(l.info.question.en, [l.raw.sender.value ?? '', lang === 'hi' ? l.info.item.hi : l.info.item.en], given);
       if (!alive.current) return;
       if (!r.said) { setState('idle'); return setNote(t('आवाज़ नहीं सुनाई दी। फिर बोलें या नीचे चुनें।', 'We could not hear you. Speak again or choose below.')); }
       setSaid(r.said);
@@ -87,7 +87,8 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
     setState('write');
     setNote('');
     try {
-      const reply = await getReply(l, a, words);
+      const reply = await getReply(l, a, words, lang);
+      await prepare([reply.meaning.en]);
       if (!alive.current) return;
       update({ answer: a, said: words, reply, status: 'ready' });
       go({ at: 'reply', id: l.id }, true);
@@ -113,7 +114,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
         </button>
         <div style={{ textAlign: 'center', minHeight: 88, width: '100%' }} role="status">
           {state === 'on' && <div className="wave" aria-hidden="true">{SHAPE.map((s, i) => <i key={i} style={{ height: 6 + s * 40 * Math.max(0.12, level) }} />)}</div>}
-          <p className="soft" style={{ fontSize: 14 }}>{state === 'on' ? t('सुन रहे हैं', 'Listening') : state === 'think' ? t('समझ रहे हैं', 'Understanding') : state === 'write' ? t('जवाब लिखकर जाँच रहे हैं', 'Writing and checking the reply') : state === 'heard' ? t('आपने कहा', 'You said') : t('दबाकर बोलें, हिंदी या English', 'Tap and speak, Hindi or English')}</p>
+          <p className="soft" style={{ fontSize: 14 }}>{state === 'on' ? t('सुन रहे हैं', 'Listening') : state === 'think' ? t('समझ रहे हैं', 'Understanding') : state === 'write' ? t('जवाब लिखकर जाँच रहे हैं', 'Writing and checking the reply') : state === 'heard' ? t('आपने कहा', 'You said') : t('दबाकर अपनी भाषा में बोलें', 'Tap and speak in your own language')}</p>
           {said && state !== 'on' && <p style={{ fontSize: 19, lineHeight: '29px', fontWeight: 500 }}>“{said}”</p>}
           {state === 'idle' && !note && <p className="small soft">{t('आवाज़ समझने के लिए Sarvam को जाती है।', 'Your voice goes to Sarvam to be understood.')}</p>}
           {note && <p style={{ color: 'var(--pink)' }}>{note}</p>}
@@ -178,9 +179,10 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
           </button>
         )}
         <section className="card col" style={{ gap: 6 }}>
-          <h2 style={{ fontSize: 16 }}>{lang === 'hi' ? 'इसमें क्या लिखा है' : 'What it says'}</h2>
+          <h2 style={{ fontSize: 16 }}>{t('इसमें क्या लिखा है', 'What it says')}</h2>
           <p className="soft">{t(reply.meaning)}</p>
           {l.said && reply.source === 'model' && <p className="small b" style={{ color: 'var(--deep)' }}>{t('इसमें आपकी कही बात भी हो सकती है। भेजने से पहले पढ़ लें।', 'It may include what you told us. Read it before you send it.')}</p>}
+          {reply.leftOut && <p className="small b" style={{ color: 'var(--deep)' }}>{t('आपकी कही कुछ बात इसमें नहीं आई। आप ख़ुद जोड़ सकते हैं।', 'Some of what you said is not in here. You can add it yourself.')}</p>}
         </section>
         <Hear text={t(reply.meaning)} />
         <button className="btn mid" onClick={() => { setText(reply.body); setSheet('edit'); }}><I.Pen />{t('बदलें', 'Change it')}</button>
@@ -216,7 +218,7 @@ export function Sent({ letter: l, letters, go, back, open }: LetterProps & { let
   const at = l.finishedAt ? new Date(l.finishedAt) : new Date();
   const left = leftOf(l);
   const nextLeft = next ? leftOf(next) : null;
-  const time = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN-u-nu-latn' : 'en-IN', { hour: 'numeric', minute: '2-digit' }).format(at);
+  const time = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' }).format(at);
   const check = l.due.state === 'known' && l.due.date >= today() ? addDays(l.due.date, 1) : addDays(today(), 7);
   return (
     <>
