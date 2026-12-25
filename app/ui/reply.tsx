@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { getReply, Trouble, understand } from '@/lib/client';
+import { hush, getReply, Trouble, understand } from '@/lib/client';
 import { addDays, dayMonth, today } from '@/lib/dates';
 import { factsFor } from '@/lib/facts';
 import { mark, strangers } from '@/lib/match';
@@ -50,6 +50,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
 
   const listen = async () => {
     setNote('');
+    hush();
     let stream: MediaStream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch { return setNote(t('माइक नहीं खुला। टाइप करें या नीचे चुनें।', 'The microphone did not open. Type or choose below.')); }
     const off = () => stream.getTracks().forEach((x) => x.stop());
@@ -102,7 +103,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
   return (
     <>
       <main className="screen" style={{ gap: 10 }}>
-        <Top title={t('एक सवाल', 'One question')} back={back} />
+        <Top title={t('एक सवाल', 'One question')} back={back} right={<Hear text={question} round tint />} />
         <h2 className="title big" style={{ padding: '6px 12px 0' }}>{question}</h2>
         <div className="ask">
         <button className={`orb ${state === 'on' || busy ? 'on' : ''}`} style={{ ['--level' as string]: level }} disabled={busy} onClick={() => (state === 'on' ? stop.current(true) : listen())} aria-label={state === 'on' ? t('बोलना पूरा हुआ', 'Finish speaking') : t('बोलकर जवाब दें', 'Answer by speaking')}>

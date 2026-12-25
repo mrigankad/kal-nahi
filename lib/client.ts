@@ -50,6 +50,8 @@ export async function preparePhoto(file: Blob): Promise<Blob> {
 }
 
 let playing: HTMLAudioElement | null = null;
+/** Stops anything being read aloud, so the microphone hears only the person. */
+export const hush = () => { playing?.pause(); playing?.dispatchEvent(new Event('ended')); playing = null; };
 const heard = new Map<string, string>();
 
 /** Reads text aloud. Tap again to stop. The same text is only paid for once per visit. */

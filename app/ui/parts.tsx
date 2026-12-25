@@ -33,12 +33,12 @@ export function Top({ title, back, right, white }: { title: string; back: () => 
   );
 }
 
-export function Hear({ text, round }: { text: string; round?: boolean }) {
+export function Hear({ text, round, tint }: { text: string; round?: boolean; tint?: boolean }) {
   const { t, lang } = useT();
   const { state, toggle } = useSpeak(lang);
   const icon = state === 'wait' ? <span className="spin" /> : state === 'on' ? <I.Stop /> : <I.Sound />;
   const label = state === 'on' || state === 'wait' ? t('रोकें', 'Stop') : t('हिंदी में सुनें', 'Listen');
-  if (round) return <button className="round w vio" onClick={() => toggle(text)} aria-label={label}>{icon}</button>;
+  if (round) return <button className={tint ? 'round v' : 'round w vio'} onClick={() => toggle(text)} aria-label={label}>{icon}</button>;
   return (
     <button className="tint row tap" style={{ minHeight: 60, padding: '10px 16px', borderRadius: 22 }} onClick={() => toggle(text)}>
       <span className="vio">{icon}</span>
