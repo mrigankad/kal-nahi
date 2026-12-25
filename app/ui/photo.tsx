@@ -90,9 +90,10 @@ export function Photo({ back, done, openSample, given, waiting }: { given?: () =
     setTrouble(null);
     try {
       if (file.size > 30_000_000) throw new Trouble('bad');
-      const ready = await preparePhoto(file);
-      setUrl(ready);
+      // The photo shows at once. Making it ready to send can take a few seconds on a slow phone.
+      setUrl(file);
       setStep('read');
+      const ready = await preparePhoto(file);
       const raw = await readLetter(ready);
       if (!alive.current) return;
       setStep('explain');
