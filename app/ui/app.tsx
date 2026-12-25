@@ -106,7 +106,7 @@ export function App() {
   if (ready) {
     if (view.at === 'home') screen = <Home letters={letters} go={go} open={open} openSample={openSample} />;
     else if (view.at === 'all') screen = <All letters={letters} go={go} open={open} remove={(id) => { remove(id); forget(); }} />;
-    else if (view.at === 'photo') screen = <Photo back={back} done={create} openSample={openSample} given={() => { const f = dropped.current; dropped.current = null; return f; }} />;
+    else if (view.at === 'photo') screen = <Photo back={back} done={create} openSample={openSample} waiting={() => !!dropped.current} given={() => { const f = dropped.current; dropped.current = null; return f; }} />;
     else if (view.at === 'start') screen = <Start done={finishTour} first={!localStorage.getItem(TOURED)} />;
     else if (letter) {
       const p = { letter, src, go, back, update: (x: Partial<Letter>) => update(letter.id, x) };

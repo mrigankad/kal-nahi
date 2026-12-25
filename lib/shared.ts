@@ -3,7 +3,7 @@ import { registerPlugin } from '@capacitor/core';
 import { onPhone } from './phone';
 
 type Given = { type?: string; data?: string };
-const Android = registerPlugin<{ take(): Promise<Given>; addListener(e: 'shared', f: () => void): Promise<{ remove(): Promise<void> }> }>('SharedLetter');
+const Android = registerPlugin<{ take(): Promise<Given | undefined>; addListener(e: 'shared', f: () => void): Promise<{ remove(): Promise<void> }> }>('SharedLetter');
 const OK = /^image\/|^application\/pdf$/;
 
 /** True while the page is opening because a letter was shared to it. */
@@ -13,7 +13,7 @@ export const sharing = () => new URLSearchParams(window.location.search).has('sh
 export function onShared(got: (f: File) => void): () => void {
   const give = (b: Blob) => { if (OK.test(b.type)) got(new File([b], 'letter', { type: b.type })); };
   if (onPhone()) {
-    const take = () => Android.take().then(async ({ type, data }) => { if (type && data) give(await (await fetch(`data:${type};base64,${data}`)).blob()); })
+    const take = () => Android.take().then(async (x) => { if (x?.type && x.data) give(await (await fetch(`data:${x.type};base64,${x.data}`)).blob()); })
       .catch(() => got(new File([], 'letter', { type: 'image/jpeg' }))); // Did not open. The camera screen says so.
     const on = Android.addListener('shared', take);
     void take();

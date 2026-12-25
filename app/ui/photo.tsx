@@ -78,11 +78,11 @@ export function useUrl() {
   return [url, (b: Blob | null) => setUrl(b && b.type !== 'application/pdf' ? URL.createObjectURL(b) : null)] as const;
 }
 
-export function Photo({ back, done, openSample, given }: { given?: () => File | null; back: () => void; done: (raw: Raw, info: Info, photo: Blob | null) => Promise<void>; openSample: (id: string) => void }) {
+export function Photo({ back, done, openSample, given, waiting }: { given?: () => File | null; waiting?: () => boolean; back: () => void; done: (raw: Raw, info: Info, photo: Blob | null) => Promise<void>; openSample: (id: string) => void }) {
   const { t } = useT();
   const alive = useRef(true);
   const [url, setUrl] = useUrl();
-  const [step, setStep] = useState<'camera' | 'read' | 'explain'>('camera');
+  const [step, setStep] = useState<'camera' | 'read' | 'explain'>(() => (waiting?.() ? 'read' : 'camera')); // With a letter in hand, the camera is never asked for.
   const [trouble, setTrouble] = useState<string | null>(null);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
 
