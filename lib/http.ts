@@ -1,31 +1,37 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
+import { getCache } from '@vercel/functions';
 import { SarvamError } from './sarvam';
 
-// A small brake on spending. It lives in memory, so it resets when the server restarts.
-const DAILY = Number(process.env.DAILY_LETTERS ?? 20);
-const PER_PERSON = Number(process.env.LETTERS_PER_PERSON ?? 6);
-let day = '';
-let used = new Map<string, number>();
+// A brake on spending. On Vercel the counts are shared between all servers. Anywhere else they live in memory.
+const LIMIT = {
+  letters: Number(process.env.DAILY_LETTERS ?? 20),
+  lettersEach: Number(process.env.LETTERS_PER_PERSON ?? 6),
+  calls: Number(process.env.DAILY_CALLS ?? 600),
+  callsEach: Number(process.env.CALLS_PER_HOUR ?? 60),
+};
+const HOUR = 3600;
 
-export function spendOneLetter(req: Request) {
-  const now = new Date().toISOString().slice(0, 10);
-  if (now !== day) { day = now; used = new Map(); }
-  const who = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local';
-  const total = [...used.values()].reduce((a, b) => a + b, 0);
-  if (total >= DAILY || (used.get(who) ?? 0) >= PER_PERSON) throw new SarvamError('limit');
-  used.set(who, (used.get(who) ?? 0) + 1);
+/** Adds one to a count and says whether it is still within the limit. */
+async function within(name: string, limit: number, seconds: number) {
+  const store = getCache({ namespace: 'kal-nahi-limits' });
+  const key = `${name}:${Math.floor(Date.now() / 1000 / seconds)}`;
+  const n = Number((await store.get(key)) ?? 0) + 1;
+  if (n > limit) return false;
+  await store.set(key, n, { ttl: seconds });
+  return true;
+}
+
+/** A person's address is only kept as a short code, and only until the count starts again. */
+const who = (req: Request) => createHash('sha256').update(`kal-nahi ${req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local'}`).digest('hex').slice(0, 16);
+
+export async function spendOneLetter(req: Request) {
+  if (!(await within(`letters:${who(req)}`, LIMIT.lettersEach, 24 * HOUR)) || !(await within('letters', LIMIT.letters, 24 * HOUR))) throw new SarvamError('limit');
 }
 
 // Questions, replies and voice cost little each, but a public link still needs a limit.
-let small = new Map<string, number>();
-let hour = -1;
-function countSmall(req: Request) {
-  const h = Math.floor(Date.now() / 3_600_000);
-  if (h !== hour) { hour = h; small = new Map(); }
-  const who = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local';
-  const n = (small.get(who) ?? 0) + 1;
-  small.set(who, n);
-  if (n > Number(process.env.CALLS_PER_HOUR ?? 150) || [...small.values()].reduce((a, b) => a + b, 0) > 1200) throw new SarvamError('limit');
+async function countCall(req: Request) {
+  if (!(await within(`calls:${who(req)}`, LIMIT.callsEach, HOUR)) || !(await within('calls', LIMIT.calls, 24 * HOUR))) throw new SarvamError('limit');
 }
 
 const STATUS = { key: 500, credit: 503, busy: 429, unreadable: 422, down: 502, bad: 400, limit: 429 } as const;
@@ -34,7 +40,7 @@ const STATUS = { key: 500, credit: 503, busy: 429, unreadable: 422, down: 502, b
 export function route(handler: (req: Request) => Promise<Response>) {
   return async (req: Request) => {
     try {
-      countSmall(req);
+      await countCall(req);
       return await handler(req);
     } catch (e) {
       const trouble = e instanceof SarvamError ? e.trouble : 'down';

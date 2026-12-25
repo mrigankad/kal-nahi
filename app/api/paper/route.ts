@@ -11,7 +11,7 @@ export const POST = route(async (req) => {
   const file = form.get('file');
   const item = String(form.get('item') ?? '').slice(0, 160);
   if (!(file instanceof Blob) || !TYPES[file.type] || file.size > 10_000_000 || !item) throw new SarvamError('bad', 'paper');
-  spendOneLetter(req);
+  await spendOneLetter(req);
   const page = await lines(file, TYPES[file.type]);
   const seen = lookAt(page, form.getAll('name').map(String).slice(0, 3));
   if (!seen.readable) return Response.json({ paper: { ...seen, right: false } });
