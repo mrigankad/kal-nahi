@@ -6,9 +6,9 @@
 
 Take a photo of an official letter. Kal Nahi shows what it wants and by when,<br>asks you one question in your own language, and gives you a reply ready to send.
 
-**[Open the app](https://kal-nahi.vercel.app)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Get it for Android](https://github.com/mrigankad/kal-nahi/releases/latest)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Watch the film](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.1.0/docs/media/kal-nahi-film.mp4)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Run it yourself](GETTING_STARTED.md)**
+**[Open the app](https://kal-nahi.vercel.app)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Get it for Android](https://github.com/mrigankad/kal-nahi/releases/latest)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Watch the film](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.2.0/docs/media/kal-nahi-film.mp4)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Run it yourself](GETTING_STARTED.md)**
 
-<a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.1.0/docs/media/kal-nahi-film.mp4"><img src="docs/media/hero.webp" alt="Letters pile up in a drawer, the days run out, and then Kal Nahi reads one, matches every fact and writes the reply. Click to watch the 72 second film with sound." width="100%"></a>
+<a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.2.0/docs/media/kal-nahi-film.mp4"><img src="docs/media/hero.webp" alt="Letters pile up in a drawer, the days run out, and then Kal Nahi reads one, matches every fact and writes the reply. Click to watch the 72 second film with sound." width="100%"></a>
 
 <sub>Click for the full film, 72 seconds, with sound</sub>
 
@@ -36,6 +36,12 @@ Made for the Sarvam Year-End Hackathon 2026, Stop Procrastinating track.
 <td valign="top"><b>When it is not sure</b><br>A smudge or two dates becomes a question. A fake gets a warning.</td>
 </tr>
 </table>
+
+### Already on your phone? Share it
+
+<a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.2.0/docs/media/kal-nahi-share.mp4"><img src="docs/media/share.webp" alt="A letter in Google Photos is shared to Kal Nahi, which reads it, shows the last date and the exact line, asks one question and writes the reply" width="380"></a>
+
+Press Share on a photo or PDF and choose Kal Nahi. This is the Android app reading a made-up letter from Google Photos. The waiting time is cut short. [Watch it with sound, 26 seconds](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.2.0/docs/media/kal-nahi-share.mp4).
 
 ### In eleven languages
 
@@ -84,7 +90,7 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 - **Shows the reply in your language,** so you know what you are sending.
 - **Tells you when it leaves something out.** If a sentence with your words does not pass the checks, the app says so and you can add it yourself.
 - **Runs as an Android app,** with real notifications and the phone's own share menu.
-- **Takes letters from other apps.** In Google Photos, WhatsApp or email, press Share and choose Kal Nahi. On Android this works when you add the web app to your home screen, and in the Android app from version 0.2.0.
+- **Takes letters from other apps.** In Google Photos, WhatsApp or email, press Share and choose Kal Nahi. This works in the Android app.
 
 ## Try it
 
@@ -132,7 +138,9 @@ The test letters are made up, and the test photos were made to look like phone p
 
 The app waits for you to photograph a letter. The agent goes and looks. It reads new mail, works out what each message wants, looks up public facts on the web, and asks you one short question on WhatsApp and on its own page at the same time. Then it shows you the finished reply. Nothing is sent until you say so.
 
-![The Agent page: a claim letter from an email, the last date, and a reply with the discharge summary attached, waiting for a yes](docs/media/agent.webp)
+<a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.2.0/docs/media/kal-nahi-agent.mp4"><img src="docs/media/agent-demo.webp" alt="Five practice emails: an advert is put away, a trick gets no reply, an address is looked up on the web, a dentist gets an answer, and an insurer's letter gets a last date" width="560"></a>
+
+[Watch it with sound, 36 seconds](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.2.0/docs/media/kal-nahi-agent.mp4).
 
 It is not on the public link, because it opens a mailbox. Try it with five made-up emails: [agent/README.md](agent/README.md). The practice mailbox has been tested from start to end. A real mailbox and a real WhatsApp number have not been tested yet.
 

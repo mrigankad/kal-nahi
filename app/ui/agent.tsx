@@ -103,7 +103,7 @@ function Work({ j, back, practice }: { j: Job; back: () => void; practice: boole
 }
 
 export function AgentScreen() {
-  const [s, setS] = useState<State | null>(null), [off, setOff] = useState(false), [open, setOpen] = useState<string | null>(null), [scan, setScan] = useState(false);
+  const [s, setS] = useState<State | null>(null), [off, setOff] = useState(false), [open, setOpen] = useState<string | null>(null), [held, setHeld] = useState<string | null>(null), [scan, setScan] = useState(false);
   useEffect(() => {
     const live = new EventSource('/api/agent/live');
     let again: ReturnType<typeof setTimeout>;
@@ -123,7 +123,11 @@ export function AgentScreen() {
   const job = jobs.find((j) => j.id === open);
   const first = groups[0][1][0] ?? groups[1][1][0] ?? jobs[0];
   const wide = typeof window !== 'undefined' && window.innerWidth >= 900;
-  const shown = job ?? (wide ? first : undefined);
+  // Once a message that needs you is on the screen it stays there until it is dealt with.
+  // Otherwise one that arrives while you read could move under your finger just as you press Send.
+  const auto = groups[0][1].find((j) => j.id === held) ?? first;
+  if (auto && auto.id !== held) setHeld(auto.id);
+  const shown = job ?? (wide ? auto : undefined);
   return (
     <div className="desk" lang="en">
       <header className="desk-head">
