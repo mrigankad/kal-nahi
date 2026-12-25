@@ -130,5 +130,5 @@ export async function makeReply(input: Input): Promise<Reply> {
   const say = (lang: Main) => [telling && extra ? '' : fixedLine(input, lang), extra?.[lang]].filter(Boolean).join(' ');
   const both = (lang: Main) => `${firstLine(input, lang)} ${say(lang)}`;
   const body = letterFrom(input, `${firstLine(input)}\n\n${say(from)}`);
-  return { subject: subjectFor(input), body, meaning: { hi: both('hi'), en: both('en') }, checked: factCount(body, factsFor(input)), source: extra ? 'model' : 'template', leftOut: found === 'lost' };
+  return { subject: subjectFor(input), body, meaning: { hi: both('hi'), en: both('en') }, checked: factCount(body, factsFor(input)), source: extra ? 'model' : 'template', leftOut: found === 'lost', extra };
 }

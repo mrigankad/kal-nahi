@@ -50,7 +50,7 @@ export type Due =
   | { state: 'ask'; why: AskWhy; options?: string[]; days?: number };
 
 export type Answer = 'yes' | 'no' | 'unsure';
-export type Reply = { subject: string; body: string; meaning: Both; checked: number; source: 'model' | 'template'; /** They added something, but no sentence passed the checks. */ leftOut?: boolean };
+export type Reply = { subject: string; body: string; meaning: Both; checked: number; source: 'model' | 'template'; /** They added something, but no sentence passed the checks. */ leftOut?: boolean; /** The sentence with what they added. */ extra?: Both | null; /** They edited the reply. */ changed?: boolean };
 
 /** What we saw on the paper the person wants to send with the reply. */
 export type Paper = { right: boolean; title: string | null; name: 'seen' | 'missing' | 'unknown'; whole: boolean; readable: boolean; sample?: string };

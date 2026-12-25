@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { hush, getReply, Trouble, understand } from '@/lib/client';
-import { addDays, dayMonth, today } from '@/lib/dates';
+import { addDays, dayMonth, fullDate, today } from '@/lib/dates';
 import { factsFor } from '@/lib/facts';
-import { mark, strangers } from '@/lib/match';
+import { mark, rupees, strangers } from '@/lib/match';
 import { paperFine } from '@/lib/paper';
+import { isMain } from '@/lib/langs';
 import { loadPaper } from '@/lib/store';
 import { onPhone, shareOut } from '@/lib/phone';
 import type { Answer, Letter } from '@/lib/types';
@@ -14,6 +15,27 @@ import { Remind } from './letter';
 import { byDue, Hear, isOpen, leftOf, nameOf, Sheet, Top, troubleText, useT } from './parts';
 
 const SHAPE = [0.25, 0.42, 0.7, 0.5, 0.86, 1, 0.64, 0.9, 0.55, 0.74, 0.38, 0.25];
+
+/** What the reply says, in the person's own language. Built from fixed sentences, so only what they added has to be translated. */
+function useMeaning({ raw, info, answer = 'yes', said, reply }: Letter): string {
+  const { t, lang } = useT();
+  if (!reply) return '';
+  const changed = reply.changed ? t('आपने जवाब बदला है। पहले उसमें यह लिखा था:', 'You changed this reply. Before that it said:') : '';
+  if (isMain(lang)) return [changed, reply.meaning[lang]].filter(Boolean).join(' ');
+  const day = raw.letterDate.value ? fullDate(raw.letterDate.value, lang) : '';
+  const item = t(info.item), telling = info.action === 'answer' && said;
+  return [
+    changed,
+    day ? t(`यह आपकी ${day} की चिट्ठी के बारे में है।`, `This is about your letter dated ${day}.`) : t('यह आपकी चिट्ठी के बारे में है।', 'This is about your letter.'),
+    raw.reference.value && t(`संख्या ${raw.reference.value}।`, `Reference ${raw.reference.value}.`),
+    raw.amount.value !== null && t(`रकम ${rupees(raw.amount.value)}।`, `Amount ${rupees(raw.amount.value)}.`),
+    telling ? said
+      : answer === 'yes' ? t(`आपने जो माँगा था, वह साथ में है: ${item}। कृपया इसे देखकर मेरे मामले को आगे बढ़ाएँ।`, `I have attached what you asked for: ${item}. Please check it and continue with my case.`)
+      : answer === 'no' ? t(`आपने जो माँगा था, वह अभी मेरे पास नहीं है: ${item}। कृपया बताएँ कि इसकी जगह क्या भेजूँ।`, `I do not have what you asked for yet: ${item}. Please tell me what I can send instead.`)
+      : t(`आपने यह माँगा है: ${item}। कृपया साफ़ बताएँ कि क्या चाहिए और कहाँ से मिलेगा।`, `You have asked for this: ${item}. Please tell me exactly what you need and who can give it to me.`),
+    !telling && reply.extra && t(reply.extra),
+  ].filter(Boolean).join(' ');
+}
 
 export function Question({ letter: l, go, back, update }: LetterProps) {
   const { t, lang, prepare } = useT();
@@ -88,7 +110,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
     setNote('');
     try {
       const reply = await getReply(l, a, words, lang);
-      await prepare([reply.meaning.en]);
+      await prepare(reply.extra ? [reply.extra.en] : []);
       if (!alive.current) return;
       update({ answer: a, said: words, reply, status: 'ready' });
       go({ at: 'reply', id: l.id }, true);
@@ -139,6 +161,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
 
 export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
   const { t, lang } = useT();
+  const meaning = useMeaning(l);
   const [sheet, setSheet] = useState<'send' | 'edit' | 'remind' | null>(null);
   const [text, setText] = useState(l.reply?.body ?? '');
   const [copied, setCopied] = useState(false);
@@ -180,11 +203,11 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
         )}
         <section className="card col" style={{ gap: 6 }}>
           <h2 style={{ fontSize: 16 }}>{t('इसमें क्या लिखा है', 'What it says')}</h2>
-          <p className="soft">{t(reply.meaning)}</p>
+          <p className="soft">{meaning}</p>
           {l.said && reply.source === 'model' && <p className="small b" style={{ color: 'var(--deep)' }}>{t('इसमें आपकी कही बात भी हो सकती है। भेजने से पहले पढ़ लें।', 'It may include what you told us. Read it before you send it.')}</p>}
           {reply.leftOut && <p className="small b" style={{ color: 'var(--deep)' }}>{t('आपकी कही कुछ बात इसमें नहीं आई। आप ख़ुद जोड़ सकते हैं।', 'Some of what you said is not in here. You can add it yourself.')}</p>}
         </section>
-        <Hear text={t(reply.meaning)} />
+        <Hear text={meaning} />
         <button className="btn mid" onClick={() => { setText(reply.body); setSheet('edit'); }}><I.Pen />{t('बदलें', 'Change it')}</button>
       </main>
       <div className="acts"><button className="btn" onClick={() => setSheet('remind')}><I.Bell />{t('याद दिलाएँ', 'Remind me')}</button><button className="btn main" onClick={() => setSheet('send')}><I.Send />{t('अभी भेजें', 'Send it now')}</button></div>
@@ -193,7 +216,7 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
         <Sheet title={t('जवाब बदलें', 'Change the reply')} close={() => setSheet(null)}>
           <textarea className="field" rows={11} value={text} onChange={(e) => setText(e.target.value)} style={{ fontSize: 16, lineHeight: '24px' }} aria-label={t('जवाब', 'Reply')} />
           {odd.length > 0 && <p className="warnbox">{t(`यह चिट्ठी में नहीं मिला: ${odd.join(', ')}। एक बार देख लें।`, `Not found in the letter: ${odd.join(', ')}. Please check it.`)}</p>}
-          <button className="btn main" style={{ flex: 'none' }} disabled={!text.trim()} onClick={() => { const same = text === reply.body; update({ reply: { ...reply, body: text, checked: mark(text, facts).filter((m) => m.fact).length, meaning: same ? reply.meaning : { hi: `आपने जवाब बदला है। ${reply.meaning.hi}`, en: `You changed this reply. ${reply.meaning.en}` } } }); setSheet(null); }}><I.Check />{t('सेव करें', 'Save')}</button>
+          <button className="btn main" style={{ flex: 'none' }} disabled={!text.trim()} onClick={() => { const same = text === reply.body; update({ reply: { ...reply, body: text, checked: mark(text, facts).filter((m) => m.fact).length, changed: reply.changed || !same } }); setSheet(null); }}><I.Check />{t('सेव करें', 'Save')}</button>
         </Sheet>
       )}
       {sheet === 'send' && (
