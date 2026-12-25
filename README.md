@@ -1,88 +1,117 @@
-<img src="public/brand/kal-nahi-hindi.svg" alt="कल नहीं" height="72">
+<div align="center">
 
-# Kal Nahi, "not tomorrow"
+<img src="public/brand/kal-nahi-hindi.svg" alt="कल नहीं" height="84">
 
-Take a photo of the official letter you have been putting off. Kal Nahi shows what it wants and by when, points to the exact line, asks one question in Hindi or English, and gives you a reply ready to send.
+### Answer the letter you keep putting off, today
+
+Take a photo of an official letter. Kal Nahi shows what it wants and by when,<br>asks you one question in Hindi or English, and gives you a reply ready to send.
+
+**[Open the app](https://kal-nahi.vercel.app)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Watch the film](https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@main/docs/media/kal-nahi-film.mp4)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Run it yourself](GETTING_STARTED.md)**
+
+<a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@main/docs/media/kal-nahi-film.mp4"><img src="docs/media/hero.webp" alt="Letters pile up in a drawer, the days run out, and then Kal Nahi reads one, matches every fact and writes the reply. Click to watch the 72 second film with sound." width="100%"></a>
+
+<sub>Click for the full film, 72 seconds, with sound</sub>
+
+</div>
+
+## Why
+
+*Kal karti hoon.* I will do it tomorrow. "Kal nahi" means "not tomorrow".
+
+An insurer wants one more paper. The bank wants your KYC. The letter is hard to read, so it goes in a drawer, and the last date passes there. The hard part is starting, so Kal Nahi does the starting: it tells you what the letter wants, and the reply is already written.
 
 Made for the Sarvam Year-End Hackathon 2026, Stop Procrastinating track.
 
-## What it does
+## See it work
 
-1. **Reads the letter.** A photo or a PDF, in Hindi or English.
-2. **Shows the last date** and how it was counted, with the line marked on your own letter.
-3. **Asks when it is not sure.** A smudged number, two dates or no date becomes a question and never a guess.
-4. **Asks one question.** Speak, type or tap.
-5. **Writes the reply** and shows it in your language, so you know what you are sending.
-6. **Checks the paper** you want to send with it: the right one, your name, the whole page.
-7. **You send it** from your own email or phone. Nothing is sent for you.
+<table>
+<tr>
+<td width="33%"><img src="docs/media/tour.webp" alt="The first visit: choose a language, see what the app does, say what kind of letter you have"></td>
+<td width="33%"><img src="docs/media/reply.webp" alt="A health claim letter goes from what it wants, to the line it came from, to one question, to a reply marked as sent"></td>
+<td width="33%"><img src="docs/media/careful.webp" alt="A smudged number becomes a question, two dates become a choice, and a letter asking for money gets a warning"></td>
+</tr>
+<tr>
+<td valign="top"><b>The first visit</b><br>Your language, what the app does, and the letter you have.</td>
+<td valign="top"><b>Letter to reply</b><br>What they want, the exact line, one question, and the reply.</td>
+<td valign="top"><b>When it is not sure</b><br>A smudge or two dates becomes a question. A fake gets a warning.</td>
+</tr>
+</table>
 
-Letters that ask for a PIN, an OTP or money today get a warning.
+<img src="docs/media/laptop.webp" alt="On a laptop the letter stays open beside the reply, with the lines that matter marked" width="100%">
 
-## Try it
+On a laptop, your letter stays open beside the reply and you can drop a file on the window. A tablet gets two columns, and a phone gets one.
 
-You need Node 22 or newer and a Sarvam API key.
+## How it works
 
-```bash
-npm install
-cp .env.example .env.local   # put your key in this file
-npm run dev                  # http://localhost:3040
-```
+<img src="docs/media/how.webp" alt="Six steps. You take a photo. Sarvam reads it twice. Plain code counts the last date. Sarvam asks one question. Code checks every fact in the reply. You send it." width="100%">
 
-Seven sample letters open without using any credit, because they were read once and saved. All companies, people and numbers in them are made up.
+### What the code decides, not the model
 
-It opens with a short tour: your language, what the app does, and the kind of letter you have. The layout changes with the screen: one column on a phone, a slim menu and two columns on a tablet, and on a laptop your letter stays open beside the reply. On a laptop you can also drop a file on the window.
+A wrong date can cost someone their claim. So these parts are plain code, with tests:
 
-## The Android app
+- **The last date** is counted in code. Any limit under 10 days is always confirmed with you.
+- **The main sentences** of the reply (greeting, letter number, amount, request) are fixed.
+- **Every number, date and day** in the reply must be in the letter or in what you said. If a check fails, that sentence is left out.
+- **Nothing is sent for you.** You read the reply and send it from your own email or phone.
 
-The same screens, built into an app with Capacitor, plus things a browser cannot do well: a real notification for reminders, the phone's own share menu with your paper attached, and the back button.
-
-You need Node 24, Java 21 and the Android SDK (platform 36).
-
-```bash
-npm run app -- https://your-server.example   # builds the screens and copies them into android/
-cd android && ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
-```
-
-The app talks to your own Kal Nahi server, which holds the Sarvam key. The key is never in the app. To test against your computer, use `http://localhost:3040` as the address and run `adb reverse tcp:3040 tcp:3040`.
-
-## How Sarvam is used
+### How Sarvam is used
 
 | Part | Used for |
 |---|---|
 | Document AI, Extract | The facts in the letter, and where each one is on the page |
-| Document AI, Parse | A second reading. A value counts only when both readings show it. Also reads the paper you attach |
+| Document AI, Parse | A second reading to check the first. Also reads the paper you attach |
 | Sarvam 105B | The simple explanation, and one sentence with what you added |
 | Prism | Kind of letter, warning signs, your yes or no, and whether each sentence is true |
 | Saaras | Your spoken answer |
 | Mayura | Your own words in the other language |
-| Bulbul | Reads the letter and the reply aloud |
+| Bulbul | Reads the letter, the question and the reply aloud |
 
-## What the code decides, not the model
+## What else it does
 
-- The last date is counted in code. Any limit under 10 days is always confirmed with you.
-- The greeting, letter number, amount and request are fixed sentences.
-- Every number, date and day in the reply must be in the letter or in what you said. If a check fails, the sentence is left out.
+- **Checks the paper you attach:** the right one, your name, the whole page.
+- **Warns about fakes:** a letter that asks for a PIN, an OTP or money today.
+- **Reminds you** before the last date, and again if nobody answers.
+- **Shows the reply in your language,** so you know what you are sending.
+- **Runs as an Android app,** with real notifications and the phone's own share menu.
+
+## Try it
+
+**On the web.** Open [kal-nahi.vercel.app](https://kal-nahi.vercel.app) and choose **See a sample**. No account needed. The companies, people and numbers in the seven samples are made up.
+
+**On your computer.** You need Node 22 or newer. The samples open without a key.
+
+```bash
+git clone https://github.com/mrigankad/kal-nahi.git
+cd kal-nahi
+npm install
+npm run dev        # http://localhost:3040
+```
+
+To read your own letters, add a Sarvam key. [Getting started](GETTING_STARTED.md) shows how, and how to build the Android app and put your own copy online.
 
 ## Your data
 
 - Letters and replies are saved in your browser, or inside the Android app. There is no account.
 - Photos go to Sarvam to be read and can stay there for 45 days. Voice and text also go to Sarvam. How long they stay depends on the data policy set in the Sarvam workspace.
-- Cover anything you do not want to share before you take the photo.
+- Cover anything private before you take the photo. The app reminds you.
 
-## The logo
+## How well it reads
 
-The first letter, क, is an envelope, and its flap is a tick: a letter that has been answered. Files are in `public/brand` and `public/icons`.
+`npm test` checks the date rules, the fact matching, and saved readings of 16 made-up letters against their right answers. They include Hindi letters, a smudged number, two dates, no date and fakes.
 
-## Checks
-
-```bash
-npm test
-```
-
-This tests the date rules, the fact matching and saved readings of 16 made-up letters against their right answers.
+The test letters are made up, and the test photos were made to look like phone photos. It has not been tried on a large set of real letters yet, so check the last date against the paper. The app shows you the line.
 
 ## Limits
 
 - It helps you answer a letter. It is not legal advice, and it does not say who is right.
 - Hindi and English only for now.
-- The public link reads a small number of new letters a day, because every reading costs money. Samples always work.
+- The public link reads a small number of new letters a day, because every reading costs money. The samples stay open.
+
+## More
+
+| | |
+|---|---|
+| [Getting started](GETTING_STARTED.md) | Set it up, add a key, build the Android app, put it online |
+| [Contributing](CONTRIBUTING.md) | Where things are, the safety rules, how to add a test letter |
+
+The logo: the first letter, क, is an envelope, and its flap is a tick. A letter that has been answered.
