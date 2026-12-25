@@ -1,0 +1,11 @@
+{
+  "source": "mail",
+  "from": {
+    "name": "Shoe Bazaar",
+    "address": "news@shoebazaar.example"
+  },
+  "subject": "Year end sale",
+  "text": "Up to 60% off on all shoes until Sunday. Shop now.",
+  "at": "2026-12-25T04:03:00.000Z",
+  "files": []
+}

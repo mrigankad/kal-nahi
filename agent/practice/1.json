@@ -1,0 +1,17 @@
+{
+  "source": "mail",
+  "from": {
+    "name": "Suraksha Health Insurance",
+    "address": "claims@suraksha.example"
+  },
+  "subject": "Your claim is on hold",
+  "text": "Dear Ananya Rao,\n\nPlease see the attached letter about your claim and reply to this email.\n\nClaims Department",
+  "at": "2026-12-25T04:01:00.000Z",
+  "files": [
+    {
+      "name": "claim-letter.png",
+      "type": "image/png",
+      "path": "claim-letter.png"
+    }
+  ]
+}

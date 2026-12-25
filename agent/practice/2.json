@@ -1,0 +1,11 @@
+{
+  "source": "mail",
+  "from": {
+    "name": "Smile Dental",
+    "address": "desk@smiledental.example"
+  },
+  "subject": "Your check-up",
+  "text": "Hello Ananya,\n\nYour yearly check-up is due. Would Monday 4 January at 11 AM or Tuesday 5 January at 4 PM suit you?\n\nSmile Dental",
+  "at": "2026-12-25T04:02:00.000Z",
+  "files": []
+}

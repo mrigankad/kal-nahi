@@ -99,6 +99,14 @@ export async function write<T>(system: string, user: string, shape: object, thin
   }
 }
 
+/** Sarvam 105B choosing the next step from a list of tools. Only its first choice is used, one step at a time. */
+export async function choose(messages: object[], tools: object[]): Promise<{ content: string; call: { id: string; type: 'function'; function: { name: string; arguments: string } } | null }> {
+  const r = await json('/v2/chat/completions', { model: 'sarvam-105b', reasoning_effort: 'low', temperature: 0.1, max_tokens: 2500, messages, tools, tool_choice: 'auto' }, 45_000);
+  const m = r.choices?.[0]?.message;
+  if (!m) throw new SarvamError('down', 'no answer');
+  return { content: String(m.content ?? ''), call: m.tool_calls?.[0] ?? null };
+}
+
 /** Saaras. Speech to text in the language that was spoken. */
 export async function hear(audio: Blob, name: string, names: string[] = []): Promise<{ transcript: string; language: string | null }> {
   const form = new FormData();

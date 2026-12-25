@@ -1,0 +1,11 @@
+{
+  "source": "mail",
+  "from": {
+    "name": "Priya, HR",
+    "address": "priya@office.example"
+  },
+  "subject": "Address for your passport letter",
+  "text": "Hi Ananya,\n\nI am posting your no-objection letter to the Regional Passport Office in Bengaluru. Can you send me its postal address?\n\nThanks,\nPriya",
+  "at": "2026-12-25T04:05:00.000Z",
+  "files": []
+}
