@@ -127,6 +127,14 @@ The test letters are made up, and the test photos were made to look like phone p
 - The sentences for the nine newer languages were drafted by machine and checked by code. Native readers have not gone through them yet. If a line sounds wrong, [tell us](https://github.com/mrigankad/kal-nahi/issues) or fix it in [`words`](words).
 - On the public link and in the Android app, the seven samples are open to everyone. Reading your own letters there is not switched on yet. It works today when you run the app yourself with a Sarvam key.
 
+## The agent, on your own computer
+
+The app waits for you to photograph a letter. The agent goes and looks. It reads new mail, works out what each message wants, looks up public facts on the web, and asks you one short question on WhatsApp and on its own page at the same time. Then it shows you the finished reply. Nothing is sent until you say so.
+
+![The Agent page: a claim letter from an email, the last date, and a reply with the discharge summary attached, waiting for a yes](docs/media/agent.webp)
+
+It is not on the public link, because it opens a mailbox. Try it with five made-up emails: [agent/README.md](agent/README.md). The practice mailbox has been tested from start to end. A real mailbox and a real WhatsApp number have not been tested yet.
+
 ## More
 
 | | |
