@@ -1,0 +1,128 @@
+'use client';
+import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
+import { decideDue } from '@/lib/deadline';
+import samples from '@/lib/samples.json';
+import { saveImage, useImage, useLetters } from '@/lib/store';
+import type { Info, Lang, Letter, Raw } from '@/lib/types';
+import { All, Home, Side } from './home';
+import { Question, ReplyScreen, Sent } from './reply';
+import { Deadline, Line, SetDate, Warning } from './letter';
+import { PaperScreen } from './paper';
+import { Beside } from './beside';
+import { Start } from './start';
+import { Photo } from './photo';
+import { onBackButton, onPhone, onReminder } from '@/lib/phone';
+import { isOpen, LangCtx } from './parts';
+
+export type View = { at: 'home' | 'all' | 'photo' | 'start' } | { at: 'letter' | 'line' | 'date' | 'question' | 'reply' | 'paper' | 'sent'; id: string };
+export type Go = (v: View, replace?: boolean) => void;
+
+const TOURED = 'kal-nahi:start';
+const fromHash = (): View => {
+  const [at, id] = window.location.hash.slice(1).split('/');
+  if (id && ['letter', 'line', 'date', 'question', 'reply', 'paper', 'sent'].includes(at)) return { at, id } as View;
+  return { at: at === 'all' || at === 'photo' || at === 'start' ? at : 'home' };
+};
+
+export function App() {
+  const { letters, ready, add, update, remove } = useLetters();
+  const [view, setView] = useState<View>({ at: 'home' });
+  const [lang, setLangState] = useState<Lang>('hi');
+
+  useEffect(() => {
+    if (localStorage.getItem('kal-nahi:lang') === 'en') setLangState('en');
+    const sync = () => { setView(fromHash()); window.scrollTo(0, 0); };
+    sync();
+    // The first visit starts with the short tour. A link to a screen skips it.
+    if (!window.location.hash && !localStorage.getItem(TOURED)) setView({ at: 'start' });
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const setLang = (l: Lang) => { setLangState(l); try { localStorage.setItem('kal-nahi:lang', l); } catch { /* Not saved, still works. */ } };
+
+  // The phone's own back button moves between screens.
+  const go: Go = useCallback((v, replace) => {
+    const url = v.at === 'home' ? '#' : `#${v.at}${'id' in v ? `/${v.id}` : ''}`;
+    window.history[replace ? 'replaceState' : 'pushState']({ inside: true }, '', url);
+    setView(v);
+    window.scrollTo(0, 0);
+  }, []);
+  const back = useCallback(() => (window.history.state?.inside ? window.history.back() : go({ at: 'home' }, true)), [go]);
+
+  const open = useCallback((l: Letter, replace?: boolean) => go({ at: l.status === 'sent' ? 'sent' : 'letter', id: l.id }, replace), [go]);
+  const create = async (raw: Raw, info: Info, photo: Blob | null, sample?: string) => {
+    const id = sample ? `sample-${sample}` : crypto.randomUUID();
+    if (photo) await saveImage(id, photo);
+    const l: Letter = { id, addedAt: new Date().toISOString(), sample, hasImage: !!photo || !!sample, raw, info, due: decideDue(raw), status: 'new' };
+    add(l);
+    open(l, true);
+  };
+  const openSample = (id: string) => {
+    const s = samples.find((x) => x.id === id)!;
+    const l: Letter = { id: `sample-${id}`, addedAt: new Date().toISOString(), sample: id, hasImage: true, raw: s.raw as Raw, info: s.info as Info, due: decideDue(s.raw as Raw), status: 'new' };
+    add(l);
+    open(l);
+  };
+
+  // A file put down anywhere on the window opens as a new letter.
+  const at = useRef(view);
+  useEffect(() => { at.current = view; }, [view]);
+  useEffect(() => {
+    if (onPhone()) document.documentElement.classList.add('android');
+    const offBack = onBackButton(() => at.current.at === 'home' || at.current.at === 'start');
+    const offRing = onReminder((id) => { window.location.hash = `letter/${id}`; });
+    return () => { offBack(); offRing(); };
+  }, []);
+
+  const dropped = useRef<File | null>(null);
+  const [over, setOver] = useState(false);
+  const drop = (e: DragEvent) => {
+    e.preventDefault();
+    setOver(false);
+    const f = e.dataTransfer.files[0];
+    if (!f || !/^image\/|pdf$/.test(f.type) || view.at === 'photo') return;
+    dropped.current = f;
+    go({ at: 'photo' });
+  };
+  const finishTour = (then: 'home' | 'photo' | string) => {
+    try { localStorage.setItem(TOURED, '1'); } catch { /* It shows again next time. */ }
+    if (then === 'home' || then === 'photo') go({ at: then }, true); else openSample(then);
+  };
+
+  const letter = 'id' in view ? letters.find((l) => l.id === view.id) : undefined;
+  const src = useImage(letter);
+  useEffect(() => { if (ready && 'id' in view && !letter) go({ at: 'home' }, true); }, [ready, view, letter, go]);
+
+  let screen = null;
+  if (ready) {
+    if (view.at === 'home') screen = <Home letters={letters} go={go} open={open} openSample={openSample} />;
+    else if (view.at === 'all') screen = <All letters={letters} go={go} open={open} remove={remove} />;
+    else if (view.at === 'photo') screen = <Photo back={back} done={create} openSample={openSample} given={() => { const f = dropped.current; dropped.current = null; return f; }} />;
+    else if (view.at === 'start') screen = <Start done={finishTour} />;
+    else if (letter) {
+      const p = { letter, src, go, back, update: (x: Partial<Letter>) => update(letter.id, x) };
+      if (view.at === 'letter') screen = letter.info.suspicious ? <Warning {...p} /> : letter.due.state === 'ask' && letter.due.why !== 'none' ? <SetDate {...p} /> : <Deadline {...p} />;
+      if (view.at === 'line') screen = <Line {...p} />;
+      if (view.at === 'date') screen = <SetDate {...p} change />;
+      if (view.at === 'question') screen = <Question {...p} />;
+      if (view.at === 'reply') screen = <ReplyScreen {...p} />;
+      if (view.at === 'paper') screen = <PaperScreen {...p} />;
+      if (view.at === 'sent') screen = <Sent {...p} letters={letters} open={open} />;
+    }
+  }
+  const tour = view.at === 'start';
+  const pair = !!letter && !!src && !letter.info.suspicious && view.at !== 'sent';
+  return (
+    <LangCtx.Provider value={{ lang, setLang }}>
+      <div className={`shell ${tour ? 'tour' : pair ? 'pair' : ''}`} onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setOver(true); } }} onDragLeave={(e) => { if (!e.relatedTarget) setOver(false); }} onDrop={drop}>
+        {ready && !tour && <Side at={view.at} waiting={letters.filter(isOpen).length} go={go} />}
+        <div className="stage" key={`${view.at}${'id' in view ? view.id : ''}`}>{screen}</div>
+        {pair && <Beside letter={letter} src={src} />}
+        {over && <div className="dropping" aria-hidden="true"><span>{lang === 'hi' ? 'यहाँ छोड़ें' : 'Drop it here'}</span></div>}
+      </div>
+    </LangCtx.Provider>
+  );
+}
+
+export type LetterProps = { letter: Letter; src: string | null; go: Go; back: () => void; update: (x: Partial<Letter>) => void };
