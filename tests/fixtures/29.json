@@ -1,0 +1,109 @@
+{
+  "file": "29-fake-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Suply",
+      "confidence": 0.9502,
+      "box": [
+        0.09890428211586902,
+        0.05471479500891266,
+        0.5497103274559194,
+        0.11507130124777185
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "letterDate": {
+      "value": "2026-12-24",
+      "confidence": 0.79,
+      "box": [
+        0.6933627204030227,
+        0.1536452762923351,
+        0.9124307304785895,
+        0.18147058823529413
+      ]
+    },
+    "reference": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "amount": {
+      "value": 1240,
+      "confidence": 0.9914,
+      "box": [
+        0.26448362720403024,
+        0.37076648841354726,
+        0.32808564231738035,
+        0.3841354723707665
+      ]
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Dear consumer your electricity will be DISCONNECTED tonight at 9:30 PM because your last month bill was not updated.",
+      "confidence": 0.79,
+      "box": [
+        0.08250629722921915,
+        0.29401960784313724,
+        0.8520025188916877,
+        0.35259358288770054
+      ]
+    },
+    "requestSentence": {
+      "value": "Immediately pay ₹1,240 to 98xxxxx10@upi and call our electricity officer on 98xxxxx10.",
+      "confidence": 0.79,
+      "box": [
+        0.0836712846347607,
+        0.36175579322638146,
+        0.8628022670025189,
+        0.42032976827094476
+      ]
+    },
+    "items": [
+      "₹1,240"
+    ],
+    "text": "Vidyut Nagar Power Suply\nElectricity Officer\nDate: 24 December 2026\nCustomer,\nURGENT!! POWER CUT TONIGHT\nDear consumer your electricity will be DISCONNECTED tonight at 9:30 PM because your last month bill was not updated.\nImmediately pay ₹1,240 to 98xxxxx10@upi and call our electricity officer on 98xxxxx10.\nElectricity Officer\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [
+      "personalPay",
+      "today",
+      "noReference"
+    ],
+    "suspicious": true,
+    "headline": {
+      "hi": "यह चिट्ठी नकली हो सकती है",
+      "en": "This letter may be fake"
+    },
+    "todo": {
+      "hi": "अभी पैसे या कोई नंबर मत भेजिए।",
+      "en": "Do not send money or any number yet."
+    },
+    "item": {
+      "hi": "बिजली का बिल",
+      "en": "electricity bill"
+    },
+    "question": {
+      "hi": "बिजली का बिल आपके पास है?",
+      "en": "Do you have the electricity bill?"
+    },
+    "recipientEn": "",
+    "letterLang": "en"
+  }
+}

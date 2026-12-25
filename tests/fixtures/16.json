@@ -1,0 +1,126 @@
+{
+  "file": "16-hindi-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9485,
+      "box": [
+        0.181360201511335,
+        0.06194295900178253,
+        0.5913098236775819,
+        0.08288770053475936
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "सुनीता देवी",
+      "confidence": 0.9868,
+      "box": [
+        0.08505037783375315,
+        0.1964260249554367,
+        0.237367758186398,
+        0.2318270944741533
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-16",
+      "confidence": 0.79,
+      "box": [
+        0.7009193954659949,
+        0.14562388591800357,
+        0.9124307304785895,
+        0.1783511586452763
+      ]
+    },
+    "reference": {
+      "value": "VN-300-4471",
+      "confidence": 0.9866,
+      "box": [
+        0.23173803526448364,
+        0.15819964349376114,
+        0.3482367758186398,
+        0.16844919786096257
+      ]
+    },
+    "amount": {
+      "value": 2340,
+      "confidence": 0.9924,
+      "box": [
+        0.08700251889168766,
+        0.27975935828877,
+        0.9117380352644837,
+        0.5134670231729055
+      ]
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2026-12-31",
+        "confidence": 0.286,
+        "box": [
+          0.095088161209068,
+          0.28475935828877,
+          0.9036523929471033,
+          0.5084670231729055
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "अंतिम तिथि | 31 दिसंबर 2026",
+      "confidence": 0.79,
+      "box": [
+        0.08700251889168766,
+        0.27975935828877,
+        0.9117380352644837,
+        0.5134670231729055
+      ]
+    },
+    "requestSentence": {
+      "value": "कृपया अंतिम तिथि तक बिल जमा करें।",
+      "confidence": 0.9715,
+      "box": [
+        0.0840176322418136,
+        0.5221836007130125,
+        0.6993576826196474,
+        0.5566934046345811
+      ]
+    },
+    "items": [
+      "बिल"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nउपभोक्ता संख्या: VN-300-4471\nतारीख: 16 दिसंबर 2026\nप्रिय सुनीता देवी,\nनवंबर 2026 का बिजली बिल\nकुल यूनिट \n268 \nपिछला बकाया \n₹0 \nदेय राशि \n₹2,340 \nअंतिम तिथि \n31 दिसंबर 2026\nकृपया अंतिम तिथि तक बिल जमा करें। देर होने पर ₹50 अतिरिक्त लगेंगे।\nThis image contains a signature. It does not contain any text.\nउपभोक्ता सेवा\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बिजली विभाग ने आपका बिल ₹2,340 भेजा है",
+      "en": "The power company has sent your bill of ₹2,340"
+    },
+    "todo": {
+      "hi": "बिल जमा करना है।",
+      "en": "Pay the bill."
+    },
+    "item": {
+      "hi": "बिजली का बिल",
+      "en": "electricity bill"
+    },
+    "question": {
+      "hi": "बिजली का बिल आपके पास है?",
+      "en": "Do you have the electricity bill?"
+    },
+    "recipientEn": "Sunita Devi",
+    "letterLang": "hi"
+  }
+}

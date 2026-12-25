@@ -1,0 +1,836 @@
+[
+ {
+  "id": "01",
+  "raw": {
+   "sender": {
+    "value": "Suraksha Health Insurance",
+    "confidence": 0.9677,
+    "box": [
+     0.18261964735516373,
+     0.06194295900178253,
+     0.5843828715365239,
+     0.07887700534759358
+    ]
+   },
+   "senderEmail": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "recipient": {
+    "value": "Ananya Rao",
+    "confidence": 0.9877,
+    "box": [
+     0.1473551637279597,
+     0.20989304812834225,
+     0.26385390428211586,
+     0.22415329768270945
+    ]
+   },
+   "letterDate": {
+    "value": "2026-12-16",
+    "confidence": 0.79,
+    "box": [
+     0.6700629722921915,
+     0.15008021390374332,
+     0.9124307304785895,
+     0.17790552584670233
+    ]
+   },
+   "reference": {
+    "value": "CLM-2026-48213",
+    "confidence": 0.9845,
+    "box": [
+     0.1964735516372796,
+     0.15819964349376114,
+     0.3526448362720403,
+     0.16844919786096257
+    ]
+   },
+   "amount": {
+    "value": 64200,
+    "confidence": 0.9922,
+    "box": [
+     0.40554156171284633,
+     0.28921568627450983,
+     0.4804785894206549,
+     0.3025846702317291
+    ]
+   },
+   "days": {
+    "value": 21,
+    "confidence": 0.9953,
+    "box": [
+     0.2978589420654912,
+     0.36675579322638147,
+     0.3167506297229219,
+     0.3778966131907308
+    ]
+   },
+   "countFrom": "letter_date",
+   "replyDates": [],
+   "deadlineSentence": {
+    "value": "Please send it within 21 days of the date of this letter.",
+    "confidence": 0.9579,
+    "box": [
+     0.09760705289672544,
+     0.36675579322638147,
+     0.5988664987405542,
+     0.3810160427807487
+    ]
+   },
+   "requestSentence": {
+    "value": "We have not received the discharge summary.",
+    "confidence": 0.9656,
+    "box": [
+     0.09634760705289673,
+     0.32754010695187163,
+     0.533375314861461,
+     0.34180035650623886
+    ]
+   },
+   "items": [
+    "discharge summary"
+   ],
+   "text": "Suraksha Health Insurance\nClaims Department, 4th Floor, Neem Tower, Bengaluru\nClaim No.: CLM-2026-48213\nDate: 16 December 2026\nDear Ananya Rao,\nYour claim is on hold\nYour claim CLM-2026-48213 for ₹64,200 is on hold.\nWe have not received the discharge summary.\nPlease send it within 21 days of the date of this letter.\nIf we do not hear from you, the claim will be closed without payment.\nClaims Department\nSuraksha Health Insurance\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+   "kind": "health",
+   "action": "send",
+   "signs": [],
+   "suspicious": false,
+   "headline": {
+    "hi": "बीमा कंपनी ने आपका क्लेम रोक दिया है",
+    "en": "Your insurer has put your claim on hold"
+   },
+   "todo": {
+    "hi": "डिस्चार्ज समरी भेजनी है।",
+    "en": "Send the discharge summary."
+   },
+   "item": {
+    "hi": "डिस्चार्ज समरी",
+    "en": "discharge summary"
+   },
+   "question": {
+    "hi": "डिस्चार्ज समरी आपके पास है?",
+    "en": "Do you have the discharge summary?"
+   },
+   "recipientEn": "Ananya Rao",
+   "letterLang": "en"
+  }
+ },
+ {
+  "id": "11",
+  "raw": {
+   "sender": {
+    "value": "Vidyut Nagar Power Supply",
+    "confidence": 0.9521,
+    "box": [
+     0.181360201511335,
+     0.06194295900178253,
+     0.5913098236775819,
+     0.08288770053475936
+    ]
+   },
+   "senderEmail": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "recipient": {
+    "value": "Sunita Devi",
+    "confidence": 0.9868,
+    "box": [
+     0.14924433249370278,
+     0.20989304812834225,
+     0.25629722921914355,
+     0.22103386809269163
+    ]
+   },
+   "letterDate": {
+    "value": "2026-12-16",
+    "confidence": 0.79,
+    "box": [
+     0.6706926952141058,
+     0.14963458110516933,
+     0.9124307304785895,
+     0.17745989304812834
+    ]
+   },
+   "reference": {
+    "value": "VN-300-4471",
+    "confidence": 0.9868,
+    "box": [
+     0.2367758186397985,
+     0.15819964349376114,
+     0.353904282115869,
+     0.16844919786096257
+    ]
+   },
+   "amount": {
+    "value": 2340,
+    "confidence": 0.9932,
+    "box": [
+     0.08699622166246851,
+     0.280650623885918,
+     0.9123740554156171,
+     0.5139126559714795
+    ]
+   },
+   "days": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "countFrom": null,
+   "replyDates": [
+    {
+     "value": "2026-12-31",
+     "confidence": 0.9668,
+     "box": [
+      0.095088161209068,
+      0.285650623885918,
+      0.9042821158690176,
+      0.5089126559714795
+     ]
+    }
+   ],
+   "deadlineSentence": {
+    "value": "Please pay by the due date to avoid a late fee of ₹50.",
+    "confidence": 0.79,
+    "box": [
+     0.09760705289672544,
+     0.535204991087344,
+     0.5944584382871536,
+     0.5494652406417112
+    ]
+   },
+   "requestSentence": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "items": [
+    "Amount due"
+   ],
+   "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nConsumer No.: VN-300-4471\nDate: 16 December 2026\nDear Sunita Devi,\nElectricity bill for November 2026\nUnits used \n268 \nPrevious balance \n₹0 \nAmount due \n₹2,340 \nDue date \n31 December 2026\nPlease pay by the due date to avoid a late fee of ₹50.\nThis image contains a drawing of a wavy line and does not contain any text.\nConsumer Services\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+   "kind": "power",
+   "action": "pay",
+   "signs": [],
+   "suspicious": false,
+   "headline": {
+    "hi": "बिजली विभाग ने ₹2,340 का बिल भेजा है",
+    "en": "The power company has sent a bill for ₹2,340"
+   },
+   "todo": {
+    "hi": "बिल का भुगतान करना है।",
+    "en": "Pay the bill."
+   },
+   "item": {
+    "hi": "बिजली का बिल",
+    "en": "electricity bill"
+   },
+   "question": {
+    "hi": "बिजली का बिल आपके पास है?",
+    "en": "Do you have the electricity bill?"
+   },
+   "recipientEn": "Sunita Devi",
+   "letterLang": "en"
+  }
+ },
+ {
+  "id": "22",
+  "raw": {
+   "sender": {
+    "value": "Udaan Jan Bank",
+    "confidence": 0.9794,
+    "box": [
+     0.0895528967254408,
+     0.05471479500891266,
+     0.6541498740554156,
+     0.1106149732620321
+    ]
+   },
+   "senderEmail": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "recipient": {
+    "value": "Sunita Devi",
+    "confidence": 0.9868,
+    "box": [
+     0.14924433249370278,
+     0.20989304812834225,
+     0.25629722921914355,
+     0.22103386809269163
+    ]
+   },
+   "letterDate": {
+    "value": "2026-12-18",
+    "confidence": 0.79,
+    "box": [
+     0.6706926952141058,
+     0.14963458110516933,
+     0.9124307304785895,
+     0.17745989304812834
+    ]
+   },
+   "reference": {
+    "value": "XXXX XXXX 7719",
+    "confidence": 0.9719,
+    "box": [
+     0.21662468513853905,
+     0.15819964349376114,
+     0.3790931989924433,
+     0.16844919786096257
+    ]
+   },
+   "amount": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "days": {
+    "value": 28,
+    "confidence": 0.9942,
+    "box": [
+     0.6045340050377834,
+     0.32754010695187163,
+     0.6272040302267002,
+     0.33868092691622104
+    ]
+   },
+   "countFrom": "letter_date",
+   "replyDates": [],
+   "deadlineSentence": {
+    "value": "Please give a new address proof at the branch within 28 days of the date of this letter.",
+    "confidence": 0.9027,
+    "box": [
+     0.08241813602015113,
+     0.31897504456327985,
+     0.8609068010075567,
+     0.37264705882352944
+    ]
+   },
+   "requestSentence": {
+    "value": "Please give a new address proof at the branch within 28 days of the date of this letter.",
+    "confidence": 0.9027,
+    "box": [
+     0.08241813602015113,
+     0.31897504456327985,
+     0.8609068010075567,
+     0.37264705882352944
+    ]
+   },
+   "items": [
+    "new address proof"
+   ],
+   "text": "Udaan Jan Bank\nLakeview Branch, Ground Floor, Lakeview Arcade, Bengaluru\nAccount No.: XXXX XXXX 7719\nDate: 18 December 2026\nDear Sunita Devi,\nUpdate your KYC\nYour KYC update is due. Your address proof on our record is from 2016.\nPlease give a new address proof at the branch within 28 days of the date of this letter.\nThis image contains a signature. It is not a chart, graph, or any form of data visualization.\nLakeview Branch\nUdaan Jan Bank\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+   "kind": "bank",
+   "action": "visit",
+   "signs": [],
+   "suspicious": false,
+   "headline": {
+    "hi": "बैंक ने आपका KYC अपडेट करने को कहा है",
+    "en": "Your bank has asked you to update your KYC"
+   },
+   "todo": {
+    "hi": "नए पते का सबूत जमा करना है।",
+    "en": "Submit new address proof."
+   },
+   "item": {
+    "hi": "नए पते का सबूत",
+    "en": "new address proof"
+   },
+   "question": {
+    "hi": "नए पते का सबूत आपके पास है?",
+    "en": "Do you have the new address proof?"
+   },
+   "recipientEn": "Sunita Devi",
+   "letterLang": "en"
+  }
+ },
+ {
+  "id": "18",
+  "raw": {
+   "sender": {
+    "value": "Aarogyam General Insurance",
+    "confidence": 0.9562,
+    "box": [
+     0.29093198992443325,
+     0.1163101604278075,
+     0.707808564231738,
+     0.13680926916221034
+    ]
+   },
+   "senderEmail": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "recipient": {
+    "value": "मीरा कुलकर्णी",
+    "confidence": 0.9814,
+    "box": [
+     0.08379093198992443,
+     0.2499019607843137,
+     0.27011335012594456,
+     0.28619429590017825
+    ]
+   },
+   "letterDate": {
+    "value": "2026-12-14",
+    "confidence": 0.79,
+    "box": [
+     0.702808564231738,
+     0.19954545454545455,
+     0.9143198992443325,
+     0.23227272727272727
+    ]
+   },
+   "reference": {
+    "value": "ACL/26/7731",
+    "confidence": 0.9868,
+    "box": [
+     0.190176322418136,
+     0.21212121212121213,
+     0.31297229219143574,
+     0.2250445632798574
+    ]
+   },
+   "amount": {
+    "value": 18450,
+    "confidence": 0.9907,
+    "box": [
+     0.0834382871536524,
+     0.32967023172905524,
+     0.6294080604534006,
+     0.36685383244206776
+    ]
+   },
+   "days": {
+    "value": 15,
+    "confidence": 0.9945,
+    "box": [
+     0.08461586901763224,
+     0.370222816399287,
+     0.6389357682619647,
+     0.4069607843137255
+    ]
+   },
+   "countFrom": "letter_date",
+   "replyDates": [],
+   "deadlineSentence": {
+    "value": "कृपया मूल बिल इस पत्र की तिथि से १५ दिनों के भीतर जमा करें।",
+    "confidence": 0.9569,
+    "box": [
+     0.08461586901763224,
+     0.370222816399287,
+     0.6389357682619647,
+     0.4069607843137255
+    ]
+   },
+   "requestSentence": {
+    "value": "आपके ₹१८,४५० के दावे के साथ दवा के मूल बिल नहीं मिले हैं।",
+    "confidence": 0.9447,
+    "box": [
+     0.0834382871536524,
+     0.32967023172905524,
+     0.6294080604534006,
+     0.36685383244206776
+    ]
+   },
+   "items": [
+    "दवा के मूल बिल"
+   ],
+   "text": "Aarogyam General Insurance\nHealth Claims Cell, 12 Banyan Road, Pune\nदावा संख्या: ACL/26/7731\nतारीख: १४ दिसंबर २०२६\nप्रिय मीरा कुलकर्णी,\nदावे के लिए काग़ज़ चाहिए\nआपके ₹१८,४५० के दावे के साथ दवा के मूल बिल नहीं मिले हैं।\nकृपया मूल बिल इस पत्र की तिथि से १५ दिनों के भीतर जमा करें।\nक्लेम विभाग\nAarogyam General Insurance\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+   "kind": "health",
+   "action": "send",
+   "signs": [],
+   "suspicious": false,
+   "headline": {
+    "hi": "बीमा कंपनी ने आपका दावा रोका है",
+    "en": "Your insurer has paused your claim"
+   },
+   "todo": {
+    "hi": "मूल बिल जमा करने हैं।",
+    "en": "Submit the original bills."
+   },
+   "item": {
+    "hi": "दवा के मूल बिल",
+    "en": "original medicine bills"
+   },
+   "question": {
+    "hi": "दवा के मूल बिल आपके पास है?",
+    "en": "Do you have the original medicine bills?"
+   },
+   "recipientEn": "Meera Kulkarni",
+   "letterLang": "hi"
+  }
+ },
+ {
+  "id": "26",
+  "raw": {
+   "sender": {
+    "value": "Nirmal Health Cover",
+    "confidence": 0.9745,
+    "box": [
+     0.35516372795969775,
+     0.1163101604278075,
+     0.646095717884131,
+     0.1319073083778966
+    ]
+   },
+   "senderEmail": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "recipient": {
+    "value": "Sunita Devi",
+    "confidence": 0.9868,
+    "box": [
+     0.1486146095717884,
+     0.2647058823529412,
+     0.25629722921914355,
+     0.27540106951871657
+    ]
+   },
+   "letterDate": {
+    "value": "2026-12-16",
+    "confidence": 0.79,
+    "box": [
+     0.6776196473551638,
+     0.2040017825311943,
+     0.9124307304785895,
+     0.23138146167557933
+    ]
+   },
+   "reference": {
+    "value": "NHC-2206230",
+    "confidence": 0.9868,
+    "box": [
+     0.1889168765743073,
+     0.21256684491978609,
+     0.31297229219143574,
+     0.22192513368983957
+    ]
+   },
+   "amount": {
+    "value": 33480,
+    "confidence": 0.9922,
+    "box": [
+     0.23740554156171284,
+     0.34402852049910876,
+     0.3136020151133501,
+     0.356951871657754
+    ]
+   },
+   "days": {
+    "value": 2,
+    "confidence": 0.9966,
+    "box": [
+     0.083772040302267,
+     0.37467914438502675,
+     0.6599307304785894,
+     0.4051782531194296
+    ]
+   },
+   "countFrom": "letter_date",
+   "replyDates": [],
+   "deadlineSentence": {
+    "value": "Please send them within 2 days of the date of this letter.",
+    "confidence": 0.9574,
+    "box": [
+     0.083772040302267,
+     0.37467914438502675,
+     0.6599307304785894,
+     0.4051782531194296
+    ]
+   },
+   "requestSentence": {
+    "value": "Your claim for ₹33,480 is waiting for the lab reports.",
+    "confidence": 0.9595,
+    "box": [
+     0.09571788413098237,
+     0.34358288770053474,
+     0.5925692695214105,
+     0.3582887700534759
+    ]
+   },
+   "items": [
+    "lab reports"
+   ],
+   "text": "Nirmal Health Cover\nCustomer Claims, Plot 8, Peepal Park, Hyderabad\nClaim No.: NHC-2206230\nDate: 16 December 2026\nDear Sunita Devi,\nPapers needed for your claim\nYour claim for ₹33,480 is waiting for the lab reports.\nPlease send them within 2 days of the date of this letter.\nCustomer Claims\nNirmal Health Cover\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+   "kind": "health",
+   "action": "send",
+   "signs": [],
+   "suspicious": false,
+   "headline": {
+    "hi": "बीमा कंपनी ने आपका क्लेम ₹33,480 के लिए लैब रिपोर्ट मांगी है",
+    "en": "Your insurer has asked for lab reports for your claim of ₹33,480"
+   },
+   "todo": {
+    "hi": "लैब रिपोर्ट भेजनी हैं।",
+    "en": "Send lab reports."
+   },
+   "item": {
+    "hi": "लैब रिपोर्ट",
+    "en": "lab reports"
+   },
+   "question": {
+    "hi": "लैब रिपोर्ट आपके पास है?",
+    "en": "Do you have the lab reports?"
+   },
+   "recipientEn": "Sunita Devi",
+   "letterLang": "en"
+  }
+ },
+ {
+  "id": "28",
+  "raw": {
+   "sender": {
+    "value": "Vidyut Nagar Power Supply",
+    "confidence": 0.9655,
+    "box": [
+     0.23922544080604533,
+     0.10774509803921568,
+     0.7601448362720403,
+     0.1672103386809269
+    ]
+   },
+   "senderEmail": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "recipient": {
+    "value": "Meera Kulkarni",
+    "confidence": 0.9845,
+    "box": [
+     0.1486146095717884,
+     0.2642602495543672,
+     0.29534005037783373,
+     0.27540106951871657
+    ]
+   },
+   "letterDate": {
+    "value": "2026-12-17",
+    "confidence": 0.79,
+    "box": [
+     0.676360201511335,
+     0.2040017825311943,
+     0.9124307304785895,
+     0.2318270944741533
+    ]
+   },
+   "reference": {
+    "value": "VN-300-6718",
+    "confidence": 0.9868,
+    "box": [
+     0.22921914357682618,
+     0.21256684491978609,
+     0.34697732997481107,
+     0.22192513368983957
+    ]
+   },
+   "amount": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "days": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "countFrom": null,
+   "replyDates": [
+    {
+     "value": "2027-01-02",
+     "confidence": 0.9668,
+     "box": [
+      0.2871536523929471,
+      0.2985739750445633,
+      0.7128463476070529,
+      0.32085561497326204
+     ]
+    },
+    {
+     "value": "2027-01-12",
+     "confidence": 0.9668,
+     "box": [
+      0.08942065491183879,
+      0.37967914438502676,
+      0.8494962216624685,
+      0.40106951871657753
+     ]
+    }
+   ],
+   "deadlineSentence": {
+    "value": "We must hear from you by 12 January 2027.",
+    "confidence": 0.9667,
+    "box": [
+     0.42191435768261965,
+     0.3836898395721925,
+     0.8400503778337531,
+     0.3983957219251337
+    ]
+   },
+   "requestSentence": {
+    "value": "Please tell us a day that suits you.",
+    "confidence": 0.9697,
+    "box": [
+     0.09697732997481108,
+     0.3836898395721925,
+     0.4156171284634761,
+     0.3983957219251337
+    ]
+   },
+   "items": [],
+   "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nConsumer No.: VN-300-6718\nDate: 17 December 2026\nDear Meera Kulkarni,\nMeter change: reply by 2 January 2027\nYour old meter will be replaced.\nPlease tell us a day that suits you. We must hear from you by 12 January 2027.\nConsumer Services\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+   "kind": "power",
+   "action": "answer",
+   "signs": [],
+   "suspicious": false,
+   "headline": {
+    "hi": "बिजली विभाग ने मीटर बदलने को कहा है",
+    "en": "The power company has asked to change the meter"
+   },
+   "todo": {
+    "hi": "एक दिन बतानी है",
+    "en": "Tell a day that suits you"
+   },
+   "item": {
+    "hi": "एक दिन",
+    "en": "a day that suits you"
+   },
+   "question": {
+    "hi": "आप उन्हें क्या बताना चाहेंगे?",
+    "en": "What would you like to tell them?"
+   },
+   "recipientEn": "Meera Kulkarni",
+   "letterLang": "en"
+  }
+ },
+ {
+  "id": "29",
+  "raw": {
+   "sender": {
+    "value": "Vidyut Nagar Power Suply",
+    "confidence": 0.9502,
+    "box": [
+     0.09890428211586902,
+     0.05471479500891266,
+     0.5497103274559194,
+     0.11507130124777185
+    ]
+   },
+   "senderEmail": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "recipient": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "letterDate": {
+    "value": "2026-12-24",
+    "confidence": 0.79,
+    "box": [
+     0.6933627204030227,
+     0.1536452762923351,
+     0.9124307304785895,
+     0.18147058823529413
+    ]
+   },
+   "reference": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "amount": {
+    "value": 1240,
+    "confidence": 0.9914,
+    "box": [
+     0.26448362720403024,
+     0.37076648841354726,
+     0.32808564231738035,
+     0.3841354723707665
+    ]
+   },
+   "days": {
+    "value": null,
+    "confidence": 1,
+    "box": null
+   },
+   "countFrom": null,
+   "replyDates": [],
+   "deadlineSentence": {
+    "value": "Dear consumer your electricity will be DISCONNECTED tonight at 9:30 PM because your last month bill was not updated.",
+    "confidence": 0.79,
+    "box": [
+     0.08250629722921915,
+     0.29401960784313724,
+     0.8520025188916877,
+     0.35259358288770054
+    ]
+   },
+   "requestSentence": {
+    "value": "Immediately pay ₹1,240 to 98xxxxx10@upi and call our electricity officer on 98xxxxx10.",
+    "confidence": 0.79,
+    "box": [
+     0.0836712846347607,
+     0.36175579322638146,
+     0.8628022670025189,
+     0.42032976827094476
+    ]
+   },
+   "items": [
+    "₹1,240"
+   ],
+   "text": "Vidyut Nagar Power Suply\nElectricity Officer\nDate: 24 December 2026\nCustomer,\nURGENT!! POWER CUT TONIGHT\nDear consumer your electricity will be DISCONNECTED tonight at 9:30 PM because your last month bill was not updated.\nImmediately pay ₹1,240 to 98xxxxx10@upi and call our electricity officer on 98xxxxx10.\nElectricity Officer\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+   "kind": "power",
+   "action": "pay",
+   "signs": [
+    "personalPay",
+    "today",
+    "noReference"
+   ],
+   "suspicious": true,
+   "headline": {
+    "hi": "यह चिट्ठी नकली हो सकती है",
+    "en": "This letter may be fake"
+   },
+   "todo": {
+    "hi": "अभी पैसे या कोई नंबर मत भेजिए।",
+    "en": "Do not send money or any number yet."
+   },
+   "item": {
+    "hi": "बिजली का बिल",
+    "en": "electricity bill"
+   },
+   "question": {
+    "hi": "बिजली का बिल आपके पास है?",
+    "en": "Do you have the electricity bill?"
+   },
+   "recipientEn": "",
+   "letterLang": "en"
+  }
+ }
+]

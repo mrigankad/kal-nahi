@@ -1,0 +1,106 @@
+{
+  "file": "30-fake-bank.png",
+  "raw": {
+    "sender": {
+      "value": "Udaan Jan Bank KYC Team",
+      "confidence": 0.9511,
+      "box": [
+        0.30856423173803527,
+        0.11675579322638147,
+        0.6914357682619647,
+        0.1323529411764706
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "letterDate": {
+      "value": "2026-12-24",
+      "confidence": 0.79,
+      "box": [
+        0.692103274559194,
+        0.17726381461675578,
+        0.9130604534005038,
+        0.20553475935828877
+      ]
+    },
+    "reference": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Your account and ATM card will be blocked today.",
+      "confidence": 0.9468,
+      "box": [
+        0.30982367758186397,
+        0.3266488413547237,
+        0.7953400503778337,
+        0.3422459893048128
+      ]
+    },
+    "requestSentence": {
+      "value": "Click http://udaan-kyc-update.example and enter your card number, PIN and OTP to keep your account active.",
+      "confidence": 0.79,
+      "box": [
+        0.08210327455919396,
+        0.35952762923351156,
+        0.8927078085642317,
+        0.4194385026737968
+      ]
+    },
+    "items": [
+      "card number",
+      "PIN",
+      "OTP"
+    ],
+    "text": "Udaan Jan Bank KYC Team\nDate: 24 December 2026\nDear User,\nYour account will be blocked today.\nYour KYC is expired. Your account and ATM card will be blocked today.\nClick http://udaan-kyc-update.example and enter your card number, PIN and OTP to keep your account active.\nKYC Team\nUdaan Jan Bank KYC Team\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "bank",
+    "action": "send",
+    "signs": [
+      "secret",
+      "today",
+      "noReference"
+    ],
+    "suspicious": true,
+    "headline": {
+      "hi": "यह चिट्ठी नकली हो सकती है",
+      "en": "This letter may be fake"
+    },
+    "todo": {
+      "hi": "अभी पैसे या कोई नंबर मत भेजिए।",
+      "en": "Do not send money or any number yet."
+    },
+    "item": {
+      "hi": "कार्ड नंबर पिन और OTP",
+      "en": "card number PIN and OTP"
+    },
+    "question": {
+      "hi": "कार्ड नंबर पिन और OTP आपके पास है?",
+      "en": "Do you have the card number PIN and OTP?"
+    },
+    "recipientEn": "",
+    "letterLang": "en"
+  }
+}

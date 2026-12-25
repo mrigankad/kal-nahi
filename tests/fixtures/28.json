@@ -1,0 +1,129 @@
+{
+  "file": "28-unclear-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9655,
+      "box": [
+        0.23922544080604533,
+        0.10774509803921568,
+        0.7601448362720403,
+        0.1672103386809269
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Meera Kulkarni",
+      "confidence": 0.9845,
+      "box": [
+        0.1486146095717884,
+        0.2642602495543672,
+        0.29534005037783373,
+        0.27540106951871657
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-17",
+      "confidence": 0.79,
+      "box": [
+        0.676360201511335,
+        0.2040017825311943,
+        0.9124307304785895,
+        0.2318270944741533
+      ]
+    },
+    "reference": {
+      "value": "VN-300-6718",
+      "confidence": 0.9868,
+      "box": [
+        0.22921914357682618,
+        0.21256684491978609,
+        0.34697732997481107,
+        0.22192513368983957
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-02",
+        "confidence": 0.9668,
+        "box": [
+          0.2871536523929471,
+          0.2985739750445633,
+          0.7128463476070529,
+          0.32085561497326204
+        ]
+      },
+      {
+        "value": "2027-01-12",
+        "confidence": 0.9668,
+        "box": [
+          0.08942065491183879,
+          0.37967914438502676,
+          0.8494962216624685,
+          0.40106951871657753
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "We must hear from you by 12 January 2027.",
+      "confidence": 0.9667,
+      "box": [
+        0.42191435768261965,
+        0.3836898395721925,
+        0.8400503778337531,
+        0.3983957219251337
+      ]
+    },
+    "requestSentence": {
+      "value": "Please tell us a day that suits you.",
+      "confidence": 0.9697,
+      "box": [
+        0.09697732997481108,
+        0.3836898395721925,
+        0.4156171284634761,
+        0.3983957219251337
+      ]
+    },
+    "items": [],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nConsumer No.: VN-300-6718\nDate: 17 December 2026\nDear Meera Kulkarni,\nMeter change: reply by 2 January 2027\nYour old meter will be replaced.\nPlease tell us a day that suits you. We must hear from you by 12 January 2027.\nConsumer Services\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "answer",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बिजली विभाग ने मीटर बदलने को कहा है",
+      "en": "The power company has asked to change the meter"
+    },
+    "todo": {
+      "hi": "एक दिन बतानी है",
+      "en": "Tell a day that suits you"
+    },
+    "item": {
+      "hi": "एक दिन",
+      "en": "a day that suits you"
+    },
+    "question": {
+      "hi": "आप उन्हें क्या बताना चाहेंगे?",
+      "en": "What would you like to tell them?"
+    },
+    "recipientEn": "Meera Kulkarni",
+    "letterLang": "en"
+  }
+}

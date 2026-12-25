@@ -1,0 +1,115 @@
+{
+  "file": "22-bills-bank.png",
+  "raw": {
+    "sender": {
+      "value": "Udaan Jan Bank",
+      "confidence": 0.9794,
+      "box": [
+        0.0895528967254408,
+        0.05471479500891266,
+        0.6541498740554156,
+        0.1106149732620321
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Sunita Devi",
+      "confidence": 0.9868,
+      "box": [
+        0.14924433249370278,
+        0.20989304812834225,
+        0.25629722921914355,
+        0.22103386809269163
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-18",
+      "confidence": 0.79,
+      "box": [
+        0.6706926952141058,
+        0.14963458110516933,
+        0.9124307304785895,
+        0.17745989304812834
+      ]
+    },
+    "reference": {
+      "value": "XXXX XXXX 7719",
+      "confidence": 0.9719,
+      "box": [
+        0.21662468513853905,
+        0.15819964349376114,
+        0.3790931989924433,
+        0.16844919786096257
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": 28,
+      "confidence": 0.9942,
+      "box": [
+        0.6045340050377834,
+        0.32754010695187163,
+        0.6272040302267002,
+        0.33868092691622104
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Please give a new address proof at the branch within 28 days of the date of this letter.",
+      "confidence": 0.9027,
+      "box": [
+        0.08241813602015113,
+        0.31897504456327985,
+        0.8609068010075567,
+        0.37264705882352944
+      ]
+    },
+    "requestSentence": {
+      "value": "Please give a new address proof at the branch within 28 days of the date of this letter.",
+      "confidence": 0.9027,
+      "box": [
+        0.08241813602015113,
+        0.31897504456327985,
+        0.8609068010075567,
+        0.37264705882352944
+      ]
+    },
+    "items": [
+      "new address proof"
+    ],
+    "text": "Udaan Jan Bank\nLakeview Branch, Ground Floor, Lakeview Arcade, Bengaluru\nAccount No.: XXXX XXXX 7719\nDate: 18 December 2026\nDear Sunita Devi,\nUpdate your KYC\nYour KYC update is due. Your address proof on our record is from 2016.\nPlease give a new address proof at the branch within 28 days of the date of this letter.\nThis image contains a signature. It is not a chart, graph, or any form of data visualization.\nLakeview Branch\nUdaan Jan Bank\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "bank",
+    "action": "visit",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बैंक ने आपका KYC अपडेट करने को कहा है",
+      "en": "Your bank has asked you to update your KYC"
+    },
+    "todo": {
+      "hi": "नए पते का सबूत जमा करना है।",
+      "en": "Submit new address proof."
+    },
+    "item": {
+      "hi": "नए पते का सबूत",
+      "en": "new address proof"
+    },
+    "question": {
+      "hi": "नए पते का सबूत आपके पास है?",
+      "en": "Do you have the new address proof?"
+    },
+    "recipientEn": "Sunita Devi",
+    "letterLang": "en"
+  }
+}

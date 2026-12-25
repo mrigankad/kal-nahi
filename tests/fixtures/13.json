@@ -1,0 +1,122 @@
+{
+  "file": "13-photo-bank.png",
+  "raw": {
+    "sender": {
+      "value": "Udaan Jan Bank",
+      "confidence": 0.9794,
+      "box": [
+        0.0895528967254408,
+        0.05471479500891266,
+        0.6541498740554156,
+        0.1106149732620321
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Ananya Rao",
+      "confidence": 0.9877,
+      "box": [
+        0.1473551637279597,
+        0.20989304812834225,
+        0.26385390428211586,
+        0.22415329768270945
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-15",
+      "confidence": 0.79,
+      "box": [
+        0.6706926952141058,
+        0.14963458110516933,
+        0.9124307304785895,
+        0.17745989304812834
+      ]
+    },
+    "reference": {
+      "value": "XXXX XXXX 2085",
+      "confidence": 0.974,
+      "box": [
+        0.21662468513853905,
+        0.15819964349376114,
+        0.3797229219143577,
+        0.16844919786096257
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-15",
+        "confidence": 0.9668,
+        "box": [
+          0.09005037783375315,
+          0.3244206773618538,
+          0.8532745591939547,
+          0.3680926916221034
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "Please bring your PAN card and one address proof to the branch by 15 January 2027.",
+      "confidence": 0.9548,
+      "box": [
+        0.08241813602015113,
+        0.3194206773618538,
+        0.8609068010075567,
+        0.3730926916221034
+      ]
+    },
+    "requestSentence": {
+      "value": "The KYC details for your savings account are due for update.",
+      "confidence": 0.4971,
+      "box": [
+        0.09634760705289673,
+        0.28921568627450983,
+        0.6687657430730478,
+        0.303475935828877
+      ]
+    },
+    "items": [
+      "PAN card",
+      "one address proof"
+    ],
+    "text": "Udaan Jan Bank\nLakeview Branch, Ground Floor, Lakeview Arcade, Bengaluru\nAccount No.: XXXX XXXX 2085\nDate: 15 December 2026\nDear Ananya Rao,\nUpdate your KYC\nThe KYC details for your savings account are due for update.\nPlease bring your PAN card and one address proof to the branch by 15 January 2027.\nAfter this date, withdrawals from the account may be stopped until the update is done.\nThis image contains a handwritten symbol that resembles the letter 'm' or a similar wavy line. It does not contain any text.\nLakeview Branch\nUdaan Jan Bank\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "bank",
+    "action": "visit",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बैंक ने आपका KYC अपडेट करने को कहा है",
+      "en": "Your bank has asked to update your KYC"
+    },
+    "todo": {
+      "hi": "KYC अपडेट करना है",
+      "en": "Update your KYC"
+    },
+    "item": {
+      "hi": "PAN कार्ड और पते का सबूत",
+      "en": "PAN card and address proof"
+    },
+    "question": {
+      "hi": "PAN कार्ड और पते का सबूत आपके पास है?",
+      "en": "Do you have the PAN card and address proof?"
+    },
+    "recipientEn": "Ananya Rao",
+    "letterLang": "en"
+  }
+}

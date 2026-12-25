@@ -1,0 +1,121 @@
+{
+  "file": "21-bills-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.974,
+      "box": [
+        0.23986146095717886,
+        0.10729946524064171,
+        0.7601385390428212,
+        0.16676470588235295
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Ananya Rao",
+      "confidence": 0.9877,
+      "box": [
+        0.1473551637279597,
+        0.2647058823529412,
+        0.26511335012594456,
+        0.2789661319073084
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-17",
+      "confidence": 0.79,
+      "box": [
+        0.6769899244332493,
+        0.2040017825311943,
+        0.9124307304785895,
+        0.23138146167557933
+      ]
+    },
+    "reference": {
+      "value": "CMP-11862",
+      "confidence": 0.9885,
+      "box": [
+        0.22921914357682618,
+        0.21256684491978609,
+        0.3306045340050378,
+        0.22192513368983957
+      ]
+    },
+    "amount": {
+      "value": 7480,
+      "confidence": 0.9932,
+      "box": [
+        0.4086901763224181,
+        0.34402852049910876,
+        0.4722921914357683,
+        0.356951871657754
+      ]
+    },
+    "days": {
+      "value": 7,
+      "confidence": 0.9966,
+      "box": [
+        0.33879093198992444,
+        0.42424242424242425,
+        0.3482367758186398,
+        0.43493761140819964
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Please send them within 7 days of the date of this letter.",
+      "confidence": 0.9574,
+      "box": [
+        0.09697732997481108,
+        0.42379679144385024,
+        0.6297229219143576,
+        0.4385026737967914
+      ]
+    },
+    "requestSentence": {
+      "value": "To check it, we need a clear photo of your meter and a copy of your September bill.",
+      "confidence": 0.9548,
+      "box": [
+        0.09634760705289673,
+        0.3836898395721925,
+        0.8879093198992444,
+        0.3983957219251337
+      ]
+    },
+    "items": [
+      "a clear photo of your meter",
+      "a copy of your September bill"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nComplaint No.: CMP-11862\nDate: 17 December 2026\nDear Ananya Rao,\nReply to your bill complaint\nYou wrote to us about the bill of ₹7,480 for November 2026.\nTo check it, we need a clear photo of your meter and a copy of your September bill.\nPlease send them within 7 days of the date of this letter.\nConsumer Services\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बिजली विभाग ने ₹7,480 के बिल की शिकायत का जवाब दिया है",
+      "en": "The power company replied to your bill complaint of ₹7,480"
+    },
+    "todo": {
+      "hi": "मीटर की साफ़ फ़ोटो और सितंबर बिल की कॉपी भेजनी है",
+      "en": "Send a clear photo of the meter and a copy of the September bill"
+    },
+    "item": {
+      "hi": "मीटर की फ़ोटो और बिल की कॉपी",
+      "en": "a clear photo of the meter and a copy of the bill"
+    },
+    "question": {
+      "hi": "मीटर की फ़ोटो और बिल की कॉपी आपके पास है?",
+      "en": "Do you have a clear photo of the meter and a copy of the bill?"
+    },
+    "recipientEn": "Ananya Rao",
+    "letterLang": "en"
+  }
+}

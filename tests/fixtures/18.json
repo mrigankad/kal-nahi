@@ -1,0 +1,120 @@
+{
+  "file": "18-hindi-health.png",
+  "raw": {
+    "sender": {
+      "value": "Aarogyam General Insurance",
+      "confidence": 0.9562,
+      "box": [
+        0.29093198992443325,
+        0.1163101604278075,
+        0.707808564231738,
+        0.13680926916221034
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "मीरा कुलकर्णी",
+      "confidence": 0.9814,
+      "box": [
+        0.08379093198992443,
+        0.2499019607843137,
+        0.27011335012594456,
+        0.28619429590017825
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-14",
+      "confidence": 0.79,
+      "box": [
+        0.702808564231738,
+        0.19954545454545455,
+        0.9143198992443325,
+        0.23227272727272727
+      ]
+    },
+    "reference": {
+      "value": "ACL/26/7731",
+      "confidence": 0.9868,
+      "box": [
+        0.190176322418136,
+        0.21212121212121213,
+        0.31297229219143574,
+        0.2250445632798574
+      ]
+    },
+    "amount": {
+      "value": 18450,
+      "confidence": 0.9907,
+      "box": [
+        0.0834382871536524,
+        0.32967023172905524,
+        0.6294080604534006,
+        0.36685383244206776
+      ]
+    },
+    "days": {
+      "value": 15,
+      "confidence": 0.9945,
+      "box": [
+        0.08461586901763224,
+        0.370222816399287,
+        0.6389357682619647,
+        0.4069607843137255
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "कृपया मूल बिल इस पत्र की तिथि से १५ दिनों के भीतर जमा करें।",
+      "confidence": 0.9569,
+      "box": [
+        0.08461586901763224,
+        0.370222816399287,
+        0.6389357682619647,
+        0.4069607843137255
+      ]
+    },
+    "requestSentence": {
+      "value": "आपके ₹१८,४५० के दावे के साथ दवा के मूल बिल नहीं मिले हैं।",
+      "confidence": 0.9447,
+      "box": [
+        0.0834382871536524,
+        0.32967023172905524,
+        0.6294080604534006,
+        0.36685383244206776
+      ]
+    },
+    "items": [
+      "दवा के मूल बिल"
+    ],
+    "text": "Aarogyam General Insurance\nHealth Claims Cell, 12 Banyan Road, Pune\nदावा संख्या: ACL/26/7731\nतारीख: १४ दिसंबर २०२६\nप्रिय मीरा कुलकर्णी,\nदावे के लिए काग़ज़ चाहिए\nआपके ₹१८,४५० के दावे के साथ दवा के मूल बिल नहीं मिले हैं।\nकृपया मूल बिल इस पत्र की तिथि से १५ दिनों के भीतर जमा करें।\nक्लेम विभाग\nAarogyam General Insurance\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "health",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बीमा कंपनी ने आपका दावा रोका है",
+      "en": "Your insurer has paused your claim"
+    },
+    "todo": {
+      "hi": "मूल बिल जमा करने हैं।",
+      "en": "Submit the original bills."
+    },
+    "item": {
+      "hi": "दवा के मूल बिल",
+      "en": "original medicine bills"
+    },
+    "question": {
+      "hi": "दवा के मूल बिल आपके पास है?",
+      "en": "Do you have the original medicine bills?"
+    },
+    "recipientEn": "Meera Kulkarni",
+    "letterLang": "hi"
+  }
+}

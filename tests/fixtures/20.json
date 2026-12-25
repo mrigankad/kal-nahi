@@ -1,0 +1,116 @@
+{
+  "file": "20-bills-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9596,
+      "box": [
+        0.17052267002518892,
+        0.025303030303030303,
+        0.6978652392947103,
+        0.08343137254901961
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Meera Kulkarni",
+      "confidence": 0.9845,
+      "box": [
+        0.14987405541561713,
+        0.2161319073083779,
+        0.29093198992443325,
+        0.22727272727272727
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-14",
+      "confidence": 0.79,
+      "box": [
+        0.08405560453400504,
+        0.13006684491978607,
+        0.9126257556675063,
+        0.1875222816399287
+      ]
+    },
+    "reference": {
+      "value": "VN-300-6718",
+      "confidence": 0.9857,
+      "box": [
+        0.25818639798488663,
+        0.15285204991087345,
+        0.37720403022670024,
+        0.16310160427807488
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": 15,
+      "confidence": 0.9941,
+      "box": [
+        0.7512594458438288,
+        0.33377896613190733,
+        0.7720403022670025,
+        0.3449197860962567
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Please apply for a higher load, or write to us with your reason, within 15 days of the date of this notice.",
+      "confidence": 0.79,
+      "box": [
+        0.0820654911838791,
+        0.3256595365418895,
+        0.8965239294710328,
+        0.37933155080213904
+      ]
+    },
+    "requestSentence": {
+      "value": "Please apply for a higher load, or write to us with your reason, within 15 days of the date of this notice.",
+      "confidence": 0.79,
+      "box": [
+        0.0820654911838791,
+        0.3256595365418895,
+        0.8965239294710328,
+        0.37933155080213904
+      ]
+    },
+    "items": [
+      "application for a higher load",
+      "reason for load higher than sanctioned"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nConsumer No.: VN-300-6718 \nDate: 14 December 2026\nDear Meera Kulkarni,\nLoad higher than sanctioned\nYour sanctioned load is 3 kW. Your meter recorded 4.6 kW in November 2026.\nPlease apply for a higher load, or write to us with your reason, within 15 days of the date of this notice.\nConsumer Services\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "answer",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बिजली विभाग ने ज़्यादा लोड के लिए नोटिस भेजा है",
+      "en": "The power company has sent a notice for higher load"
+    },
+    "todo": {
+      "hi": "ज़्यादा लोड के लिए आवेदन या कारण लिखना है",
+      "en": "Apply for a higher load or write your reason"
+    },
+    "item": {
+      "hi": "ज़्यादा लोड का आवेदन या कारण",
+      "en": "application for a higher load or reason"
+    },
+    "question": {
+      "hi": "आप उन्हें क्या बताना चाहेंगे?",
+      "en": "What would you like to tell them?"
+    },
+    "recipientEn": "Meera Kulkarni",
+    "letterLang": "en"
+  }
+}

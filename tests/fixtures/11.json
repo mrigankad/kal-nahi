@@ -1,0 +1,121 @@
+{
+  "file": "11-photo-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9521,
+      "box": [
+        0.181360201511335,
+        0.06194295900178253,
+        0.5913098236775819,
+        0.08288770053475936
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Sunita Devi",
+      "confidence": 0.9868,
+      "box": [
+        0.14924433249370278,
+        0.20989304812834225,
+        0.25629722921914355,
+        0.22103386809269163
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-16",
+      "confidence": 0.79,
+      "box": [
+        0.6706926952141058,
+        0.14963458110516933,
+        0.9124307304785895,
+        0.17745989304812834
+      ]
+    },
+    "reference": {
+      "value": "VN-300-4471",
+      "confidence": 0.9868,
+      "box": [
+        0.2367758186397985,
+        0.15819964349376114,
+        0.353904282115869,
+        0.16844919786096257
+      ]
+    },
+    "amount": {
+      "value": 2340,
+      "confidence": 0.9932,
+      "box": [
+        0.08699622166246851,
+        0.280650623885918,
+        0.9123740554156171,
+        0.5139126559714795
+      ]
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2026-12-31",
+        "confidence": 0.9668,
+        "box": [
+          0.095088161209068,
+          0.285650623885918,
+          0.9042821158690176,
+          0.5089126559714795
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "Please pay by the due date to avoid a late fee of ₹50.",
+      "confidence": 0.79,
+      "box": [
+        0.09760705289672544,
+        0.535204991087344,
+        0.5944584382871536,
+        0.5494652406417112
+      ]
+    },
+    "requestSentence": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "items": [
+      "Amount due"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nConsumer No.: VN-300-4471\nDate: 16 December 2026\nDear Sunita Devi,\nElectricity bill for November 2026\nUnits used \n268 \nPrevious balance \n₹0 \nAmount due \n₹2,340 \nDue date \n31 December 2026\nPlease pay by the due date to avoid a late fee of ₹50.\nThis image contains a drawing of a wavy line and does not contain any text.\nConsumer Services\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बिजली विभाग ने ₹2,340 का बिल भेजा है",
+      "en": "The power company has sent a bill for ₹2,340"
+    },
+    "todo": {
+      "hi": "बिल का भुगतान करना है।",
+      "en": "Pay the bill."
+    },
+    "item": {
+      "hi": "बिजली का बिल",
+      "en": "electricity bill"
+    },
+    "question": {
+      "hi": "बिजली का बिल आपके पास है?",
+      "en": "Do you have the electricity bill?"
+    },
+    "recipientEn": "Sunita Devi",
+    "letterLang": "en"
+  }
+}

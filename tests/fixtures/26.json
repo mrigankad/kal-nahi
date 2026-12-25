@@ -1,0 +1,120 @@
+{
+  "file": "26-unclear-health.png",
+  "raw": {
+    "sender": {
+      "value": "Nirmal Health Cover",
+      "confidence": 0.9745,
+      "box": [
+        0.35516372795969775,
+        0.1163101604278075,
+        0.646095717884131,
+        0.1319073083778966
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Sunita Devi",
+      "confidence": 0.9868,
+      "box": [
+        0.1486146095717884,
+        0.2647058823529412,
+        0.25629722921914355,
+        0.27540106951871657
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-16",
+      "confidence": 0.79,
+      "box": [
+        0.6776196473551638,
+        0.2040017825311943,
+        0.9124307304785895,
+        0.23138146167557933
+      ]
+    },
+    "reference": {
+      "value": "NHC-2206230",
+      "confidence": 0.9868,
+      "box": [
+        0.1889168765743073,
+        0.21256684491978609,
+        0.31297229219143574,
+        0.22192513368983957
+      ]
+    },
+    "amount": {
+      "value": 33480,
+      "confidence": 0.9922,
+      "box": [
+        0.23740554156171284,
+        0.34402852049910876,
+        0.3136020151133501,
+        0.356951871657754
+      ]
+    },
+    "days": {
+      "value": 2,
+      "confidence": 0.9966,
+      "box": [
+        0.083772040302267,
+        0.37467914438502675,
+        0.6599307304785894,
+        0.4051782531194296
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Please send them within 2 days of the date of this letter.",
+      "confidence": 0.9574,
+      "box": [
+        0.083772040302267,
+        0.37467914438502675,
+        0.6599307304785894,
+        0.4051782531194296
+      ]
+    },
+    "requestSentence": {
+      "value": "Your claim for ₹33,480 is waiting for the lab reports.",
+      "confidence": 0.9595,
+      "box": [
+        0.09571788413098237,
+        0.34358288770053474,
+        0.5925692695214105,
+        0.3582887700534759
+      ]
+    },
+    "items": [
+      "lab reports"
+    ],
+    "text": "Nirmal Health Cover\nCustomer Claims, Plot 8, Peepal Park, Hyderabad\nClaim No.: NHC-2206230\nDate: 16 December 2026\nDear Sunita Devi,\nPapers needed for your claim\nYour claim for ₹33,480 is waiting for the lab reports.\nPlease send them within 2 days of the date of this letter.\nCustomer Claims\nNirmal Health Cover\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "health",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बीमा कंपनी ने आपका क्लेम ₹33,480 के लिए लैब रिपोर्ट मांगी है",
+      "en": "Your insurer has asked for lab reports for your claim of ₹33,480"
+    },
+    "todo": {
+      "hi": "लैब रिपोर्ट भेजनी हैं।",
+      "en": "Send lab reports."
+    },
+    "item": {
+      "hi": "लैब रिपोर्ट",
+      "en": "lab reports"
+    },
+    "question": {
+      "hi": "लैब रिपोर्ट आपके पास है?",
+      "en": "Do you have the lab reports?"
+    },
+    "recipientEn": "Sunita Devi",
+    "letterLang": "en"
+  }
+}

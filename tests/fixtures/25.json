@@ -1,0 +1,115 @@
+{
+  "file": "25-unclear-health.png",
+  "raw": {
+    "sender": {
+      "value": "Suraksha Health Insurance",
+      "confidence": 0.9672,
+      "box": [
+        0.18261964735516373,
+        0.06194295900178253,
+        0.5843828715365239,
+        0.07887700534759358
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Ananya Rao",
+      "confidence": 0.9877,
+      "box": [
+        0.1473551637279597,
+        0.20989304812834225,
+        0.26385390428211586,
+        0.22415329768270945
+      ]
+    },
+    "letterDate": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "reference": {
+      "value": "CLM-2026-48501",
+      "confidence": 0.9845,
+      "box": [
+        0.1964735516372796,
+        0.15819964349376114,
+        0.3501259445843829,
+        0.16844919786096257
+      ]
+    },
+    "amount": {
+      "value": 29600,
+      "confidence": 0.9922,
+      "box": [
+        0.23299748110831234,
+        0.28921568627450983,
+        0.3079345088161209,
+        0.3025846702317291
+      ]
+    },
+    "days": {
+      "value": 21,
+      "confidence": 0.9953,
+      "box": [
+        0.2978589420654912,
+        0.32754010695187163,
+        0.3167506297229219,
+        0.33868092691622104
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Please send it within 21 days of the date of this letter.",
+      "confidence": 0.9579,
+      "box": [
+        0.09760705289672544,
+        0.32754010695187163,
+        0.5988664987405542,
+        0.34180035650623886
+      ]
+    },
+    "requestSentence": {
+      "value": "Your claim for ₹29,600 is on hold because the discharge summary is missing.",
+      "confidence": 0.9548,
+      "box": [
+        0.09571788413098237,
+        0.28921568627450983,
+        0.820528967254408,
+        0.303475935828877
+      ]
+    },
+    "items": [
+      "discharge summary"
+    ],
+    "text": "Suraksha Health Insurance\nClaims Department, 4th Floor, Neem Tower, Bengaluru\nClaim No.: CLM-2026-48501\nDear Ananya Rao,\nYour claim is on hold\nYour claim for ₹29,600 is on hold because the discharge summary is missing.\nPlease send it within 21 days of the date of this letter.\nClaims Department\nSuraksha Health Insurance\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "health",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बीमा कंपनी ने आपका क्लेम रोका है",
+      "en": "Your insurer has paused your claim"
+    },
+    "todo": {
+      "hi": "डिस्चार्ज समरी भेजनी है।",
+      "en": "Send the discharge summary."
+    },
+    "item": {
+      "hi": "डिस्चार्ज समरी",
+      "en": "discharge summary"
+    },
+    "question": {
+      "hi": "डिस्चार्ज समरी आपके पास है?",
+      "en": "Do you have the discharge summary?"
+    },
+    "recipientEn": "Ananya Rao",
+    "letterLang": "en"
+  }
+}

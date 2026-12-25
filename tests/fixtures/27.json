@@ -1,0 +1,115 @@
+{
+  "file": "27-unclear-bank.png",
+  "raw": {
+    "sender": {
+      "value": "Udaan Jan Bank",
+      "confidence": 0.9688,
+      "box": [
+        0.17132241813602014,
+        0.025303030303030303,
+        0.6529848866498741,
+        0.08343137254901961
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Joseph Mathew",
+      "confidence": 0.9852,
+      "box": [
+        0.1486146095717884,
+        0.2161319073083779,
+        0.30100755667506296,
+        0.23039215686274508
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-14",
+      "confidence": 0.79,
+      "box": [
+        0.08389892947103274,
+        0.1299643493761141,
+        0.9130343198992443,
+        0.18784759358288772
+      ]
+    },
+    "reference": {
+      "value": "XXXX XXXX 3348",
+      "confidence": 0.9764,
+      "box": [
+        0.11712846347607053,
+        0.15285204991087345,
+        0.40113350125944586,
+        0.16310160427807488
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": 15,
+      "confidence": 0.9953,
+      "box": [
+        0.5289672544080605,
+        0.33377896613190733,
+        0.5497481108312342,
+        0.3449197860962567
+      ]
+    },
+    "countFrom": "receipt",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "Please visit the branch with a photo ID within 15 days of receiving this letter.",
+      "confidence": 0.9548,
+      "box": [
+        0.09760705289672544,
+        0.33377896613190733,
+        0.8129722921914357,
+        0.3480392156862745
+      ]
+    },
+    "requestSentence": {
+      "value": "The signature on your cheque does not match our record.",
+      "confidence": 0.959,
+      "box": [
+        0.09634760705289673,
+        0.29545454545454547,
+        0.6347607052896725,
+        0.30971479500891264
+      ]
+    },
+    "items": [
+      "photo ID"
+    ],
+    "text": "Udaan Jan Bank\nLakeview Branch, Ground Floor, Lakeview Arcade, Bengaluru\nAccount No.: XXXX XXXX 3348 \nDate: 14 December 2026\nDear Joseph Mathew,\nSignature does not match\nThe signature on your cheque does not match our record.\nPlease visit the branch with a photo ID within 15 days of receiving this letter.\nThis image contains a drawing of a wave and does not contain any text.\nLakeview Branch\nUdaan Jan Bank\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "bank",
+    "action": "visit",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "आपके चेक पर दस्तख़त मेल नहीं खाते",
+      "en": "The signature on your cheque does not match"
+    },
+    "todo": {
+      "hi": "ब्रांच में एक फ़ोटो ID के साथ जाना है।",
+      "en": "Visit the branch with a photo ID"
+    },
+    "item": {
+      "hi": "फ़ोटो ID",
+      "en": "photo ID"
+    },
+    "question": {
+      "hi": "फ़ोटो ID आपके पास है?",
+      "en": "Do you have the photo ID?"
+    },
+    "recipientEn": "Joseph Mathew",
+    "letterLang": "en"
+  }
+}

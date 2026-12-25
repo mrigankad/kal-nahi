@@ -1,0 +1,80 @@
+import { dayMonth, fullDate, isIso } from './dates';
+
+/** Everything a reply is allowed to mention. */
+export type Facts = {
+  sender: string | null;
+  recipient: string | null;
+  reference: string | null;
+  amount: number | null;
+  dates: string[];
+  item: string | null;
+  said: string | null;
+};
+
+export const latin = (s: string) => s.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966));
+export const numbersIn = (s: string) => (latin(s).match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, '').replace(/\.0+$/, '').replace(/^0+(?=\d)/, ''));
+
+const EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+const plain = (s: string) => s.normalize('NFD').replace(/\u093c/g, '').toLowerCase();
+const monthNo = (w: string) => {
+  const p = plain(w);
+  const i = EN.findIndex((m) => m === p || (p.length >= 3 && m.startsWith(p)));
+  return (i >= 0 ? i : HI.findIndex((m) => plain(m) === p)) + 1;
+};
+/** "16 December" and "December 16" both become "12-16". */
+export function datesIn(s: string) {
+  const out: string[] = [];
+  const t = latin(s);
+  for (const m of t.matchAll(/(\d{1,2})(?:st|nd|rd|th)?\s+([\p{L}\p{M}]+)/gu)) if (monthNo(m[2])) out.push(`${monthNo(m[2])}-${+m[1]}`);
+  for (const m of t.matchAll(/([\p{L}\p{M}]+)\s+(\d{1,2})(?!\d)/gu)) if (monthNo(m[1])) out.push(`${monthNo(m[1])}-${+m[2]}`);
+  return out;
+}
+
+// Ordinary words that start with a capital in a letter without being anybody's name.
+const COMMON = new Set(
+  ('dear sir madam team i re regarding subject claim claims number no complaint consumer account policy department customer care ' +
+    'thank thanks yours sincerely faithfully regards kind best please kindly the this that my we you it as in on at for if a an and to of with ' +
+    'enclosed attached could would can may rs inr kyc pan id fd ref reference letter insurance health bank ' + EN.join(' ')).split(' '),
+);
+
+const DAYS: Record<string, string> = { monday: 'सोमवार', tuesday: 'मंगलवार', wednesday: 'बुधवार', thursday: 'गुरुवार', friday: 'शुक्रवार', saturday: 'शनिवार', sunday: 'रविवार' };
+
+/** Returns what the text says that no fact supports. An empty list means the reply can be shown. */
+export function strangers(text: string, f: Facts): string[] {
+  const factText = [f.sender, f.recipient, f.reference, f.item, f.said, f.amount === null ? null : String(f.amount), ...f.dates.filter(isIso).flatMap((d) => [fullDate(d, 'en'), fullDate(d, 'hi')])]
+    .filter(Boolean).join(' \n ');
+  const okNumbers = new Set(numbersIn(factText));
+  const okDates = new Set(datesIn(factText));
+  const okWords = new Set((factText.match(/[A-Za-z]+/g) ?? []).map((w) => w.toLowerCase()));
+  // A day of the week said in one language may be written in the other.
+  for (const [en, hi] of Object.entries(DAYS)) if (plain(factText).includes(plain(hi))) okWords.add(en);
+  const bad = new Set<string>();
+  for (const [en, hi] of Object.entries(DAYS)) if (plain(text).includes(plain(hi)) && !plain(factText).includes(plain(hi)) && !okWords.has(en)) bad.add(hi);
+  for (const n of numbersIn(text)) if (!okNumbers.has(n)) bad.add(n);
+  for (const d of datesIn(text)) if (!okDates.has(d)) bad.add(`date ${d}`);
+  for (const line of text.split(/\n|(?<=[.!?:])\s+/)) {
+    const words = line.match(/[A-Za-z]+/g) ?? [];
+    words.forEach((w, i) => {
+      if (i > 0 && /^[A-Z]/.test(w) && !okWords.has(w.toLowerCase()) && !COMMON.has(w.toLowerCase())) bad.add(w);
+    });
+  }
+  if (/\[[^\]]*\]|_{3,}|<[^>]+>/.test(text)) bad.add('blank to fill');
+  return [...bad];
+}
+
+export const rupees = (n: number) => '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(n);
+
+/** Splits the reply so the screen can mark each fact. Longest facts first, so parts do not overlap. */
+export function mark(text: string, f: Facts): { text: string; fact: boolean }[] {
+  const spell = new Set<string>();
+  const put = (s: string | null | undefined) => s && s.length > 2 && spell.add(s);
+  [f.reference, f.sender, f.recipient, f.item].forEach(put);
+  if (f.amount !== null) [rupees(f.amount), rupees(f.amount).slice(1)].forEach(put);
+  for (const d of f.dates.filter(isIso)) for (const l of ['en', 'hi'] as const) [fullDate(d, l), dayMonth(d, l)].forEach(put);
+  const parts = [...spell].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!parts.length) return [{ text, fact: false }];
+  return text.split(new RegExp(`(${parts.join('|')})`, 'gi')).filter(Boolean).map((t) => ({ text: t, fact: parts.some((p) => new RegExp(`^${p}$`, 'i').test(t)) }));
+}
+
+export const factCount = (text: string, f: Facts) => new Set(mark(text, f).filter((m) => m.fact).map((m) => m.text.toLowerCase())).size;
