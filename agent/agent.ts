@@ -48,7 +48,7 @@ export class Agent {
   constructor(private d: Deps) {}
   private today = () => this.d.today?.() ?? new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
   private note(t: Task, what: Step['what'], text: string) { t.steps.push({ at: new Date().toISOString(), what, text }); this.d.store.save(t); }
-  private ask(t: Task, a: Omit<Ask, 'id' | 'at'>) { t.ask = { ...a, id: id(), at: new Date().toISOString() }; t.state = 'waiting'; this.note(t, a.kind === 'approve' ? 'draft' : 'ask', a.text); }
+  private ask(t: Task, a: Omit<Ask, 'id' | 'at'>) { t.ask = { ...a, id: id(), at: new Date().toISOString() }; t.state = 'waiting'; this.note(t, a.kind === 'approve' ? 'draft' : 'ask', a.kind === 'paper' ? `Can you add a photo of your ${a.text}?` : a.text); }
 
   /** Looks for new mail, wakes what was put aside, and carries on with anything a restart cut short. */
   async round() {

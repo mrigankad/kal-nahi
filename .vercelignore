@@ -4,3 +4,4 @@ scripts
 out-app
 .env*
 docs
+agent

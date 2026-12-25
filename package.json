@@ -9,7 +9,9 @@
     "start": "next start -p 3040",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "app": "node scripts/build-app.mjs"
+    "app": "node scripts/build-app.mjs",
+    "agent": "npm --prefix agent start",
+    "agent:practice": "npm --prefix agent run practice"
   },
   "dependencies": {
     "@capacitor/app": "^9.0.3",
