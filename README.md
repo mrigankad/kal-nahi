@@ -84,6 +84,7 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 - **Shows the reply in your language,** so you know what you are sending.
 - **Tells you when it leaves something out.** If a sentence with your words does not pass the checks, the app says so and you can add it yourself.
 - **Runs as an Android app,** with real notifications and the phone's own share menu.
+- **Takes letters from other apps.** In Google Photos, WhatsApp or email, press Share and choose Kal Nahi. On Android this works when you add the web app to your home screen, and in the Android app from version 0.2.0.
 
 ## Try it
 

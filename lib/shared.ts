@@ -1,0 +1,34 @@
+'use client';
+import { registerPlugin } from '@capacitor/core';
+import { onPhone } from './phone';
+
+type Given = { type?: string; data?: string };
+const Android = registerPlugin<{ take(): Promise<Given>; addListener(e: 'shared', f: () => void): Promise<{ remove(): Promise<void> }> }>('SharedLetter');
+const OK = /^image\/|^application\/pdf$/;
+
+/** True while the page is opening because a letter was shared to it. */
+export const sharing = () => new URLSearchParams(window.location.search).has('shared');
+
+/** Letters sent here from another app, such as WhatsApp or email. Each one is handed over once, so it is never paid for twice. */
+export function onShared(got: (f: File) => void): () => void {
+  const give = (b: Blob) => { if (OK.test(b.type)) got(new File([b], 'letter', { type: b.type })); };
+  if (onPhone()) {
+    const take = () => Android.take().then(async ({ type, data }) => { if (type && data) give(await (await fetch(`data:${type};base64,${data}`)).blob()); })
+      .catch(() => got(new File([], 'letter', { type: 'image/jpeg' }))); // Did not open. The camera screen says so.
+    const on = Android.addListener('shared', take);
+    void take();
+    return () => { void on.then((h) => h.remove()).catch(() => {}); };
+  }
+  if (!('serviceWorker' in navigator)) return () => {};
+  // Only used for sharing. It does not keep pages or letters.
+  if (process.env.NODE_ENV === 'production') navigator.serviceWorker.register('/share-worker.js').catch(() => {});
+  if (sharing()) {
+    window.history.replaceState(null, '', '/');
+    void caches.open('shared-letter').then(async (c) => {
+      const r = await c.match('/letter');
+      await c.delete('/letter');
+      if (r) give(await r.blob());
+    }).catch(() => {});
+  }
+  return () => {};
+}

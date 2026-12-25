@@ -13,6 +13,7 @@ import { Beside } from './beside';
 import { Start } from './start';
 import { Photo } from './photo';
 import { onBackButton, onPhone, onReminder } from '@/lib/phone';
+import { onShared, sharing } from '@/lib/shared';
 import { isOpen, LangCtx } from './parts';
 import { useSay } from './say';
 
@@ -37,7 +38,7 @@ export function App() {
     const sync = () => { setView(fromHash()); window.scrollTo(0, 0); };
     sync();
     // The first visit starts with the short tour. A link to a screen skips it.
-    if (!window.location.hash && !localStorage.getItem(TOURED)) setView({ at: 'start' });
+    if (!window.location.hash && !sharing() && !localStorage.getItem(TOURED)) setView({ at: 'start' });
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
   }, [choose]);
@@ -81,13 +82,16 @@ export function App() {
 
   const dropped = useRef<File | null>(null);
   const [over, setOver] = useState(false);
+  // Counts the files handed in, so a second shared letter starts afresh even when the camera is already open.
+  const [turn, setTurn] = useState(0);
+  const take = useCallback((f: File) => { dropped.current = f; setTurn((n) => n + 1); go({ at: 'photo' }); }, [go]);
+  useEffect(() => onShared(take), [take]);
   const drop = (e: DragEvent) => {
     e.preventDefault();
     setOver(false);
     const f = e.dataTransfer.files[0];
     if (!f || !/^image\/|pdf$/.test(f.type) || view.at === 'photo') return;
-    dropped.current = f;
-    go({ at: 'photo' });
+    take(f);
   };
   const finishTour = (then: 'home' | 'photo' | string) => {
     try { localStorage.setItem(TOURED, '1'); } catch { /* It shows again next time. */ }
@@ -121,7 +125,7 @@ export function App() {
     <LangCtx.Provider value={{ lang, setLang, say, prepare }}>
       <div className={`shell ${tour ? 'tour' : pair ? 'pair' : ''}`} onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setOver(true); } }} onDragLeave={(e) => { if (!e.relatedTarget) setOver(false); }} onDrop={drop}>
         {ready && !tour && <Side at={view.at} waiting={letters.filter(isOpen).length} go={go} />}
-        <div className="stage" key={`${view.at}${'id' in view ? view.id : ''}`}>{screen}</div>
+        <div className="stage" key={`${view.at}${'id' in view ? view.id : ''}${view.at === 'photo' ? turn : ''}`}>{screen}</div>
         {pair && <Beside letter={letter} src={src} />}
         {over && <div className="dropping" aria-hidden="true"><span>{lang === 'hi' ? 'यहाँ छोड़ें' : say('Drop it here')}</span></div>}
       </div>
