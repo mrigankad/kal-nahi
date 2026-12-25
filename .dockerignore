@@ -1,0 +1,9 @@
+node_modules
+.next
+out-app
+android
+docs
+.git
+.vercel
+.env*
+*.apk
