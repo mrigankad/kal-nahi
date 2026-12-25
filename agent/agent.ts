@@ -157,11 +157,19 @@ export class Agent {
     }
   }
 
+  /** Starts again from the message itself. A reply that may already have gone is never tried twice. */
+  async again(t: Task) {
+    if (t.state !== 'failed' || t.draft) return;
+    this.d.store.tasks.splice(this.d.store.tasks.indexOf(t), 1);
+    await this.work(this.take(t.item));
+  }
+
   /** An answer from the app or WhatsApp. The first one counts. Returns what to tell the person who answered. */
   async answer(askId: string, heard: Heard): Promise<string> {
     const t = this.d.store.tasks.find((x) => x.ask?.id === askId);
     if (!t?.ask || t.state !== 'waiting') return 'This is already answered.';
-    const ask = t.ask; heard.text = pick(ask, heard.text);
+    const ask = t.ask;
+    if (ask.kind !== 'approve') heard.text = pick(ask, heard.text);
     if (ask.kind === 'paper' && heard.file) {
       t.state = 'working'; this.busy.add(t.id);
       const p = await (this.d.papers ?? checkPaper)(heard.file, ask.text, [this.d.owner]).catch(() => null).finally(() => this.busy.delete(t.id));
@@ -174,7 +182,7 @@ export class Agent {
       const v = verdict(heard.text);
       if (v === 'send') return this.send(t, heard);
       if (v === 'stop') { t.state = 'stopped'; t.ask = undefined; this.note(t, 'done', 'You chose not to send it'); return 'Not sent.'; }
-      if (/^(?:2|change something)$/i.test(heard.text)) return 'What should I change? Tell me in your own words.';
+      if (!heard.text.trim() || /^(?:\d|change something)$/i.test(heard.text.trim())) return 'What should I change? Tell me in your own words.';
     }
     t.answers.push(heard); t.ask = undefined; t.draft = undefined; t.state = 'working';
     t.chat.push({ role: 'user', content: ask.kind === 'approve' ? `The owner wants this changed: ${heard.text}` : `The owner answered: ${heard.text}${heard.file ? ' It is checked and will be attached to your reply.' : ''}` });

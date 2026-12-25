@@ -38,8 +38,8 @@ export function problems(t: Task, d: Draft, owner: string): string[] {
 export const seal = (d: Draft) => createHash('sha256').update(JSON.stringify([d.to, d.subject, d.body, d.files.map((f) => f.path)])).digest('hex').slice(0, 16);
 
 /** The owner's yes to a reply. Anything that is not plainly one of these is read as a wish to change it. */
-const YES = /^(?:1|send|send it|yes|yes send|ok send|haan|haan bhej do|bhej do|bhejo|हाँ|हां|भेजो|भेज दो|भेज दें|हाँ भेज दो|हां भेज दो)$/i;
-const NO = /^(?:3|do not send|don't send|dont send|no|stop|cancel|nahi|mat bhejo|नहीं|मत भेजो|रहने दो)$/i;
+const YES = /^(?:send|send it|yes|yes send|ok send|haan|haan bhej do|bhej do|bhejo|हाँ|हां|भेजो|भेज दो|भेज दें|हाँ भेज दो|हां भेज दो)$/i;
+const NO = /^(?:do not send|don't send|dont send|no|stop|cancel|nahi|mat bhejo|नहीं|मत भेजो|रहने दो)$/i;
 export function verdict(text: string): 'send' | 'stop' | 'change' {
   const t = text.trim().replace(/[.!।,]+/g, '').replace(/\s+/g, ' ').replace(/’/g, "'");
   return YES.test(t) ? 'send' : NO.test(t) ? 'stop' : 'change';

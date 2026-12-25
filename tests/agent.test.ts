@@ -4,6 +4,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Agent, type Deps } from '../agent/agent';
+import { Phone } from '../agent/phone';
 import { cleanQuery, dateIsWritten, isPublic, verdict } from '../agent/rules';
 import { read } from '../agent/search';
 import { Store } from '../agent/store';
@@ -54,9 +55,9 @@ describe('nothing leaves without a yes', () => {
     await s.say('send'); expect(s.sent).toHaveLength(0); expect(s.task().state).toBe('failed');
   });
   it('takes only a plain yes as a yes', () => {
-    for (const t of ['Send', '1', 'haan bhej do', 'भेज दो', 'हाँ', 'yes.']) expect(verdict(t)).toBe('send');
-    for (const t of ['yes but change the day', 'send it to my brother', 'maybe', 'ok', 'Change something', '']) expect(verdict(t)).toBe('change');
-    for (const t of ['3', 'Do not send', 'don’t send', 'मत भेजो']) expect(verdict(t)).toBe('stop');
+    for (const t of ['Send', 'haan bhej do', 'भेज दो', 'हाँ', 'yes.']) expect(verdict(t)).toBe('send');
+    for (const t of ['yes but change the day', 'send it to my brother', 'maybe', 'ok', '1', 'Change something', '']) expect(verdict(t)).toBe('change');
+    for (const t of ['Do not send', 'don’t send', 'मत भेजो']) expect(verdict(t)).toBe('stop');
   });
 });
 
@@ -111,5 +112,30 @@ describe('letters, dates and papers', () => {
   it('never puts a task aside until after its last date', async () => {
     const s = setup([['note_last_date', { date: '2027-01-04' }], ['remind_later', { date: '2027-01-06', why: '' }], ['remind_later', { date: '2027-01-02', why: '' }]]);
     await s.agent.round(); expect(s.task().remindOn).toBe('2027-01-02');
+  });
+});
+
+describe('WhatsApp and the app together', () => {
+  const two = [mail(), mail({ id: 'b', from: { name: 'Bank', address: 'b@bank.example' }, subject: 'Form' })];
+  const both = async () => {
+    const s = setup([], two, { think: async (m) => { const n = m.filter((x) => (x as { role: string }).role === 'assistant').length, [name, a] = [ASK, REPLY][n] ?? ['finish', {}]; return { content: '', call: { id: `c${n}`, type: 'function', function: { name, arguments: JSON.stringify(a) } } }; } });
+    const out: string[] = []; let clock = 1000;
+    const phone = new Phone(s.agent, s.store, async (t) => { out.push(t); }, () => clock);
+    await s.agent.round(); await phone.update();
+    return { ...s, phone, out, type: (text: string, at = ++clock) => phone.hear({ text, at }), rest: () => vi.waitFor(() => { if (s.store.tasks.some((t) => t.state === 'working')) throw new Error('busy'); }) };
+  };
+  it('asks one thing at a time', async () => { const s = await both(); expect(s.out).toHaveLength(1); expect(s.out[0]).toContain('1. Monday 4 January at 11 AM'); });
+  it('does not take a number as a yes to sending', async () => {
+    const s = await both(); await s.type('1'); await s.rest(); await s.phone.update(); await s.type('1'); await s.rest(); await s.phone.update();
+    expect(s.out.at(-1)).toContain('Type *send*');
+    await s.type('1'); expect(s.sent).toHaveLength(0);
+    await s.type('send'); expect(s.sent).toHaveLength(1);
+  });
+  it('drops an answer typed before the question was there', async () => {
+    const s = await both(); const first = s.store.tasks.find((t) => s.out[0].includes(t.item.from.name))!;
+    await s.agent.answer(first.ask!.id, { text: '1', via: 'app', at: '' }); await s.rest(); await s.phone.update();
+    expect(s.out).toContain('Done in the app, so nothing to do here.');
+    const before = s.store.tasks.flatMap((t) => t.answers).length;
+    await s.type('send', 5); expect(s.store.tasks.flatMap((t) => t.answers)).toHaveLength(before); expect(s.sent).toHaveLength(0);
   });
 });
