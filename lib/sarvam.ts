@@ -1,4 +1,5 @@
 import 'server-only';
+import { LANGS, type Lang } from './langs';
 import type { Box, Line } from './types';
 
 const BASE = 'https://api.sarvam.ai';
@@ -113,14 +114,13 @@ export async function hear(audio: Blob, name: string, names: string[] = []): Pro
 }
 
 /** Bulbul. Text to an MP3. */
-export async function speak(text: string, lang: 'hi' | 'en'): Promise<Uint8Array<ArrayBuffer>> {
-  const r = await json('/text-to-speech', { text, language_code: lang === 'hi' ? 'hi-IN' : 'en-IN', model: 'bulbul:v4-flash', speaker: 'shubh_hi_ecomm', output_audio_codec: 'mp3', pace: 0.95, enable_preprocessing: true }, 30_000);
+export async function speak(text: string, lang: Lang): Promise<Uint8Array<ArrayBuffer>> {
+  const r = await json('/text-to-speech', { text, language_code: LANGS[lang].code, model: 'bulbul:v4-flash', speaker: LANGS[lang].voice, output_audio_codec: 'mp3', pace: 0.95, enable_preprocessing: true }, 30_000);
   return Uint8Array.from(Buffer.from(r.audios[0], 'base64'));
 }
 
 /** Sarvam's translator. Used so a person can hear exactly what their reply says before it goes. */
-export async function translate(text: string, from: 'hi' | 'en', to: 'hi' | 'en'): Promise<string> {
-  const code = { hi: 'hi-IN', en: 'en-IN' };
-  const r = await json('/translate', { input: text, source_language_code: code[from], target_language_code: code[to], model: 'mayura:v1', mode: 'formal' }, 15_000);
+export async function translate(text: string, from: Lang, to: Lang): Promise<string> {
+  const r = await json('/translate', { input: text, source_language_code: LANGS[from].code, target_language_code: LANGS[to].code, model: 'mayura:v1', mode: 'formal' }, 15_000);
   return String(r.translated_text ?? '').trim().replaceAll('डिस्चार्ज सारांश', 'डिस्चार्ज समरी');
 }

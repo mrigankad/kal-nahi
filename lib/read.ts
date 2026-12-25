@@ -37,7 +37,7 @@ const squash = (s: string) => latin(s).replace(/[^\p{L}\p{M}\d]/gu, '').toLowerC
 
 /** Does the second reading of the page show the same value? */
 const shows = {
-  days: (t: string, n: number) => [...latin(t).matchAll(/(\d+)\s*(?:\([^)]*\)\s*)?(?:working |calendar )?(?:days?|दिन)/gi)].some((m) => +m[1] === n),
+  days: (t: string, n: number) => [...latin(t).matchAll(/(\d+)\s*(?:\([^)]*\)\s*)?(?:working |calendar )?(?:days?|दिन|दिवस|দিন|દિવસ|ದಿನ|ദിവസ|ਦਿਨ|ଦିନ|நாட்|நாள்|రోజు)/gi)].some((m) => +m[1] === n),
   date: (t: string, iso: string) => isIso(iso) && (datesIn(t).includes(`${+iso.slice(5, 7)}-${+iso.slice(8)}`) || latin(t).match(/\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}/g)?.some((d) => { const [a, b] = d.split(/[/.-]/); return +a === +iso.slice(8) && +b === +iso.slice(5, 7); }) === true),
   amount: (t: string, n: number) => numbersIn(t).includes(String(n)),
   words: (t: string, w: string) => squash(t).includes(squash(w)),

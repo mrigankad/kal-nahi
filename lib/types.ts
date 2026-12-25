@@ -1,4 +1,5 @@
-export type Lang = 'hi' | 'en';
+import type { Lang, Main } from './langs';
+export type { Lang, Main };
 export type Both = { hi: string; en: string };
 export type Box = [number, number, number, number];
 
@@ -40,7 +41,7 @@ export type Info = {
   question: Both;
   item: Both;
   recipientEn: string;
-  letterLang: Lang;
+  letterLang: Main;
 };
 
 export type AskWhy = 'no_letter_date' | 'days_unclear' | 'days_short' | 'from_receipt' | 'two_dates' | 'date_unclear' | 'none';
@@ -49,7 +50,7 @@ export type Due =
   | { state: 'ask'; why: AskWhy; options?: string[]; days?: number };
 
 export type Answer = 'yes' | 'no' | 'unsure';
-export type Reply = { subject: string; body: string; meaning: Both; checked: number; source: 'model' | 'template' };
+export type Reply = { subject: string; body: string; meaning: Both; checked: number; source: 'model' | 'template'; /** They added something, but no sentence passed the checks. */ leftOut?: boolean };
 
 /** What we saw on the paper the person wants to send with the reply. */
 export type Paper = { right: boolean; title: string | null; name: 'seen' | 'missing' | 'unknown'; whole: boolean; readable: boolean; sample?: string };

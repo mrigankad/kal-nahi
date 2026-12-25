@@ -1,4 +1,5 @@
 import { dayMonth, fullDate, isIso } from './dates';
+import names from './names.json';
 
 /** Everything a reply is allowed to mention. */
 export type Facts = {
@@ -11,16 +12,20 @@ export type Facts = {
   said: string | null;
 };
 
-export const latin = (s: string) => s.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966));
+// Each Indian script has its own ten digits, in the same order.
+export const latin = (s: string) => s.replace(/[०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-౯೦-೯൦-൯]/g, (d) => String((d.charCodeAt(0) - 0x966) % 0x80));
 export const numbersIn = (s: string) => (latin(s).match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, '').replace(/\.0+$/, '').replace(/^0+(?=\d)/, ''));
 
 const EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-const HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
-const plain = (s: string) => s.normalize('NFD').replace(/\u093c/g, '').toLowerCase();
+const OTHERS = Object.values(names).filter((n) => n.months[0] !== 'January');
+// Bengali and Odia write January with a long or a short i.
+const plain = (s: string) => s.normalize('NFD').replace(/[\u093c\u200c\u200d]/g, '').replace(/\u09c0/g, '\u09bf').replace(/\u0b40/g, '\u0b3f').toLowerCase();
+// Many languages join "by" or "of" to the end of the month.
+const same = (month: string, w: string) => month === w || (month.length >= 4 && w.startsWith(month));
 const monthNo = (w: string) => {
   const p = plain(w);
   const i = EN.findIndex((m) => m === p || (p.length >= 3 && m.startsWith(p)));
-  return (i >= 0 ? i : HI.findIndex((m) => plain(m) === p)) + 1;
+  return (i >= 0 ? i : Math.max(-1, ...OTHERS.map((n) => n.months.findIndex((m) => same(plain(m), p))))) + 1;
 };
 /** "16 December" and "December 16" both become "12-16". */
 export function datesIn(s: string) {
@@ -38,7 +43,17 @@ const COMMON = new Set(
     'enclosed attached could would can may rs inr kyc pan id fd ref reference letter insurance health bank ' + EN.join(' ')).split(' '),
 );
 
-const DAYS: Record<string, string> = { monday: 'सोमवार', tuesday: 'मंगलवार', wednesday: 'बुधवार', thursday: 'गुरुवार', friday: 'शुक्रवार', saturday: 'शनिवार', sunday: 'रविवार' };
+/** How days are also written and said: with endings joined on, or by another name. */
+const SPOKEN_DAYS = [
+  ['इतवार', 'ஞாயிறு', 'ஞாயிற்று', 'ఆదివార', 'ഞായ'], ['திங்கள்', 'திங்கட்', 'సోమవార', 'തിങ്ക'], ['செவ்வாய்', 'మంగళవార', 'ചൊവ്വ'], ['புதன்', 'బుధవార', 'ബുധ'],
+  ['बृहस्पतिवार', 'வியாழ', 'గురువార', 'లక్ష్మీవార', 'വ്യാഴ'], ['जुम्मा', 'வெள்ளி', 'శుక్రవార', 'വെള്ളി'], ['शनिचर', 'சனி', 'శనివార', 'ശനി', 'ਸ਼ਨਿੱਚਰ'],
+].map((d) => d.map(plain));
+
+/** Which days of the week are named, in any of our languages. Sunday is 0. */
+const daysIn = (s: string) => {
+  const p = plain(s);
+  return names.en.days.map((_, i) => i).filter((i) => SPOKEN_DAYS[i].some((d) => p.includes(d)) || Object.values(names).some((n) => (n === names.en ? new RegExp(`\\b${plain(n.days[i])}\\b`).test(p) : p.includes(plain(n.days[i])))));
+};
 
 /** Returns what the text says that no fact supports. An empty list means the reply can be shown. */
 export function strangers(text: string, f: Facts): string[] {
@@ -47,10 +62,11 @@ export function strangers(text: string, f: Facts): string[] {
   const okNumbers = new Set(numbersIn(factText));
   const okDates = new Set(datesIn(factText));
   const okWords = new Set((factText.match(/[A-Za-z]+/g) ?? []).map((w) => w.toLowerCase()));
-  // A day of the week said in one language may be written in the other.
-  for (const [en, hi] of Object.entries(DAYS)) if (plain(factText).includes(plain(hi))) okWords.add(en);
+  // A day of the week said in one language may be written in another.
+  const okDays = new Set(daysIn(factText));
+  okDays.forEach((i) => okWords.add(plain(names.en.days[i])));
   const bad = new Set<string>();
-  for (const [en, hi] of Object.entries(DAYS)) if (plain(text).includes(plain(hi)) && !plain(factText).includes(plain(hi)) && !okWords.has(en)) bad.add(hi);
+  for (const i of daysIn(text)) if (!okDays.has(i)) bad.add(names.en.days[i]);
   for (const n of numbersIn(text)) if (!okNumbers.has(n)) bad.add(n);
   for (const d of datesIn(text)) if (!okDates.has(d)) bad.add(`date ${d}`);
   for (const line of text.split(/\n|(?<=[.!?:])\s+/)) {
