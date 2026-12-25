@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Both, Info, Lang } from '@/lib/types';
 import * as I from './icons';
-import { Logo } from './logo';
+import { Logo, Opening } from './logo';
 import { useT } from './parts';
 
 type Kind = Info['kind'];
@@ -12,17 +12,44 @@ const KINDS: { kind: Kind; name: Both; eg: Both; art: string; sample: string }[]
   { kind: 'bank', name: { hi: 'बैंक', en: 'Bank' }, eg: { hi: 'KYC या खाता', en: 'KYC or an account' }, art: 'bank', sample: '22' },
   { kind: 'other', name: { hi: 'कुछ और', en: 'Other' }, eg: { hi: 'कोई भी चिट्ठी', en: 'Any other letter' }, art: 'pile', sample: '18' },
 ];
-const ART = ['drawer', 'scan', 'voice'];
 const LAST = 4;
 
+/** A short scene that plays once, or keeps going. A still takes its place if the film cannot play, or if less motion is asked for. */
+function Film({ name, wait = 0, loop = false }: { name: string; wait?: number; loop?: boolean }) {
+  const film = useRef<HTMLVideoElement>(null);
+  const [show, setShow] = useState<'film' | 'still' | null>(null);
+  useEffect(() => {
+    const v = film.current;
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShow('still'); return; }
+    v.muted = true;
+    let alive = true;
+    const still = () => { if (alive) setShow('still'); };
+    const start = setTimeout(() => { v.play().then(() => { if (alive) setShow('film'); }, still); }, wait);
+    const slow = setTimeout(() => { if (alive && v.readyState < 3) still(); }, wait + 2500);
+    return () => { alive = false; clearTimeout(start); clearTimeout(slow); };
+  }, [wait]);
+  return (
+    <>
+      <video ref={film} className={`film ${show === 'film' ? 'on' : ''}`} src={`/tour/${name}.mp4`} muted playsInline preload="auto" loop={loop} disablePictureInPicture onError={() => setShow('still')} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {show === 'still' && <img className="film on" src={`/tour/${name}.webp`} alt="" />}
+    </>
+  );
+}
+
+/** Words that arrive one after another, the way they are spoken. */
+const Spoken = ({ text, from }: { text: string; from: number }) => <>{text.split(' ').map((w, i) => <span key={i} className="word" style={{ animationDelay: `${from + i * 0.22}s` }}>{w} </span>)}</>;
+
 /** The short tour on the first visit: language, what it does, and the letter you have in mind. */
-export function Start({ done }: { done: (then: string) => void }) {
+export function Start({ done, first = false }: { done: (then: string) => void; first?: boolean }) {
   const { t, lang, setLang } = useT();
   const [step, setStep] = useState(0);
   const [kind, setKind] = useState<Kind | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
   const from = useRef<number | null>(null);
-  const move = (n: number) => setStep((s) => Math.max(0, Math.min(LAST, s + n)));
+  const [way, setWay] = useState(1);
+  const [opening, setOpening] = useState(first);
+  const move = (n: number) => { setWay(n); setOpening(false); setStep((s) => Math.max(0, Math.min(LAST, s + n))); };
   const stuck = step === 3 && !kind;
   const moved = useRef(false);
   useEffect(() => { if (moved.current) head.current?.focus({ preventScroll: true }); moved.current = true; }, [step]);
@@ -47,9 +74,10 @@ export function Start({ done }: { done: (then: string) => void }) {
   ] as const;
 
   return (
-    <main className="start" data-step={step}
+    <main className="start" data-step={step} data-way={way}
       onTouchStart={(e) => { from.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - (from.current ?? 0); if (from.current !== null && Math.abs(d) > 60 && !(d < 0 && stuck)) move(d < 0 ? 1 : -1); from.current = null; }}>
+      {opening && <Opening lang={lang} />}
       <header className="start-top">
         {step ? <button className="round w" onClick={() => move(-1)} aria-label={t('वापस', 'Back')}><I.Back /></button> : <Logo lang={lang} />}
         <div className="bits" role="img" aria-label={t(`${LAST + 1} में से ${step + 1}`, `Step ${step + 1} of ${LAST + 1}`)}>{Array.from({ length: LAST + 1 }, (_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
@@ -57,18 +85,22 @@ export function Start({ done }: { done: (then: string) => void }) {
       </header>
 
       <div className="scene" key={`a${step}`} aria-hidden="true">
+        {step === 0 && <Film name="drawer" wait={opening ? 1250 : 0} />}
+        {step === 1 && <Film key={lang} name={`scan-${lang}`} />}
+        {step === 2 && <Film name="voice" loop />}
+        {step === LAST && <Film name="ready" />}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={step < 3 ? `/art/start-${ART[step]}.webp` : step === 3 || !mine ? '/art/pile.webp' : mine.kind === 'other' ? '/art/letter.webp' : `/art/${mine.art}.webp`} alt="" className={step === LAST && mine && mine.kind !== 'other' ? 'photo' : ''} />
+        {step === 3 && <img key={mine?.kind ?? 'none'} src={!mine || mine.kind === 'other' ? '/art/pile.webp' : `/art/${mine.art}.webp`} alt="" className={mine && mine.kind !== 'other' ? 'photo' : 'thing'} />}
         {step === 1 && (
           <div className="float a card">
             <span className="small soft">{t('बुधवार तक का समय है', 'You have until Wednesday')}</span>
-            <span className="row" style={{ justifyContent: 'space-between' }}><b className="b" style={{ fontSize: 21, lineHeight: '28px' }}>{t('6 जनवरी', '6 January')}</b><b className="b small vio">{t('13 दिन बाकी', '13 days left')}</b></span>
-            <span className="bars" style={{ height: 16, marginTop: 6 }}>{Array.from({ length: 21 }, (_, i) => <i key={i} className={i < 8 ? 'gone' : ''} />)}</span>
+            <span className="row" style={{ justifyContent: 'space-between' }}><b className="b" style={{ fontSize: 21, lineHeight: '28px' }}>{t('6 जनवरी', '6 January')}</b><b className="b small vio">{t('12 दिन बाकी', '12 days left')}</b></span>
+            <span className="bars" style={{ height: 16, marginTop: 6 }}>{Array.from({ length: 21 }, (_, i) => <i key={i} className={i < 9 ? 'gone' : ''} style={{ animationDelay: `${2.5 + i * 0.03}s` }} />)}</span>
           </div>
         )}
         {step === 2 && (
           <>
-            <div className="float b said">{t('“हाँ, है मेरे पास”', '“Yes, I have it”')}</div>
+            <div className="float b said"><Spoken text={t('“हाँ, है मेरे पास”', '“Yes, I have it”')} from={0.55} /></div>
             <div className="float c card"><span className="done"><I.Check n={16} /></span><span><b className="b">{t('जवाब तैयार है', 'Your reply is ready')}</b><br /><span className="small soft">{t('हर बात चिट्ठी से मिलाई गई', 'Every fact matched with the letter')}</span></span></div>
           </>
         )}

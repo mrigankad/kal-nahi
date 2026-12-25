@@ -12,3 +12,12 @@ export function Logo({ lang }: { lang: 'hi' | 'en' }) {
 }
 
 export const Mark = () => <svg className="logo" height="38" viewBox="3 7 94 88" aria-hidden="true"><path fill="var(--violet)" d={MARK} /></svg>;
+
+/** The name writes itself in, then the tick on the envelope is drawn. Seen once, before the first tour. */
+export const Opening = ({ lang }: { lang: 'hi' | 'en' }) => (
+  <div className="opening" aria-hidden="true">
+    <svg viewBox={lang === 'hi' ? '3.0 -38.3 431.5 154.3' : '3.0 0.5 488.0 94.5'}>
+      <g className="ink"><path fill="#fff" d={lang === 'hi' ? HINDI : MARK} />{lang === 'en' && <path fill="#fff" d={ENGLISH} />}<path className="tick-on" d="M47 42L27.6 59L12.500 44" pathLength="1" /></g>
+    </svg>
+  </div>
+);
