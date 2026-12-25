@@ -43,12 +43,12 @@ function plainWords(kind: Kind, raw: Raw, action: Action): Pick<Info, 'headline'
 
 /** "₹2340" and "Rs. 2,340" both become "₹2,340". */
 const tidy = (s: string) =>
-  latin(s).trim().replace(/^(?:आप(?:का|की|के)|आपने) (?=बीमा कंपनी|बैंक|बिजली विभाग)/, '').replace(/पता का/g, 'पते का').replace(/(?:नई|नया) पते/g, 'नए पते')
+  latin(s).trim().replace(/^(?:आप(?:का|की|के)|आपने) (?=बीमा कंपनी|बैंक|बिजली विभाग)/, '').replace(/पता (?=का|सबूत)/g, 'पते ').replace(/पते सबूत/g, 'पते का सबूत').replace(/(आप|अप)(?:का|की|ना|नी) पते का/g, (_, w: string) => (w === 'आप' ? 'आपके' : 'अपने') + ' पते का').replace(/(?:नई|नया) पते/g, 'नए पते')
     .replace(/(?:₹|Rs\.?|रु\.?)\s?([\d,]+(?:\.\d+)?)/g, (_, n: string) => rupees(Number(n.replace(/,/g, ''))));
 const hindi = (s: string) => /[\u0900-\u097f]/.test(s);
 const english = (s: string) => (s.match(/[A-Za-z]{2,}/g) ?? []).some((w) => !/^(KYC|PAN|OTP|PIN|UPI|ID|FD|ATM)$/.test(w));
 
-type Words = { headline: Both; todo: Both; item: Both; recipient_en: string };
+type Words = { headline: Both; todo: Both; item: Both; recipient_en: string; /** The headline is still badly written after a second try. */ clumsy?: boolean };
 const LIMITS = { headline: 90, todo: 120, item: 50 } as const;
 
 /** Why a line cannot be shown, or null if it can. The only number allowed is the amount. */
@@ -61,6 +61,15 @@ function problem(b: Both, raw: Raw, max: number): string | null {
   return extra.length ? `has a number, a date or a number of days: ${extra.join(', ')}` : null;
 }
 
+const GOOD_HINDI = 'Is this a grammatically correct Hindi sentence that a careful Hindi teacher would leave unchanged?';
+const GOOD_ENGLISH = 'Is this a natural, correct English sentence that a careful editor would leave unchanged?';
+/** True for a headline that is badly put, like "Your bank has expired your address proof". Broken ones score under 0.2, good ones over 0.6.
+ * Each sentence is asked about alone: four in one question let broken ones through. */
+async function clumsy({ hi, en }: Both): Promise<boolean> {
+  const score = (sentence: string, instructions: string) => decide({ sentence }, { ok: { type: 'noul', instructions } }).then((a) => a.ok.noul ?? 1, () => 1);
+  return Math.min(...await Promise.all([score(hi, GOOD_HINDI), score(en, GOOD_ENGLISH)])) < 0.4;
+}
+
 async function describe(state: object, raw: Raw, kind: Kind): Promise<Words | null> {
   const ask = 'The letter, read by machine:\n' + JSON.stringify({ ...state, recipient: raw.recipient.value, amount: raw.amount.value === null ? null : rupees(raw.amount.value), wants: raw.items });
   let best: Words | null = null;
@@ -70,7 +79,9 @@ async function describe(state: object, raw: Raw, kind: Kind): Promise<Words | nu
     if (!w) continue;
     for (const k of ['headline', 'todo', 'item'] as const) w[k] = { hi: tidy(w[k].hi), en: tidy(w[k].en) };
     const bad = (['headline', 'todo', 'item'] as const).flatMap((k) => { const p = problem(w[k], raw, LIMITS[k]); return p ? [`${k}: ${p}`] : []; });
-    if (!bad.length) return w;
+    w.clumsy = await clumsy(w.headline);
+    if (!bad.length && !w.clumsy) return w;
+    if (w.clumsy) bad.push(`headline: "${w.headline.hi}" / "${w.headline.en}" is not a correct, natural sentence. If something expired, is due or is missing, start with that thing and do not say the sender did it.`);
     best = w;
     complaint = `\n\nYour last answer had these mistakes. Fix them:\n${bad.join('\n')}`;
   }
@@ -110,7 +121,7 @@ export async function explain(raw: Raw): Promise<Info> {
     : { hi: `${item.hi} आपके पास है?`, en: `Do you have ${/^(the|your|a|an|two|three) /i.test(item.en) ? '' : 'the '}${item.en}?` };
   return {
     kind, action, signs: list, suspicious,
-    headline: suspicious ? { hi: 'यह चिट्ठी नकली हो सकती है', en: 'This letter may be fake' } : pass(words?.headline, safe.headline, LIMITS.headline, fits?.headline.noul ?? 0),
+    headline: suspicious ? { hi: 'यह चिट्ठी नकली हो सकती है', en: 'This letter may be fake' } : pass(words?.headline, safe.headline, LIMITS.headline, words?.clumsy ? 0 : fits?.headline.noul ?? 0),
     todo: suspicious ? { hi: 'अभी पैसे या कोई नंबर मत भेजिए।', en: 'Do not send money or any number yet.' } : pass(words?.todo, safe.todo, LIMITS.todo, fits?.todo.noul ?? 0),
     item, question,
     recipientEn: (words && !hindi(words.recipient_en) && words.recipient_en.trim()) || raw.recipient.value || '',
