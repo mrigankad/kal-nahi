@@ -85,4 +85,4 @@ This tests the date rules, the fact matching and saved readings of 16 made-up le
 
 - It helps you answer a letter. It is not legal advice, and it does not say who is right.
 - Hindi and English only for now.
-- Limits on use are kept in memory, so they start again when the server restarts.
+- The public link reads a small number of new letters a day, because every reading costs money. Samples always work.

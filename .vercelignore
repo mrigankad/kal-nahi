@@ -1,0 +1,5 @@
+android
+tests
+scripts
+out-app
+.env*
