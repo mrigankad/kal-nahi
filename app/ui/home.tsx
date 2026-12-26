@@ -58,6 +58,7 @@ const SAMPLE_NOTE: Record<string, Both> = {
   '11': { hi: 'बिजली का बिल', en: 'An electricity bill' },
   '22': { hi: 'बैंक में KYC', en: 'KYC at the bank' },
   '18': { hi: 'हिंदी में लिखी चिट्ठी', en: 'A letter written in Hindi' },
+  '34': { hi: 'तमिल में लिखी चिट्ठी', en: 'A letter written in Tamil' },
   '26': { hi: 'एक अंक धुंधला है', en: 'One digit is smudged' },
   '28': { hi: 'दो अलग तारीख़ें लिखी हैं', en: 'It gives two different dates' },
   '29': { hi: 'नकली नोटिस', en: 'A fake notice' },

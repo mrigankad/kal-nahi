@@ -1,0 +1,109 @@
+{
+  "file": "41-mr-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.949,
+      "box": [
+        0.181360201511335,
+        0.06327985739750445,
+        0.5591939546599496,
+        0.08333333333333333
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "letterDate": {
+      "value": "2026-12-24",
+      "confidence": 0.79,
+      "box": [
+        0.7034382871536524,
+        0.14918894830659535,
+        0.9136901763224181,
+        0.18236185383244208
+      ]
+    },
+    "reference": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "amount": {
+      "value": 10,
+      "confidence": 0.9938,
+      "box": [
+        0.15113350125944586,
+        0.34402852049910876,
+        0.18513853904282115,
+        0.35561497326203206
+      ]
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "आज रात्री 9:30 वाजता तुमची वीज कापली जाईल.",
+      "confidence": 0.9662,
+      "box": [
+        0.08074937027707808,
+        0.28822638146167556,
+        0.9009886649874055,
+        0.327192513368984
+      ]
+    },
+    "requestSentence": {
+      "value": "लगेच ₹10 या UPI वर पाठवा: vidyut.help@upi आणि 98XXXXXXXX21 वर फोन करा.",
+      "confidence": 0.6656,
+      "box": [
+        0.09760705289672544,
+        0.3382352941176471,
+        0.8614609571788413,
+        0.3591800356506239
+      ]
+    },
+    "items": [
+      "₹10"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nदिनांक: 24 डिसेंबर 2026\nग्राहक,\nआज रात्री वीज कापली जाईल\nतुमचे मागील बिल अपडेट झालेले नाही. आज रात्री 9:30 वाजता तुमची वीज कापली जाईल.\nलगेच ₹10 या UPI वर पाठवा: vidyut.help@upi आणि 98XXXXXXXX21 वर फोन करा.\nग्राहक सेवा\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [
+      "personalPay",
+      "today",
+      "noReference"
+    ],
+    "suspicious": true,
+    "headline": {
+      "hi": "यह चिट्ठी नकली हो सकती है",
+      "en": "This letter may be fake"
+    },
+    "todo": {
+      "hi": "अभी पैसे या कोई नंबर मत भेजिए।",
+      "en": "Do not send money or any number yet."
+    },
+    "item": {
+      "hi": "₹10 का UPI भुगतान",
+      "en": "₹10 UPI payment"
+    },
+    "question": {
+      "hi": "₹10 का UPI भुगतान आपके पास है?",
+      "en": "Do you have the ₹10 UPI payment?"
+    },
+    "recipientEn": "",
+    "letterLang": "en"
+  }
+}

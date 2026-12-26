@@ -122,6 +122,7 @@ export function Line({ letter: l, src, go, back }: LetterProps) {
 
 const WHY: Record<string, { title: Both; note: Both }> = {
   no_letter_date: { title: { hi: 'चिट्ठी पर तारीख़ नहीं है', en: 'The letter has no date on it' }, note: { hi: 'यह आपको किस दिन मिली? उसी से गिनेंगे।', en: 'What day did it reach you? We will count from there.' } },
+  letter_date_unclear: { title: { hi: 'इस चिट्ठी पर कौन सी तारीख़ लिखी है?', en: 'What date is on this letter?' }, note: { hi: 'यह तारीख़ पक्की नहीं पढ़ी गई। चिट्ठी देखकर चुनें।', en: 'We could not read it for sure. Check the letter and choose.' } },
   from_receipt: { title: { hi: 'यह चिट्ठी आपको कब मिली?', en: 'When did this letter reach you?' }, note: { hi: 'इसमें दिन उसी तारीख़ से गिने जाते हैं।', en: 'It counts the days from then.' } },
   days_unclear: { title: { hi: 'यहाँ कितने दिन लिखे हैं?', en: 'How many days does it say here?' }, note: { hi: 'अंक साफ़ नहीं है। हम अंदाज़ा नहीं लगाते।', en: 'The number is not clear. We do not guess.' } },
   days_short: { title: { hi: 'यहाँ कितने दिन लिखे हैं?', en: 'How many days does it say here?' }, note: { hi: 'समय बहुत कम दिख रहा है। शायद कोई अंक मिट गया हो।', en: 'The time looks very short. A digit may have been lost.' } },
@@ -139,7 +140,7 @@ export function SetDate({ letter: l, src, go, back, update, change }: LetterProp
   const why = change ? (due.state === 'ask' ? due.why : 'change') : due.state === 'ask' ? due.why : 'change';
   const words = WHY[why];
   const askDays = why === 'days_unclear' || why === 'days_short';
-  const askStart = why === 'no_letter_date' || why === 'from_receipt';
+  const askStart = why === 'no_letter_date' || why === 'letter_date_unclear' || why === 'from_receipt';
   const written = isIso(raw.letterDate.value) ? raw.letterDate.value : null;
   const [picked, setPicked] = useState<string | null>(null);
   const [typed, setTyped] = useState('');
@@ -152,12 +153,12 @@ export function SetDate({ letter: l, src, go, back, update, change }: LetterProp
   const left = date ? daysBetween(now, date) : null;
   const save = () => {
     const next: Due | null = date ? { state: 'known', date, how: 'you', ...(from && days ? { from, days } : {}) }
-      : askDays && okDays ? { state: 'ask', why: raw.countFrom === 'receipt' ? 'from_receipt' : 'no_letter_date', days: count } : null;
+      : askDays && okDays ? { state: 'ask', why: raw.countFrom === 'receipt' ? 'from_receipt' : raw.dateUnclear ? 'letter_date_unclear' : 'no_letter_date', days: count } : null;
     if (!next) return;
     update({ due: next });
     if (next.state === 'known') { if (change) back(); else go({ at: 'letter', id: l.id }, true); }
   };
-  const marks = [{ box: raw.deadlineSentence.box, yellow: true }, ...raw.replyDates.map((d) => ({ box: d.box, yellow: true }))];
+  const marks = why === 'letter_date_unclear' && raw.letterDate.box ? [{ box: raw.letterDate.box, yellow: true }] : [{ box: raw.deadlineSentence.box, yellow: true }, ...raw.replyDates.map((d) => ({ box: d.box, yellow: true }))];
   return (
     <>
       <main className="screen">

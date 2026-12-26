@@ -19,7 +19,8 @@ async function ask<T>(path: string, body: FormData | object): Promise<T> {
   return j as T;
 }
 
-export const readLetter = (file: Blob) => { const f = new FormData(); f.append('file', file, 'letter'); return ask<{ raw: Raw }>('/api/read', f).then((r) => r.raw); };
+/** People mostly get letters in the language they chose, so it goes along as a hint. A wrong hint still reads. */
+export const readLetter = (file: Blob, lang: Lang) => { const f = new FormData(); f.append('file', file, 'letter'); f.append('lang', lang); return ask<{ raw: Raw }>('/api/read', f).then((r) => r.raw); };
 export const explainLetter = (raw: Raw) => ask<{ info: Info }>('/api/explain', { raw }).then((r) => r.info);
 /** The screen's language is a hint for what the person said, when the letters fit it. Marathi and Hindi look alike. */
 export const getReply = (l: Letter, answer: Answer, said: string, lang: Lang) => ask<{ reply: Reply }>('/api/reply', { raw: l.raw, info: l.info, due: l.due, answer, said, spoken: said && lang !== 'en' && inScript(said, lang) ? lang : undefined }).then((r) => r.reply);

@@ -1,0 +1,119 @@
+{
+  "file": "35-gu-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9479,
+      "box": [
+        0.0776382871536524,
+        0.013498217468805702,
+        0.9146035264483626,
+        0.18785204991087345
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "હેતલ પટેલ",
+      "confidence": 0.9885,
+      "box": [
+        0.08693954659949622,
+        0.20266488413547237,
+        0.23988664987405542,
+        0.237620320855615
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-17",
+      "confidence": 0.79,
+      "box": [
+        0.0776382871536524,
+        0.013498217468805702,
+        0.9146035264483626,
+        0.18785204991087345
+      ]
+    },
+    "reference": {
+      "value": "VN-300-7716",
+      "confidence": 0.9835,
+      "box": [
+        0.0776382871536524,
+        0.013498217468805702,
+        0.9146035264483626,
+        0.18785204991087345
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-04",
+        "confidence": 0.286,
+        "box": [
+          0.08942065491183879,
+          0.32486631016042783,
+          0.7128463476070529,
+          0.3511586452762923
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "તમને કયો દિવસ અનુકૂળ છે તે ૪ જાન્યુઆરી ૨૦૨૭ સુધીમાં અમને જણાવો.",
+      "confidence": 0.9406,
+      "box": [
+        0.08318639798488664,
+        0.3198663101604278,
+        0.719080604534005,
+        0.3561586452762923
+      ]
+    },
+    "requestSentence": {
+      "value": "તમારું જૂનું મીટર બદલવાનું છે.",
+      "confidence": 0.9455,
+      "box": [
+        0.08505037783375315,
+        0.2828787878787879,
+        0.3570151133501259,
+        0.31872549019607843
+      ]
+    },
+    "items": [],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nગ્રાહક નંબર: VN-300-7716 તારીખ: ૧૭ ડિસેમ્બર ૨૦૨૬\nપ્રિય હેતલ પટેલ,\nમીટર બદલવા વિશે\nતમારું જૂનું મીટર બદલવાનું છે.\nતમને કયો દિવસ અનુકૂળ છે તે ૪ જાન્યુઆરી ૨૦૨૭ સુધીમાં અમને જણાવો.\nThis image contains a signature. It does not contain any text.\nગ્રાહક સેવા\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "answer",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "आपका पुराना मीटर बदला जा रहा है",
+      "en": "Your old meter is being replaced"
+    },
+    "todo": {
+      "hi": "दिन बताएं।",
+      "en": "Tell the day."
+    },
+    "item": {
+      "hi": "दिन",
+      "en": "the day"
+    },
+    "question": {
+      "hi": "आप उन्हें क्या बताना चाहेंगे?",
+      "en": "What would you like to tell them?"
+    },
+    "recipientEn": "Hetal Patel",
+    "letterLang": "en"
+  }
+}

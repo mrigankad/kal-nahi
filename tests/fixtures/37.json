@@ -1,0 +1,120 @@
+{
+  "file": "37-ml-health.png",
+  "raw": {
+    "sender": {
+      "value": "Aarogyam General Insurance",
+      "confidence": 0.9527,
+      "box": [
+        0.29093198992443325,
+        0.1163101604278075,
+        0.707808564231738,
+        0.13680926916221034
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "ലത മേനോൻ",
+      "confidence": 0.9829,
+      "box": [
+        0.08630982367758186,
+        0.2521301247771836,
+        0.34190176322418137,
+        0.2857486631016043
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-14",
+      "confidence": 0.79,
+      "box": [
+        0.5982745591939547,
+        0.19909982174688057,
+        0.9130604534005038,
+        0.23271836007130126
+      ]
+    },
+    "reference": {
+      "value": "ACL/26/8033",
+      "confidence": 0.983,
+      "box": [
+        0.25818639798488663,
+        0.21212121212121213,
+        0.380352644836272,
+        0.2250445632798574
+      ]
+    },
+    "amount": {
+      "value": 18450,
+      "confidence": 0.9905,
+      "box": [
+        0.08290931989924433,
+        0.3305614973262032,
+        0.8112972292191436,
+        0.39359180035650626
+      ]
+    },
+    "days": {
+      "value": 15,
+      "confidence": 0.9949,
+      "box": [
+        0.08317380352644836,
+        0.3969607843137255,
+        0.7845843828715365,
+        0.4568716577540107
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "ഈ കത്തിന്റെ തീയതി മുതൽ 15 ദിവസത്തിനകം അവ അയയ്ക്കുക.",
+      "confidence": 0.9224,
+      "box": [
+        0.08317380352644836,
+        0.3969607843137255,
+        0.7845843828715365,
+        0.4568716577540107
+      ]
+    },
+    "requestSentence": {
+      "value": "നിങ്ങളുടെ ₹18,450 ക്ലെയിമിനൊപ്പം മരുന്നിന്റെ യഥാർത്ഥ ബില്ലുകൾ ലഭിച്ചിട്ടില്ല.",
+      "confidence": 0.79,
+      "box": [
+        0.08290931989924433,
+        0.3305614973262032,
+        0.8112972292191436,
+        0.39359180035650626
+      ]
+    },
+    "items": [
+      "മരുന്നിന്റെ യഥാർത്ഥ ബില്ലുകൾ"
+    ],
+    "text": "Aarogyam General Insurance\nHealth Claims Cell, 12 Banyan Road, Pune\nക്ലെയിം നമ്പർ: ACL/26/8033\nതീയതി: 14 ഡിസംബർ 2026\nപ്രിയ ലത മേനോൻ,\nക്ലെയിമിന് രേഖകൾ വേണം\nനിങ്ങളുടെ ₹18,450 ക്ലെയിമിനൊപ്പം മരുന്നിന്റെ യഥാർത്ഥ\nബില്ലുകൾ ലഭിച്ചിട്ടില്ല.\nഈ കത്തിന്റെ തീയതി മുതൽ 15 ദിവസത്തിനകം അവ\nഅയയ്ക്കുക.\nക്ലെയിം വിഭാഗം\nAarogyam General Insurance\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "health",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बीमा कंपनी ने आपका ₹18,450 का क्लेम रोका है",
+      "en": "Your insurer has paused your claim of ₹18,450"
+    },
+    "todo": {
+      "hi": "असली दवा के बिल भेजने हैं।",
+      "en": "Send the original medicine bills."
+    },
+    "item": {
+      "hi": "दवा के असली बिल",
+      "en": "original medicine bills"
+    },
+    "question": {
+      "hi": "दवा के असली बिल आपके पास है?",
+      "en": "Do you have the original medicine bills?"
+    },
+    "recipientEn": "Latha Menon",
+    "letterLang": "en"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "file": "38-pa-bank.png",
+  "raw": {
+    "sender": {
+      "value": "Udaan Jan Bank",
+      "confidence": 0.9794,
+      "box": [
+        0.16250629722921914,
+        0.024857397504456327,
+        0.6517254408060453,
+        0.08432263814616756
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "ਹਰਪ੍ਰੀਤ ਸਿੰਘ",
+      "confidence": 0.9814,
+      "box": [
+        0.08505037783375315,
+        0.2040017825311943,
+        0.272632241813602,
+        0.23806595365418895
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-15",
+      "confidence": 0.79,
+      "box": [
+        0.08506895465994962,
+        0.12950534759358287,
+        0.9098365869017633,
+        0.18733957219251338
+      ]
+    },
+    "reference": {
+      "value": "XXXX XXXX 6140",
+      "confidence": 0.9742,
+      "box": [
+        0.11649874055415617,
+        0.14884135472370766,
+        0.3721662468513854,
+        0.16310160427807488
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-12",
+        "confidence": 0.286,
+        "box": [
+          0.08879093198992444,
+          0.32620320855614976,
+          0.8192695214105793,
+          0.35071301247771836
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਪੈਨ ਕਾਰਡ ਅਤੇ ਪਤੇ ਦਾ ਸਬੂਤ ਲੈ ਕੇ 12 ਜਨਵਰੀ 2027 ਤੱਕ ਬ੍ਰਾਂਚ ਆਓ।",
+      "confidence": 0.9406,
+      "box": [
+        0.08148614609571789,
+        0.32120320855614976,
+        0.8265743073047859,
+        0.35571301247771836
+      ]
+    },
+    "requestSentence": {
+      "value": "ਤੁਹਾਡੇ ਖਾਤੇ ਦੀ KYC ਜਾਣਕਾਰੀ ਪੁਰਾਣੀ ਹੋ ਗਈ ਹੈ।",
+      "confidence": 0.9413,
+      "box": [
+        0.08379093198992443,
+        0.2828787878787879,
+        0.4955541561712846,
+        0.3164973262032086
+      ]
+    },
+    "items": [
+      "ਪੈਨ ਕਾਰਡ",
+      "ਪਤੇ ਦਾ ਸਬੂਤ"
+    ],
+    "text": "Udaan Jan Bank\nLakeview Branch, Ground Floor, Lakeview Arcade, Bengaluru\nਖਾਤਾ ਨੰਬਰ: XXXX XXXX 6140 \nਮਿਤੀ: 15 ਦਸੰਬਰ 2026\nਪਿਆਰੇ ਹਰਪ੍ਰੀਤ ਸਿੰਘ,\nਕੇਵਾਈਸੀ ਅੱਪਡੇਟ\nਤੁਹਾਡੇ ਖਾਤੇ ਦੀ KYC ਜਾਣਕਾਰੀ ਪੁਰਾਣੀ ਹੋ ਗਈ ਹੈ।\nਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਪੈਨ ਕਾਰਡ ਅਤੇ ਪਤੇ ਦਾ ਸਬੂਤ ਲੈ ਕੇ 12 ਜਨਵਰੀ 2027 ਤੱਕ ਬ੍ਰਾਂਚ ਆਓ।\nਇਹ ਕੋਈ ਤਸਵੀਰ ਨਹੀਂ ਹੈ। ਇਹ ਇੱਕ ਨੀਲੀ ਲਹਿਰਦਾਰ ਲਾਈਨ ਹੈ।\nਸ਼ਾਖਾ ਮੈਨੇਜਰ\nUdaan Jan Bank\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "bank",
+    "action": "visit",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बैंक ने KYC अपडेट के लिए कहा है",
+      "en": "Your bank has asked for a KYC update"
+    },
+    "todo": {
+      "hi": "शाखा में जाना है",
+      "en": "Go to the branch"
+    },
+    "item": {
+      "hi": "पैन कार्ड और पते का सबूत",
+      "en": "PAN card and address proof"
+    },
+    "question": {
+      "hi": "पैन कार्ड और पते का सबूत आपके पास है?",
+      "en": "Do you have the PAN card and address proof?"
+    },
+    "recipientEn": "Harpreet Singh",
+    "letterLang": "en"
+  }
+}

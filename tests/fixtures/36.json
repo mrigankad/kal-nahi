@@ -1,0 +1,127 @@
+{
+  "file": "36-kn-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9473,
+      "box": [
+        0.181360201511335,
+        0.06194295900178253,
+        0.5913098236775819,
+        0.08288770053475936
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "ಸುಮಾ ಹೆಗಡೆ",
+      "confidence": 0.9831,
+      "box": [
+        0.08630982367758186,
+        0.2004367201426025,
+        0.29719143576826196,
+        0.23138146167557933
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-18",
+      "confidence": 0.79,
+      "box": [
+        0.6417254408060453,
+        0.14963458110516933,
+        0.9130604534005038,
+        0.17745989304812834
+      ]
+    },
+    "reference": {
+      "value": "VN-300-8120",
+      "confidence": 0.9868,
+      "box": [
+        0.22984886649874056,
+        0.15819964349376114,
+        0.34886649874055414,
+        0.16844919786096257
+      ]
+    },
+    "amount": {
+      "value": 1860,
+      "confidence": 0.9924,
+      "box": [
+        0.27329974811083124,
+        0.28921568627450983,
+        0.33690176322418136,
+        0.3025846702317291
+      ]
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-02",
+        "confidence": 0.286,
+        "box": [
+          0.09005037783375315,
+          0.3226381461675579,
+          0.52455919395466,
+          0.34358288770053474
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "ದಯವಿಟ್ಟು 2 ಜನವರಿ 2027 ರೊಳಗೆ ಪಾವತಿಸಿ.",
+      "confidence": 0.9675,
+      "box": [
+        0.09697732997481108,
+        0.32575757575757575,
+        0.5201511335012594,
+        0.3422459893048128
+      ]
+    },
+    "requestSentence": {
+      "value": "ನವೆಂಬರ್ 2026 ರ ₹1,860 ಬಿಲ್ ಇನ್ನೂ ಪಾವತಿಯಾಗಿಲ್ಲ.",
+      "confidence": 0.79,
+      "box": [
+        0.09697732997481108,
+        0.2878787878787879,
+        0.6221662468513854,
+        0.30392156862745096
+      ]
+    },
+    "items": [
+      "₹1,860 ಬಿಲ್",
+      "ರಸೀದಿ ಸಂಖ್ಯೆ"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nಗ್ರಾಹಕ ಸಂಖ್ಯೆ: VN-300-8120\nದಿನಾಂಕ: 18 ಡಿಸೆಂಬರ್ 2026\nಪ್ರಿಯ ಸುಮಾ ಹೆಗಡೆ,\nವಿದ್ಯುತ್ ಬಿಲ್ ಬಾಕಿ ಇದೆ\nನವೆಂಬರ್ 2026 ರ ₹1,860 ಬಿಲ್ ಇನ್ನೂ ಪಾವತಿಯಾಗಿಲ್ಲ.\nದಯವಿಟ್ಟು 2 ಜನವರಿ 2027 ರೊಳಗೆ ಪಾವತಿಸಿ.\nಈಗಾಗಲೇ ಪಾವತಿಸಿದ್ದರೆ ರಸೀದಿ ಸಂಖ್ಯೆಯನ್ನು ಕಳುಹಿಸಿ.\nಗ್ರಾಹಕ ಸೇವೆ\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "आपके ₹1,860 बिजली का बिल बकाया है",
+      "en": "Your ₹1,860 electricity bill is pending"
+    },
+    "todo": {
+      "hi": "भुगतान करें और रसीद नंबर भेजें",
+      "en": "Pay and send the receipt number"
+    },
+    "item": {
+      "hi": "₹1,860 बिजली का बिल",
+      "en": "₹1,860 electricity bill"
+    },
+    "question": {
+      "hi": "₹1,860 बिजली का बिल आपके पास है?",
+      "en": "Do you have the ₹1,860 electricity bill?"
+    },
+    "recipientEn": "Suma Hegde",
+    "letterLang": "en"
+  }
+}

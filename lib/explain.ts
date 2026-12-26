@@ -33,11 +33,12 @@ const NAME: Record<Kind, Both> = { health: { hi: 'बीमा कंपनी',
 /** Safe wording for when the model's own words do not pass the check. */
 function plainWords(kind: Kind, raw: Raw, action: Action): Pick<Info, 'headline' | 'todo' | 'item'> {
   const amount = raw.amount.value === null ? '' : rupees(raw.amount.value);
-  const item = raw.items[0] ?? '';
+  // A name in a third script would sit oddly in a Hindi or an English line.
+  const item = raw.items.find((x) => !inOther(x)) ?? '';
   return {
     headline: amount ? { hi: `${NAME[kind].hi} ने ${amount} के बारे में लिखा है`, en: `${NAME[kind].en} wrote about ${amount}` } : { hi: `${NAME[kind].hi} ने आपको लिखा है`, en: `${NAME[kind].en} wrote to you` },
     todo: action === 'pay' ? { hi: 'बिल भरना है।', en: 'Pay the bill.' } : item ? { hi: `उन्हें यह चाहिए: ${item}`, en: `They want this: ${item}` } : { hi: 'जवाब देना है।', en: 'They want a reply.' },
-    item: { hi: item || 'माँगा गया काग़ज़', en: item || 'the paper they asked for' },
+    item: item ? { hi: item, en: item } : kind === 'power' && action === 'pay' ? { hi: 'बिजली का बिल', en: 'electricity bill' } : { hi: 'माँगा गया काग़ज़', en: 'the paper they asked for' },
   };
 }
 
@@ -45,6 +46,10 @@ function plainWords(kind: Kind, raw: Raw, action: Action): Pick<Info, 'headline'
 const tidy = (s: string) =>
   latin(s).trim().replace(/^(?:आप(?:का|की|के)|आपने) (?=बीमा कंपनी|बैंक|बिजली विभाग)/, '').replace(/पता (?=का|सबूत)/g, 'पते ').replace(/पते सबूत/g, 'पते का सबूत').replace(/(आप|अप)(?:का|की|ना|नी) पते का/g, (_, w: string) => (w === 'आप' ? 'आपके' : 'अपने') + ' पते का').replace(/(?:नई|नया) पते/g, 'नए पते')
     .replace(/(?:₹|Rs\.?|रु\.?)\s?([\d,]+(?:\.\d+)?)/g, (_, n: string) => rupees(Number(n.replace(/,/g, ''))));
+/** Letters of the nine languages that are written in neither Hindi nor English letters. Marathi looks like Hindi. */
+const inOther = (s: string) => /[\u0980-\u0d7f]/.test(s);
+/** Everyday Marathi words that Hindi does not have. */
+const marathi = (s: string) => (s.match(/(?:^|\s)(?:आहे|आहेत|नाही|पर्यंत|आणि|तुमच[^\s]*|आपल[^\s]*|करा|भरा|झाल[^\s]*)(?=[\s.,]|$)/g) ?? []).length > 1;
 const hindi = (s: string) => /[\u0900-\u097f]/.test(s);
 const english = (s: string) => (s.match(/[A-Za-z]{2,}/g) ?? []).some((w) => !/^(KYC|PAN|OTP|PIN|UPI|ID|FD|ATM)$/.test(w));
 
@@ -54,6 +59,8 @@ const LIMITS = { headline: 90, todo: 120, item: 50 } as const;
 /** Why a line cannot be shown, or null if it can. The only number allowed is the amount. */
 function problem(b: Both, raw: Raw, max: number): string | null {
   if (!hindi(b.hi) || hindi(b.en) || b.en.length < 3) return 'hi must be Hindi and en must be English';
+  if (inOther(b.hi) || /(?:^|\s)(?:वीज|आहे|नाही|पर्यंत|आणि|देयक)(?=\s|$)/.test(b.hi)) return `hi must be plain Hindi, not the language of the letter: "${b.hi}"`;
+  if (inOther(b.en)) return 'en must be English';
   if (english(b.hi)) return `hi has English letters: "${b.hi}"`;
   if (b.hi.length > max || b.en.length > max) return 'too long';
   const facts: Facts = { sender: null, recipient: null, reference: raw.reference.value, amount: raw.amount.value, dates: [], item: null, said: null };
@@ -124,7 +131,8 @@ export async function explain(raw: Raw): Promise<Info> {
     headline: suspicious ? { hi: 'यह चिट्ठी नकली हो सकती है', en: 'This letter may be fake' } : pass(words?.headline, safe.headline, LIMITS.headline, words?.clumsy ? 0 : fits?.headline.noul ?? 0),
     todo: suspicious ? { hi: 'अभी पैसे या कोई नंबर मत भेजिए।', en: 'Do not send money or any number yet.' } : pass(words?.todo, safe.todo, LIMITS.todo, fits?.todo.noul ?? 0),
     item, question,
-    recipientEn: (words && !hindi(words.recipient_en) && words.recipient_en.trim()) || raw.recipient.value || '',
-    letterLang: (state.letter.match(/[\u0900-\u097f]/g)?.length ?? 0) > state.letter.length * 0.3 ? 'hi' : 'en',
+    recipientEn: (words && !hindi(words.recipient_en) && !inOther(words.recipient_en) && words.recipient_en.trim()) || raw.recipient.value || '',
+    // The reply goes out in Hindi or English. A letter in any other language is answered in English.
+    letterLang: !marathi(state.letter) && (state.letter.match(/[\u0900-\u097f]/g)?.length ?? 0) > state.letter.length * 0.3 ? 'hi' : 'en',
   };
 }

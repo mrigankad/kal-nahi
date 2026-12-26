@@ -49,7 +49,7 @@ Press Share on a photo or PDF and choose Kal Nahi. This is the Android app readi
 
 हिन्दी · English · বাংলা · मराठी · తెలుగు · தமிழ் · ગુજરાતી · ಕನ್ನಡ · മലയാളം · ਪੰਜਾਬੀ · ଓଡ଼ିଆ
 
-Every screen, the question, the voice that reads it and your spoken answer work in all eleven. The reply goes out in the language of the letter, and the app tells you in yours what it says.
+Every screen, the question, the voice that reads it and your spoken answer work in all eleven. The letter itself can be written in any of them. A Hindi letter is answered in Hindi and all others in English, and the app tells you in your language what the reply says.
 
 ### On a laptop
 
@@ -94,7 +94,7 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 
 ## Try it
 
-**On the web.** Open [kal-nahi.vercel.app](https://kal-nahi.vercel.app) and choose **See a sample**. No account needed. The companies, people and numbers in the seven samples are made up.
+**On the web.** Open [kal-nahi.vercel.app](https://kal-nahi.vercel.app) and choose **See a sample**. No account needed. The companies, people and numbers in the eight samples are made up.
 
 **On Android.** Download the APK from the [latest release](https://github.com/mrigankad/kal-nahi/releases/latest) and open it. Android asks you to allow the install, because the app is not from the Play Store.
 
@@ -123,16 +123,16 @@ To read your own letters, add a Sarvam key. [Getting started](GETTING_STARTED.md
 
 ## How well it reads
 
-`npm test` checks the date rules, the fact matching, and saved readings of 16 made-up letters against their right answers. They include Hindi letters, a smudged number, two dates, no date and fakes.
+`npm test` checks the date rules, the fact matching, and saved readings of 27 made-up letters against their right answers. They include letters in all eleven languages, a smudged number, two dates, no date and fakes.
 
 The test letters are made up, and the test photos were made to look like phone photos. It has not been tried on a large set of real letters yet, so check the last date against the paper. The app shows you the line.
 
 ## Limits
 
 - It helps you answer a letter. It is not legal advice, and it does not say who is right.
-- It reads letters written in Hindi or English. Your own language can be any of the eleven.
+- It reads letters written in all eleven languages. The reply goes out in Hindi when the letter is in Hindi, and in English for all the others.
 - The sentences for the nine newer languages were drafted by machine and checked by code. Native readers have not gone through them yet. If a line sounds wrong, [tell us](https://github.com/mrigankad/kal-nahi/issues) or fix it in [`words`](words).
-- The public link and the Android app read real letters. Each person can read a few letters a day there, and there is a daily limit for everyone together, so the seven samples stay open even when the limit is reached.
+- The public link and the Android app read real letters. Each person can read a few letters a day there, and there is a daily limit for everyone together, so the eight samples stay open even when the limit is reached.
 
 ## The agent, on your own computer
 

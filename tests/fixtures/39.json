@@ -1,0 +1,126 @@
+{
+  "file": "39-od-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9663,
+      "box": [
+        0.23986146095717886,
+        0.10685383244206773,
+        0.7601385390428212,
+        0.1672103386809269
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "ସୁଜାତା ଦାସ",
+      "confidence": 0.9858,
+      "box": [
+        0.0856801007556675,
+        0.25257575757575756,
+        0.24366498740554157,
+        0.2866399286987522
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-19",
+      "confidence": 0.79,
+      "box": [
+        0.692103274559194,
+        0.20088235294117646,
+        0.9124307304785895,
+        0.23093582887700534
+      ]
+    },
+    "reference": {
+      "value": "VN-300-9045",
+      "confidence": 0.9461,
+      "box": [
+        0.08630982367758186,
+        0.20266488413547237,
+        0.33371536523929474,
+        0.2318270944741533
+      ]
+    },
+    "amount": {
+      "value": 3150,
+      "confidence": 0.9879,
+      "box": [
+        0.08505037783375315,
+        0.32967023172905524,
+        0.49366498740554154,
+        0.36640819964349375
+      ]
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-08",
+        "confidence": 0.286,
+        "box": [
+          0.09005037783375315,
+          0.3770053475935829,
+          0.46914357682619645,
+          0.40240641711229946
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "ଦୟାକରି 8 ଜାନୁଆରୀ 2027 ସୁଦ୍ଧା ବିଲ୍ ଦିଅନ୍ତୁ ।",
+      "confidence": 0.9531,
+      "box": [
+        0.08505037783375315,
+        0.3720053475935829,
+        0.47414357682619646,
+        0.40740641711229947
+      ]
+    },
+    "requestSentence": {
+      "value": "ନଭେମ୍ବର 2026 ର ₹3,150 ବିଲ୍ ଦିଆଯାଇନାହିଁ ।",
+      "confidence": 0.9341,
+      "box": [
+        0.08505037783375315,
+        0.32967023172905524,
+        0.49366498740554154,
+        0.36640819964349375
+      ]
+    },
+    "items": [
+      "ବିଦ୍ୟୁତ ବିଲ୍"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nଗ୍ରାହକ ସଂଖ୍ୟା : VN - 300 - 9045\nତାରିଖ : 19 ଡିସେମ୍ବର 2026\nପ୍ରିୟ ସୁଜାତା ଦାସ ,\nଆପଣଙ୍କ ବିଦ୍ୟୁତ ବିଲ୍ ବାକି ଅଛି\nନଭେମ୍ବର 2026 ର ₹3,150 ବିଲ୍ ଦିଆଯାଇନାହିଁ ।\nଦୟାକରି 8 ଜାନୁଆରୀ 2027 ସୁଦ୍ଧା ବିଲ୍ ଦିଅନ୍ତୁ ।\nଗ୍ରାହକ ସେବା\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बिजली विभाग ने ₹3,150 के बारे में लिखा है",
+      "en": "The power company wrote about ₹3,150"
+    },
+    "todo": {
+      "hi": "बिल भरना है।",
+      "en": "Pay the bill."
+    },
+    "item": {
+      "hi": "माँगा गया काग़ज़",
+      "en": "the paper they asked for"
+    },
+    "question": {
+      "hi": "माँगा गया काग़ज़ आपके पास है?",
+      "en": "Do you have the paper they asked for?"
+    },
+    "recipientEn": "Sujaata Daas",
+    "letterLang": "en"
+  }
+}

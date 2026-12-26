@@ -1,0 +1,122 @@
+{
+  "file": "33-te-bank.png",
+  "raw": {
+    "sender": {
+      "value": "Udaan Jan Bank",
+      "confidence": 0.9688,
+      "box": [
+        0.1706926952141058,
+        0.024857397504456327,
+        0.6536146095717884,
+        0.08387700534759358
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "లక్ష్మి రెడ్డి",
+      "confidence": 0.9671,
+      "box": [
+        0.0856801007556675,
+        0.2053386809269162,
+        0.3028589420654912,
+        0.23984848484848487
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-15",
+      "confidence": 0.79,
+      "box": [
+        0.6643954659949622,
+        0.14161319073083778,
+        0.89227959697733,
+        0.17211229946524065
+      ]
+    },
+    "reference": {
+      "value": "XXXX XXXX 2207",
+      "confidence": 0.9694,
+      "box": [
+        0.23992443324937027,
+        0.15285204991087345,
+        0.40239294710327456,
+        0.16310160427807488
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-15",
+        "confidence": 0.286,
+        "box": [
+          0.09005037783375315,
+          0.3266488413547237,
+          0.8986146095717884,
+          0.37433155080213903
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "దయచేసి మీ PAN కార్డు, చిరునామా రుజువు తీసుకుని 15 జనవరి 2027 లోపు బ్రాంచ్కు రండి.",
+      "confidence": 0.79,
+      "box": [
+        0.0819647355163728,
+        0.3216488413547237,
+        0.9067002518891688,
+        0.37933155080213904
+      ]
+    },
+    "requestSentence": {
+      "value": "దయచేసి మీ PAN కార్డు, చిరునామా రుజువు తీసుకుని 15 జనవరి 2027 లోపు బ్రాంచ్కు రండి.",
+      "confidence": 0.79,
+      "box": [
+        0.0819647355163728,
+        0.3216488413547237,
+        0.9067002518891688,
+        0.37933155080213904
+      ]
+    },
+    "items": [
+      "PAN",
+      "చిరునామా రుజువు"
+    ],
+    "text": "Udaan Jan Bank\nLakeview Branch, Ground Floor, Lakeview Arcade, Bengaluru\nఖాతా సంఖ్య: XXXX XXXX 2207\nతేదీ: 15 డిసెంబర్ 2026\nప్రియమైన లక్ష్మి రెడ్డి,\nKYC అప్‌డేట్\nమీ ఖాతా KYC వివరాలు పాతవి అయ్యాయి.\nదయచేసి మీ PAN కార్డు, చిరునామా రుజువు తీసుకుని 15 జనవరి 2027 లోపు బ్రాంచ్కు రండి.\nఆ తర్వాత ఖాతా నుండి డబ్బు తీయడం ఆగిపోవచ్చు.\nబ్రాంచ్ మేనేజర్\nUdaan Jan Bank\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "bank",
+    "action": "visit",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बैंक ने आपको लिखा है",
+      "en": "Your bank wrote to you"
+    },
+    "todo": {
+      "hi": "PAN कार्ड और पते का सबूत लेकर शाखा में आना है",
+      "en": "Come to the branch with PAN card and address proof"
+    },
+    "item": {
+      "hi": "PAN कार्ड और पते का सबूत",
+      "en": "PAN card and address proof"
+    },
+    "question": {
+      "hi": "PAN कार्ड और पते का सबूत आपके पास है?",
+      "en": "Do you have the PAN card and address proof?"
+    },
+    "recipientEn": "Lakshmi Reddy",
+    "letterLang": "en"
+  }
+}

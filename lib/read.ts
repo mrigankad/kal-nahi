@@ -1,4 +1,4 @@
-import { isIso } from './dates';
+import { daysBetween, isIso, today } from './dates';
 import { datesIn, latin, numbersIn } from './match';
 import type { Box, Field, Line, Raw } from './types';
 
@@ -35,19 +35,37 @@ function field<T>(value: unknown, note: unknown): Field<T> {
 
 const squash = (s: string) => latin(s).replace(/[^\p{L}\p{M}\d]/gu, '').toLowerCase();
 
+/** The word for days, in every script we read. */
+export const DAY_WORD = 'days?|दिन|दिवस|দিন|દિવસ|ದಿನ|ദിവസ|ਦਿਨ|ଦିନ|நாட்|நாள்|రోజు';
 /** Does the second reading of the page show the same value? */
 const shows = {
-  days: (t: string, n: number) => [...latin(t).matchAll(/(\d+)\s*(?:\([^)]*\)\s*)?(?:working |calendar )?(?:days?|दिन|दिवस|দিন|દિવસ|ದಿನ|ദിവസ|ਦਿਨ|ଦିନ|நாட்|நாள்|రోజు)/gi)].some((m) => +m[1] === n),
+  days: (t: string, n: number) => [...latin(t).matchAll(new RegExp(`(\\d+)\\s*(?:\\([^)]*\\)\\s*)?(?:working |calendar )?(?:${DAY_WORD})`, 'gi'))].some((m) => +m[1] === n),
   date: (t: string, iso: string) => isIso(iso) && (datesIn(t).includes(`${+iso.slice(5, 7)}-${+iso.slice(8)}`) || latin(t).match(/\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}/g)?.some((d) => { const [a, b] = d.split(/[/.-]/); return +a === +iso.slice(8) && +b === +iso.slice(5, 7); }) === true),
   amount: (t: string, n: number) => numbersIn(t).includes(String(n)),
   words: (t: string, w: string) => squash(t).includes(squash(w)),
 };
 
+const MONEY = '(?:₹|£|\\bRs\\.?|\\bINR|रु\\.?|रुपये|रुपए|টাকা|রুপি|రూ\\.?|ரூ\\.?|રૂ\\.?|ರೂ\\.?|രൂ\\.?|ਰੁ\\.?|ଟଙ୍କା)';
+/**
+ * Was the money sign itself read, next to this amount? A ₹ that is misread turns into one more digit: "₹৬৪,২০০" came back
+ * as "৬৬৪,২০০" from both readers, 98.5% sure. So an amount with no sign before it is not trusted.
+ * In a table the sign may stand in the heading, so for 0-9 digits it is enough to find it on the page.
+ */
+export function moneySeen(text: string, n: number): boolean {
+  return text.split('\n').some((line) => [...line.matchAll(/[\p{Nd}][\p{Nd},]*(?:\.\p{Nd}+)?/gu)].some((m) => {
+    if (!numbersIn(m[0]).includes(String(n))) return false;
+    if (new RegExp(`${MONEY}\\s*$`, 'iu').test(line.slice(0, m.index))) return true;
+    // 664,200 is not how India writes a number. It is 6,64,200, so the first digit was something else.
+    const spaced = !m[0].includes(',') || /^\d{1,3}(?:,\d{3})?$|^\d{1,2}(?:,\d{2})*,\d{3}$/.test(m[0].replace(/\.\d+$/, '')) && !/^\d{3},\d{3}$/.test(m[0].replace(/\.\d+$/, ''));
+    return /^[\d,.]+$/.test(m[0]) && spaced && new RegExp(`\\(\\s*${MONEY}|${MONEY}\\s*\\)`, 'iu').test(text);
+  }));
+}
+
 /**
  * Turns Sarvam's answer into our own shape. The page is read twice, by Extract and by Parse.
  * A value the second reading does not show gets confidence 0, whatever Extract said about itself.
  */
-export function toRaw(result: Record<string, unknown>, notes: Record<string, unknown>, lines: Line[]): Raw {
+export function toRaw(result: Record<string, unknown>, notes: Record<string, unknown>, lines: Line[], now = today()): Raw {
   const text = lines.map((l) => l.text).join('\n');
   const f = <T,>(k: string) => field<T>(result[k], notes[k]);
   const agree = <T,>(x: Field<T>, same: (t: string, v: T) => boolean): Field<T> => {
@@ -55,15 +73,23 @@ export function toRaw(result: Record<string, unknown>, notes: Record<string, unk
     const at = lines.find((l) => same(l.text, x.value as T));
     return at ? { ...x, box: x.box ?? at.box } : { ...x, confidence: 0 };
   };
+  // An amount we are not sure of is left out. The reply still carries the reference number.
+  const money = agree(f<number>('amount'), shows.amount);
+  const amount = money.value !== null && lines.length && !moneySeen(text, money.value) ? { value: null, confidence: 0, box: null } : money;
+  // One misread digit in the year moves everything: ২০২৬ came back as 2023. A date over a year away is asked about.
+  const near = (d: Field<string>) => !isIso(d.value) || Math.abs(daysBetween(now, d.value)) <= 400;
+  const written = agree(f<string>('letter_date'), shows.date);
+  // There is a date on the page, so the person is asked to read it. Counting from the day it arrived would end too late.
+  const dateUnclear = written.value !== null && (!near(written) || written.confidence === 0);
   const dates = Array.isArray(result.reply_dates) ? result.reply_dates : [];
   const dateNotes = Array.isArray(notes.reply_dates) ? notes.reply_dates : [];
   const items = (Array.isArray(result.items_wanted) ? result.items_wanted : []).filter((x): x is string => typeof x === 'string');
   const from = result.count_from;
   return {
-    sender: f('sender_name'), senderEmail: f('sender_email'), recipient: f('recipient_name'), letterDate: agree(f<string>('letter_date'), shows.date),
-    reference: agree(f<string>('reference'), shows.words), amount: agree(f<number>('amount'), shows.amount), days: agree(f<number>('days_to_reply'), shows.days),
+    sender: f('sender_name'), senderEmail: f('sender_email'), recipient: f('recipient_name'), letterDate: dateUnclear ? { ...written, value: null, confidence: 0 } : written, ...(dateUnclear ? { dateUnclear } : {}),
+    reference: agree(f<string>('reference'), shows.words), amount, days: agree(f<number>('days_to_reply'), shows.days),
     countFrom: from === 'letter_date' || from === 'receipt' || from === 'other' ? from : null,
-    replyDates: dates.map((d, i) => agree(field<string>(d, dateNotes[i]), shows.date)),
+    replyDates: dates.map((d, i) => agree(field<string>(d, dateNotes[i]), shows.date)).map((d) => (near(d) ? d : { ...d, confidence: 0 })),
     deadlineSentence: f('deadline_sentence'), requestSentence: f('request_sentence'),
     items: items.map((s) => s.trim().replace(/[.।]$/, '')), text,
   };

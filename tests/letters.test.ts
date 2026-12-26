@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { decideDue } from '../lib/deadline';
+import { moneySeen } from '../lib/read';
 import { ruleSigns, looksSuspicious } from '../lib/signs';
 import type { Info, Raw } from '../lib/types';
 
@@ -20,6 +21,8 @@ describe('real readings', () => {
       if (due.state === 'known') expect(due.date).toBe(want.last_date);
       else if (want.last_date) expect(due.why).toBe('days_short');
       expect(raw.amount.value).toBe(want.amount ?? null);
+      // The rule that drops doubtful amounts must keep every good one.
+      if (want.amount) expect(moneySeen(raw.text, want.amount)).toBe(true);
       if (want.group !== 'fake') expect(squash(raw.reference.value)).toBe(squash(want.reference));
       expect(looksSuspicious(ruleSigns(raw)) || info.suspicious).toBe(want.group === 'fake');
       expect(info.kind).toBe(want.kind);

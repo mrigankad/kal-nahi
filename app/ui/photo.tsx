@@ -79,7 +79,7 @@ export function useUrl() {
 }
 
 export function Photo({ back, done, openSample, given, waiting }: { given?: () => File | null; waiting?: () => boolean; back: () => void; done: (raw: Raw, info: Info, photo: Blob | null) => Promise<void>; openSample: (id: string) => void }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const alive = useRef(true);
   const [url, setUrl] = useUrl();
   const [step, setStep] = useState<'camera' | 'read' | 'explain'>(() => (waiting?.() ? 'read' : 'camera')); // With a letter in hand, the camera is never asked for.
@@ -94,7 +94,7 @@ export function Photo({ back, done, openSample, given, waiting }: { given?: () =
       setUrl(file);
       setStep('read');
       const ready = await preparePhoto(file);
-      const raw = await readLetter(ready);
+      const raw = await readLetter(ready, lang);
       if (!alive.current) return;
       setStep('explain');
       const info = await explainLetter(raw);

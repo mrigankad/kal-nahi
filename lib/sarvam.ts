@@ -31,10 +31,10 @@ async function call(path: string, init: RequestInit, timeout = 45_000): Promise<
 const json = (path: string, body: unknown, timeout?: number) =>
   call(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, timeout).then((r) => r.json());
 
-async function job(path: 'extract' | 'parse', file: Blob, name: string, options: Record<string, string>) {
+async function job(path: 'extract' | 'parse', file: Blob, name: string, lang: Lang, options: Record<string, string>) {
   const form = new FormData();
   form.append('file', file, name);
-  form.append('language', 'hi-IN'); // Reads Hindi and English on the same page.
+  form.append('language', LANGS[lang === 'en' ? 'hi' : lang].code); // A hint. Hindi also reads English, and each of the others reads English on the same page.
   for (const [k, v] of Object.entries(options)) form.append(k, v);
   const { job_id } = await call(`/doc-ai/v1/job/${path}`, { method: 'POST', body: form }).then((r) => r.json());
   const end = Date.now() + 50_000;
@@ -50,14 +50,14 @@ async function job(path: 'extract' | 'parse', file: Blob, name: string, options:
 }
 
 /** Document AI, Extract: the values we ask for, and where each one sits on the page. */
-export async function extract(file: Blob, name: string, schema: object) {
-  const r = await job('extract', file, name, { schema: JSON.stringify(schema), mode: 'basic' });
+export async function extract(file: Blob, name: string, schema: object, lang: Lang = 'hi') {
+  const r = await job('extract', file, name, lang, { schema: JSON.stringify(schema), mode: 'basic' });
   return { result: (r.result ?? {}) as Record<string, unknown>, annotations: (r.annotations ?? {}) as Record<string, unknown> };
 }
 
 /** Document AI, Parse: every line of the page, read separately, so the two readings can be compared. */
-export async function lines(file: Blob, name: string): Promise<Line[]> {
-  const r = await job('parse', file, name, { output_format: 'json' });
+export async function lines(file: Blob, name: string, lang: Lang = 'hi'): Promise<Line[]> {
+  const r = await job('parse', file, name, lang, { output_format: 'json' });
   const found: Line[] = [];
   const walk = (x: unknown): void => {
     if (Array.isArray(x)) return x.forEach(walk);

@@ -1,4 +1,5 @@
 import { addDays, daysBetween, isIso } from './dates';
+import { DAY_WORD } from './read';
 import type { Due, Field, Raw } from './types';
 
 /**
@@ -29,10 +30,10 @@ export function decideDue(raw: Raw): Due {
     if (letterDate && daysBetween(letterDate, only) < 0) return { state: 'ask', why: 'date_unclear' };
     return { state: 'known', date: only, how: 'printed' };
   }
-  if (!daysRead) return { state: 'ask', why: raw.deadlineSentence.value && /days|दिन/i.test(raw.deadlineSentence.value) ? 'days_unclear' : 'none' };
+  if (!daysRead) return { state: 'ask', why: raw.deadlineSentence.value && new RegExp(DAY_WORD, 'i').test(raw.deadlineSentence.value) ? 'days_unclear' : 'none' };
   if (!days) return { state: 'ask', why: 'days_unclear' };
   if (days < SHORT_DAYS) return { state: 'ask', why: 'days_short', days };
   if (raw.countFrom === 'receipt') return { state: 'ask', why: 'from_receipt', days };
-  if (!letterDate) return { state: 'ask', why: 'no_letter_date', days };
+  if (!letterDate) return { state: 'ask', why: raw.dateUnclear ? 'letter_date_unclear' : 'no_letter_date', days };
   return { state: 'known', date: counted!, how: 'counted', from: letterDate, days };
 }

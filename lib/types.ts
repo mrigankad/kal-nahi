@@ -14,6 +14,8 @@ export type Raw = {
   senderEmail: Field<string>;
   recipient: Field<string>;
   letterDate: Field<string>;
+  /** A date is printed on the letter, but we could not read it for sure. */
+  dateUnclear?: boolean;
   reference: Field<string>;
   amount: Field<number>;
   days: Field<number>;
@@ -44,7 +46,7 @@ export type Info = {
   letterLang: Main;
 };
 
-export type AskWhy = 'no_letter_date' | 'days_unclear' | 'days_short' | 'from_receipt' | 'two_dates' | 'date_unclear' | 'none';
+export type AskWhy = 'no_letter_date' | 'letter_date_unclear' | 'days_unclear' | 'days_short' | 'from_receipt' | 'two_dates' | 'date_unclear' | 'none';
 export type Due =
   | { state: 'known'; date: string; how: 'printed' | 'counted' | 'you'; from?: string; days?: number }
   | { state: 'ask'; why: AskWhy; options?: string[]; days?: number };

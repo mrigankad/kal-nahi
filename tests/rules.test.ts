@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, dayMonth, daysBetween, isIso } from '../lib/dates';
 import { decideDue } from '../lib/deadline';
+import { moneySeen, toRaw } from '../lib/read';
 import { mark, strangers, type Facts } from '../lib/match';
 import { looksSuspicious, ruleSigns } from '../lib/signs';
 import type { Field, Raw } from '../lib/types';
@@ -26,6 +27,41 @@ describe('dates', () => {
     expect(dayMonth('2027-01-06', 'hi')).toBe('6 जनवरी');
     expect(dayMonth('2027-01-06', 'en')).toBe('6 January');
   });
+});
+
+describe('letters in other languages', () => {
+  const none = f<string>(null, 1);
+  it.each([
+    ['Marathi', 'आज रात्री 9:30 वाजता तुमची वीज कापली जाईल. लगेच ₹10 पाठवा: vidyut.help@upi', ['personalPay', 'today', 'noReference']],
+    ['Tamil', 'இன்று இரவு உங்கள் மின்சாரம் துண்டிக்கப்படும். உடனடியாக ₹10 அனுப்பவும்: help.bill@ybl', ['personalPay', 'today', 'noReference']],
+    ['Bengali', 'আজ রাতে আপনার বিদ্যুৎ বিচ্ছিন্ন করা হবে। ₹10 পাঠান: bill.help@paytm', ['personalPay', 'today', 'noReference']],
+  ])('sees the warning signs in %s', (_, text, signs) => {
+    const got = ruleSigns(letter({ text, reference: none }));
+    expect(got).toEqual(signs);
+    expect(looksSuspicious(got)).toBe(true);
+  });
+  it('leaves an honest letter alone', () => expect(ruleSigns(letter({ text: 'कृपया 5 जानेवारी 2027 पर्यंत बिल भरा. उशीर झाल्यास ₹50 जास्त लागतील.' }))).toEqual([]));
+  it('asks when a Tamil number of days cannot be read', () => expect(decideDue(letter({ days: f<number>(null, 0), deadlineSentence: f('இந்தக் கடிதத்தின் தேதியிலிருந்து 3? நாட்களுக்குள் அனுப்பவும்.') }))).toMatchObject({ state: 'ask', why: 'days_unclear' }));
+});
+
+describe('an amount needs its money sign', () => {
+  it.each([
+    ['₹ read as a Bengali 6', 'আপনার ৬৬৪,২০০ টাকার ক্লেম এখন আটকে আছে।', 664200, false],
+    ['the same line, read well', 'আপনার ₹৬৪,২০০ টাকার ক্লেম এখন আটকে আছে।', 64200, true],
+    ['₹ read as £', 'আপনার £৬৪,২০০ টাকার ক্লেম', 64200, true],
+    ['Hindi digits', 'आपके ₹१८,४५० के दावे', 18450, true],
+    ['Rs. in front', 'an amount of Rs. 2,340 is due', 2340, true],
+    ['no sign at all', 'Your claim of 264,200 is on hold', 264200, false],
+    ['a table with the sign in its heading', 'Amount (₹)\nTotal 2,340', 2340, true],
+  ])('%s', (_, text, n, ok) => expect(moneySeen(text, n)).toBe(ok));
+});
+
+describe('a year that was misread', () => {
+  const read = (date: string, by: string[] = []) => toRaw({ letter_date: date, reply_dates: by, days_to_reply: by.length ? null : 21, count_from: 'letter_date' }, { letter_date: { confidence: 0.79, sources: [{ bbox_norm: [0, 0, 1, 1] }] }, days_to_reply: { confidence: 0.99, sources: [{ bbox_norm: [0, 0, 1, 1] }] } }, [{ text: '16 December 2023\n5 January 2023\nwithin 21 days', box: [0, 0, 1, 1] }], '2026-12-26');
+  it('is asked about, never counted from', () => expect(decideDue(read('2023-12-16'))).toEqual({ state: 'ask', why: 'letter_date_unclear', days: 21 }));
+  it('never reaches the reply', () => expect(read('2023-12-16').letterDate.value).toBeNull());
+  it('leaves a good date alone', () => expect(decideDue(read('2026-12-16'))).toMatchObject({ state: 'known', date: '2027-01-06' }));
+  it('does not trust a last date from years ago', () => expect(decideDue(read('2026-12-16', ['2023-01-05']))).toEqual({ state: 'ask', why: 'date_unclear' }));
 });
 
 describe('the last date', () => {

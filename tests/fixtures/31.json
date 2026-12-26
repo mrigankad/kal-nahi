@@ -1,0 +1,120 @@
+{
+  "file": "31-bn-health.png",
+  "raw": {
+    "sender": {
+      "value": "Suraksha Health Insurance",
+      "confidence": 0.9627,
+      "box": [
+        0.07056643576826196,
+        0.03562388591800356,
+        0.9255229848866499,
+        0.18755347593582888
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "সুমিতা ঘোষ",
+      "confidence": 0.9645,
+      "box": [
+        0.08505037783375315,
+        0.19731729055258468,
+        0.2581486146095718,
+        0.23093582887700534
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-16",
+      "confidence": 0.79,
+      "box": [
+        0.07056643576826196,
+        0.03562388591800356,
+        0.9255229848866499,
+        0.18755347593582888
+      ]
+    },
+    "reference": {
+      "value": "CLM-2026-51877",
+      "confidence": 0.9812,
+      "box": [
+        0.07056643576826196,
+        0.03562388591800356,
+        0.9255229848866499,
+        0.18755347593582888
+      ]
+    },
+    "amount": {
+      "value": 64200,
+      "confidence": 0.9876,
+      "box": [
+        0.08442065491183878,
+        0.27842245989304815,
+        0.5761586901763224,
+        0.309367201426025
+      ]
+    },
+    "days": {
+      "value": 21,
+      "confidence": 0.9945,
+      "box": [
+        0.3054156171284635,
+        0.36675579322638147,
+        0.32808564231738035,
+        0.3783422459893048
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "এই চিঠির তারিখ থেকে ২১ দিনের মধ্যে এটি পাঠান।",
+      "confidence": 0.9196,
+      "box": [
+        0.09634760705289673,
+        0.36185383244206776,
+        0.551007556675063,
+        0.3787878787878788
+      ]
+    },
+    "requestSentence": {
+      "value": "আমরা ডিসচার্জ সামারি পাইনি।",
+      "confidence": 0.9685,
+      "box": [
+        0.08379093198992443,
+        0.3145187165775401,
+        0.3847229219143577,
+        0.34769162210338683
+      ]
+    },
+    "items": [
+      "ডিসচার্জ সামারি"
+    ],
+    "text": "Suraksha Health Insurance\nClaims Department, 4th Floor, Neem Tower, Bengaluru\nক্লেম নম্বর: CLM-2026-51877 তারিখ: ১৬ ডিসেম্বর ২০২৬\nপ্রিয় সুমিতা ঘোষ,\nআপনার ক্লেম আটকে আছে\nআপনার ₹৬৪,২০০ টাকার ক্লেম এখন আটকে আছে।\nআমরা ডিসচার্জ সামারি পাইনি।\nএই চিঠির তারিখ থেকে ২১ দিনের মধ্যে এটি পাঠান।\nউত্তর না পেলে টাকা না দিয়েই ক্লেম বন্ধ করা হবে।\nক্লেম বিভাগ\nSuraksha Health Insurance\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "health",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बीमा कंपनी ने आपका ₹64,200 का क्लेम रोका है",
+      "en": "Your insurer has stopped your claim of ₹64,200"
+    },
+    "todo": {
+      "hi": "डिस्चार्ज समरी भेजनी है।",
+      "en": "Send the discharge summary."
+    },
+    "item": {
+      "hi": "डिस्चार्ज समरी",
+      "en": "discharge summary"
+    },
+    "question": {
+      "hi": "डिस्चार्ज समरी आपके पास है?",
+      "en": "Do you have the discharge summary?"
+    },
+    "recipientEn": "Sumita Ghosh",
+    "letterLang": "en"
+  }
+}

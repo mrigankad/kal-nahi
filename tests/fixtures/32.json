@@ -1,0 +1,126 @@
+{
+  "file": "32-mr-power.png",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.9655,
+      "box": [
+        0.2392191435768262,
+        0.10774509803921568,
+        0.7607808564231738,
+        0.1672103386809269
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "मीरा कुलकर्णी",
+      "confidence": 0.9814,
+      "box": [
+        0.08379093198992443,
+        0.2499019607843137,
+        0.27011335012594456,
+        0.2866399286987522
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-18",
+      "confidence": 0.79,
+      "box": [
+        0.6946221662468514,
+        0.19954545454545455,
+        0.9124307304785895,
+        0.2318270944741533
+      ]
+    },
+    "reference": {
+      "value": "VN-300-5582",
+      "confidence": 0.9868,
+      "box": [
+        0.21221662468513855,
+        0.21212121212121213,
+        0.32934508816120905,
+        0.22192513368983957
+      ]
+    },
+    "amount": {
+      "value": 2340,
+      "confidence": 0.9932,
+      "box": [
+        0.15680100755667506,
+        0.34402852049910876,
+        0.22040302267002518,
+        0.356951871657754
+      ]
+    },
+    "days": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "countFrom": null,
+    "replyDates": [
+      {
+        "value": "2027-01-05",
+        "confidence": 0.286,
+        "box": [
+          0.08942065491183879,
+          0.374777183600713,
+          0.4351385390428212,
+          0.40240641711229946
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "कृपया 5 जानेवारी 2027 पर्यंत बिल भरा.",
+      "confidence": 0.9691,
+      "box": [
+        0.08442065491183878,
+        0.369777183600713,
+        0.4401385390428212,
+        0.40740641711229947
+      ]
+    },
+    "requestSentence": {
+      "value": "आपले ₹2,340 चे वीज बिल भरायचे बाकी आहे.",
+      "confidence": 0.9239,
+      "box": [
+        0.09697732997481108,
+        0.3382352941176471,
+        0.4892947103274559,
+        0.356951871657754
+      ]
+    },
+    "items": [
+      "वीज बिल"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nग्राहक क्रमांक: VN-300-5582\nदिनांक: 18 डिसेंबर 2026\nप्रिय मीरा कुलकर्णी,\nनोव्हेंबर 2026 चे वीज बिल\nआपले ₹2,340 चे वीज बिल भरायचे बाकी आहे.\nकृपया 5 जानेवारी 2027 पर्यंत बिल भरा.\nउशीर झाल्यास ₹50 जास्त लागतील.\nग्राहक सेवा\nVidyut Nagar Power Supply\nSample letter for testing. The company, person and numbers are made up."
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "आपका ₹2,340 का बिजली का बिल बाकी है",
+      "en": "Your electricity bill of ₹2,340 is pending"
+    },
+    "todo": {
+      "hi": "बिल भरें",
+      "en": "Pay the bill"
+    },
+    "item": {
+      "hi": "बिजली का बिल",
+      "en": "electricity bill"
+    },
+    "question": {
+      "hi": "बिजली का बिल आपके पास है?",
+      "en": "Do you have the electricity bill?"
+    },
+    "recipientEn": "Meera Kulkarni",
+    "letterLang": "en"
+  }
+}
