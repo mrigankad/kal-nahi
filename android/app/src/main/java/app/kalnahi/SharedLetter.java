@@ -4,6 +4,7 @@ import android.content.ContentResolver;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Base64;
+import android.webkit.WebView;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -37,6 +38,19 @@ public class SharedLetter extends Plugin {
         if (owner == null || owner.startsWith(getContext().getPackageName())) return false;
         waiting = uri;
         return true;
+    }
+
+    /** The first screen is in place. Once it is ready to draw, the start screen can go. */
+    @PluginMethod
+    public void shown(PluginCall call) {
+        WebView web = getBridge().getWebView();
+        web.post(() -> web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
+            @Override
+            public void onComplete(long id) {
+                if (getActivity() instanceof MainActivity main) main.firstScreenDrawn();
+            }
+        }));
+        call.resolve();
     }
 
     @PluginMethod

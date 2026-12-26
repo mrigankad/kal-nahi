@@ -3,8 +3,11 @@ import { registerPlugin } from '@capacitor/core';
 import { onPhone } from './phone';
 
 type Given = { type?: string; data?: string };
-const Android = registerPlugin<{ take(): Promise<Given | undefined>; addListener(e: 'shared', f: () => void): Promise<{ remove(): Promise<void> }> }>('SharedLetter');
+const Android = registerPlugin<{ shown(): Promise<void>; take(): Promise<Given | undefined>; addListener(e: 'shared', f: () => void): Promise<{ remove(): Promise<void> }> }>('SharedLetter');
 const OK = /^image\/|^application\/pdf$/;
+
+/** Tells Android that the first screen is in place, so its start screen can go. */
+export const firstScreenShown = () => { if (onPhone()) requestAnimationFrame(() => requestAnimationFrame(() => { Android.shown().catch(() => {}); })); };
 
 /** True while the page is opening because a letter was shared to it. */
 export const sharing = () => new URLSearchParams(window.location.search).has('shared');

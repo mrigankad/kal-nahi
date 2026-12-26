@@ -13,7 +13,7 @@ import { Beside } from './beside';
 import { Start } from './start';
 import { Photo } from './photo';
 import { onBackButton, onPhone, onReminder } from '@/lib/phone';
-import { onShared, sharing } from '@/lib/shared';
+import { firstScreenShown, onShared, sharing } from '@/lib/shared';
 import { isOpen, LangCtx } from './parts';
 import { useSay } from './say';
 
@@ -101,6 +101,8 @@ export function App() {
   const letter = 'id' in view ? letters.find((l) => l.id === view.id) : undefined;
   const src = useImage(letter);
   useEffect(() => { if (ready && 'id' in view && !letter) go({ at: 'home' }, true); }, [ready, view, letter, go]);
+
+  useEffect(() => { if (ready) firstScreenShown(); }, [ready]);
 
   let screen = null;
   if (ready) {

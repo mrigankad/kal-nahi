@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Both, Info } from '@/lib/types';
 import * as I from './icons';
 import { Logo, Opening } from './logo';
+import { onPhone } from '@/lib/phone';
 import { LangList, useT } from './parts';
 
 type Kind = Info['kind'];
@@ -48,8 +49,9 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
   const head = useRef<HTMLHeadingElement>(null);
   const from = useRef<number | null>(null);
   const [way, setWay] = useState(1);
-  const [opening, setOpening] = useState(first);
-  const move = (n: number) => { setWay(n); setOpening(false); setStep((s) => Math.max(0, Math.min(LAST, s + n))); };
+  const [opening, setOpening] = useState(first && !onPhone()); // The Android app has its own start screen.
+  const [still, setStill] = useState(onPhone);
+  const move = (n: number) => { setWay(n); setOpening(false); setStill(false); setStep((s) => Math.max(0, Math.min(LAST, s + n))); };
   const stuck = step === 3 && !kind;
   const moved = useRef(false);
   useEffect(() => { if (moved.current) head.current?.focus({ preventScroll: true }); moved.current = true; }, [step]);
@@ -74,7 +76,7 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
   ] as const;
 
   return (
-    <main className="start" data-step={step} data-way={way}
+    <main className="start" data-step={step} data-way={way} data-still={still || undefined}
       onTouchStart={(e) => { from.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - (from.current ?? 0); if (from.current !== null && Math.abs(d) > 60 && !(d < 0 && stuck)) move(d < 0 ? 1 : -1); from.current = null; }}>
       {opening && <Opening lang={lang} />}
