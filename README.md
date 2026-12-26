@@ -74,7 +74,7 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 
 | Part | Used for |
 |---|---|
-| Token Factory | Sarvam's service that runs the models. Every call to Sarvam 105B and Prism goes through it |
+| Token Factory | Runs Gemma 4, an open model, as the second writer (`lib/sarvam.ts`). It takes over when 105B is busy or down, and gets one try when 105B's explanation fails the checks twice. Its text passes the same checks |
 | Document AI, Extract | The facts in the letter, and where each one is on the page |
 | Document AI, Parse | A second reading to check the first. Also reads the paper you attach |
 | Sarvam 105B | The simple explanation, the same in your language, and one sentence with what you added |

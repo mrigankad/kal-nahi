@@ -2,7 +2,7 @@ import 'server-only';
 import { latin, rupees, strangers, type Facts } from './match';
 import { inScript, isMain, LANGS, type Lang } from './langs';
 import { noTitle, sameName } from './names';
-import { decide, translate, write } from './sarvam';
+import { decide, translate, write, writeSecond } from './sarvam';
 import { looksSuspicious, ruleSigns } from './signs';
 import type { Action, Both, Info, Kind, Raw, Sign } from './types';
 
@@ -95,16 +95,19 @@ async function describe(state: object, raw: Raw, kind: Kind, who: Both): Promise
   const ask = 'The letter, read by machine:\n' + JSON.stringify({ ...state, recipient: raw.recipient.value, amount: raw.amount.value === null ? null : rupees(raw.amount.value), wants: raw.items });
   let best: Words | null = null;
   let complaint = '';
-  for (let i = 0; i < 2; i++) {
-    const w = await write<Words>(`${SYSTEM}\n\n${WORDS[kind].replace('$hi', who.hi).replace('$en', who.en.replace(/^[TY]/, (c) => c.toLowerCase()))}`, ask + complaint, SHAPE).catch((e) => (console.error('[kal-nahi] explain:', e.message), null));
+  const system = `${SYSTEM}\n\n${WORDS[kind].replace('$hi', who.hi).replace('$en', who.en.replace(/^[TY]/, (c) => c.toLowerCase()))}`;
+  // 105B gets two tries. If neither passes, another model gets one, and its text is used only if it passes everything.
+  for (let i = 0; i < 3; i++) {
+    const w = await (i < 2 ? write : writeSecond)<Words>(system, ask + complaint, SHAPE).catch((e) => (console.error('[kal-nahi] explain:', e.message), null));
     if (!w) continue;
     for (const k of ['headline', 'todo', 'item'] as const) w[k] = { hi: tidy(w[k].hi), en: tidy(w[k].en) };
+    for (const k of ['headline', 'todo'] as const) w[k].en = w[k].en.replace(/^[a-z]/, (c) => c.toUpperCase());
     const bad = (['headline', 'todo', 'item'] as const).flatMap((k) => { const p = problem(w[k], raw, LIMITS[k]); return p ? [`${k}: ${p}`] : []; });
     if (raw.recipient.value && !sameName(noTitle(w.recipient_en), noTitle(raw.recipient.value))) bad.push(`recipient_en: "${w.recipient_en}" is not how "${raw.recipient.value}" sounds. Write that name in English letters, A to Z, sound by sound`);
     w.clumsy = await clumsy(w.headline);
     if (!bad.length && !w.clumsy) return w;
     if (w.clumsy) bad.push(`headline: "${w.headline.hi}" / "${w.headline.en}" is not a correct, natural sentence. If something expired, is due or is missing, start with that thing and do not say the sender did it.`);
-    best = w;
+    if (i < 2 || !best) best = w;
     complaint = `\n\nYour last answer had these mistakes. Fix them:\n${bad.join('\n')}`;
   }
   return best;

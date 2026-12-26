@@ -86,17 +86,33 @@ export async function decide<K extends string>(state: unknown, questions: Record
   return (await json('/v2/systemone', { model: 'sarvam-prism', state, questions }, 20_000)).answers;
 }
 
-/** Sarvam 105B, held to a fixed shape. */
-export async function write<T>(system: string, user: string, shape: object, think = false): Promise<T> {
+/** The two writers. Gemma 4 is an open model that Sarvam runs in its Token Factory. It takes over when 105B cannot answer. */
+const WRITER = 'sarvam-105b', SECOND = 'gemma4';
+
+async function ask<T>(model: string, system: string, user: string, shape: object, think: boolean): Promise<T> {
   const r = await json('/v2/chat/completions', {
-    model: 'sarvam-105b', reasoning_effort: think ? 'low' : null, temperature: 0.1, max_tokens: think ? 2500 : 900,
+    model, ...(model === WRITER && { reasoning_effort: think ? 'low' : null }), temperature: 0.1, max_tokens: think ? 2500 : 900,
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
     response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: shape } },
-  }, 30_000);
+  }, model === WRITER ? 25_000 : 15_000);
   try {
     return JSON.parse(r.choices[0].message.content) as T;
   } catch {
     throw new SarvamError('down', 'the answer was cut off');
+  }
+}
+
+/** Another model writes it. For when 105B did not answer, or its text did not pass the checks. */
+export const writeSecond = <T>(system: string, user: string, shape: object) => ask<T>(SECOND, system, user, shape, false);
+
+/** Sarvam 105B, held to a fixed shape. If it is busy, down or cut off, the open model gets the same task. The checks on the text are the same for both. */
+export async function write<T>(system: string, user: string, shape: object, think = false): Promise<T> {
+  try {
+    return await ask<T>(WRITER, system, user, shape, think);
+  } catch (e) {
+    if (!(e instanceof SarvamError) || (e.trouble !== 'busy' && e.trouble !== 'down')) throw e;
+    console.warn('[kal-nahi] the second writer takes over:', e.message);
+    return writeSecond<T>(system, user, shape);
   }
 }
 
