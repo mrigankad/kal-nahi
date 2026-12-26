@@ -1,5 +1,6 @@
 import 'server-only';
 import { LANGS, type Lang } from './langs';
+import { meant } from './spoken';
 import type { Box, Line } from './types';
 
 const BASE = 'https://api.sarvam.ai';
@@ -119,6 +120,23 @@ export async function hear(audio: Blob, name: string, names: string[] = []): Pro
   if (terms.length) form.append('keyterms', JSON.stringify(terms));
   const r = await call('/speech-to-text', { method: 'POST', body: form }, 30_000).then((x) => x.json());
   return { transcript: String(r.transcript ?? '').trim(), language: r.language_code ?? null };
+}
+
+/** Dictate. The answer as the person meant it, without the "um" and the false starts. If it cannot help, Saaras writes down what was said. */
+export async function dictate(audio: Blob, name: string, names: string[] = []): Promise<string> {
+  const form = new FormData();
+  form.append('file', audio, name);
+  form.append('language_code', 'auto');
+  form.append('mode', 'transcribe');
+  const words = [...new Set(names.map((x) => x.trim()))].filter((x) => x && x.length <= 64).slice(0, 20);
+  if (words.length) form.append('vocabulary', JSON.stringify(words.map((word) => ({ word }))));
+  try {
+    const r = await call('/v2/dictate', { method: 'POST', body: form }, 15_000).then((x) => x.json());
+    return meant(r.text, r.transcript);
+  } catch (e) {
+    if (e instanceof SarvamError && (e.trouble === 'key' || e.trouble === 'credit')) throw e;
+    return (await hear(audio, name, names)).transcript;
+  }
 }
 
 /** Bulbul. Text to an MP3. */

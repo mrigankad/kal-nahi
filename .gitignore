@@ -19,3 +19,4 @@ android/app/src/main/assets/public/
 
 # The agent keeps mail, sign-ins and papers here. Never commit it.
 .agent/
+/out-film/

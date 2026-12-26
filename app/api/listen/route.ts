@@ -1,5 +1,5 @@
 import { route } from '@/lib/http';
-import { decide, hear, SarvamError } from '@/lib/sarvam';
+import { decide, dictate, SarvamError } from '@/lib/sarvam';
 
 export const maxDuration = 60;
 
@@ -12,7 +12,7 @@ export const POST = route(async (req) => {
   const names = form.getAll('name').map(String);
   if (audio instanceof Blob) {
     if (audio.size > 5_000_000) throw new SarvamError('bad', 'audio');
-    said = (await hear(audio, audio.type.includes('mp4') ? 'answer.mp4' : audio.type.includes('mpeg') ? 'answer.mp3' : 'answer.webm', names)).transcript;
+    said = await dictate(audio, audio.type.includes('mp4') ? 'answer.mp4' : audio.type.includes('mpeg') ? 'answer.mp3' : 'answer.webm', names);
   }
   if (!said) return Response.json({ said: '', answer: null });
   const { have } = await decide({ question, answer: said }, {

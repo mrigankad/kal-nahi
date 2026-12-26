@@ -53,6 +53,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
   useEffect(() => { alive.current = true; return () => { alive.current = false; stop.current(false); }; }, []);
   const telling = l.info.action === 'answer';
   const question = t(l.info.question);
+  const notHeard = t('आवाज़ नहीं सुनाई दी। फिर बोलें या नीचे चुनें।', 'We could not hear you. Speak again or choose below.');
 
   const take = async (given: { audio: Blob } | { typed: string }) => {
     setState('think');
@@ -60,7 +61,7 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
     try {
       const r = await understand(l.info.question.en, [l.raw.sender.value ?? '', lang === 'hi' ? l.info.item.hi : l.info.item.en], given);
       if (!alive.current) return;
-      if (!r.said) { setState('idle'); return setNote(t('आवाज़ नहीं सुनाई दी। फिर बोलें या नीचे चुनें।', 'We could not hear you. Speak again or choose below.')); }
+      if (!r.said) { setState('idle'); return setNote(notHeard); }
       setSaid(r.said);
       setAnswer(telling ? 'yes' : r.answer);
       setState('heard');
@@ -86,12 +87,13 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
     const ctx = new AudioContext(), ear = ctx.createAnalyser(), wave = new Uint8Array(256);
     ear.fftSize = 512;
     ctx.createMediaStreamSource(stream).connect(ear);
-    let heardAt = 0;
+    let heardAt = 0, peak = 0;
     const began = performance.now();
     const look = () => {
       ear.getByteTimeDomainData(wave);
       const loud = Math.min(1, Math.sqrt(wave.reduce((a, x) => a + (x - 128) ** 2, 0) / wave.length) / 22);
       setLevel(loud);
+      peak = Math.max(peak, loud);
       const at = performance.now();
       if (loud > 0.12) heardAt = at;
       // Stops by itself after two quiet seconds, and always before Sarvam's 30 second limit.
@@ -99,7 +101,14 @@ export function Question({ letter: l, go, back, update }: LetterProps) {
       frame = requestAnimationFrame(look);
     };
     rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
-    rec.onstop = () => { off(); ctx.close(); if (keep && alive.current) take({ audio: new Blob(parts, { type: (rec.mimeType || 'audio/webm').split(';')[0] }) }); };
+    rec.onstop = () => {
+      off();
+      ctx.close();
+      if (!keep || !alive.current) return;
+      // A muted microphone records pure silence, and a speech model can hear a "yes" in it. So silence is never sent.
+      if (peak < 0.04) { setState('idle'); return setNote(notHeard); }
+      take({ audio: new Blob(parts, { type: (rec.mimeType || 'audio/webm').split(';')[0] }) });
+    };
     stop.current = (k) => { if (rec.state === 'inactive') return; keep = k; cancelAnimationFrame(frame); setLevel(0); if (!k && alive.current) setState('idle'); rec.stop(); };
     rec.start();
     setState('on');

@@ -8,6 +8,7 @@ import * as I from './icons';
 import { Example } from './beside';
 import { askNow } from '@/lib/again';
 import { AskCard, DrawerCard, type DrawerProps } from './drawer';
+import { WatchFilm } from './film';
 import { Logo, Mark } from './logo';
 import { byDue, Dial, isOpen, LangButton, leftOf, nameOf, Sheet, Top, useT } from './parts';
 
@@ -93,10 +94,15 @@ function DropHere({ go }: { go: Go }) {
   );
 }
 
-/** Opens the tour again. On wider screens this is in the side menu. */
+/** The film, and the tour again. On wider screens the tour is in the side menu. */
 function HowItWorks({ go }: { go: Go }) {
   const { t } = useT();
-  return <button className="pill phone-only" style={{ alignSelf: 'center' }} onClick={() => go({ at: 'start' })}><I.Ask />{t('कैसे चलता है', 'How it works')}</button>;
+  return (
+    <div className="row" style={{ alignSelf: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+      <WatchFilm />
+      <button className="pill phone-only" onClick={() => go({ at: 'start' })}><I.Ask />{t('कैसे चलता है', 'How it works')}</button>
+    </div>
+  );
 }
 
 export function Home({ letters, go, open, openSample, update, ...drawer }: { letters: Letter[]; go: Go; open: (l: Letter) => void; openSample: (id: string) => void; update: (id: string, x: Partial<Letter>) => void } & DrawerProps) {

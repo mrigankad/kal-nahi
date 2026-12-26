@@ -74,16 +74,20 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 
 | Part | Used for |
 |---|---|
+| Token Factory | Sarvam's service that runs the models. Every call to Sarvam 105B and Prism goes through it |
 | Document AI, Extract | The facts in the letter, and where each one is on the page |
 | Document AI, Parse | A second reading to check the first. Also reads the paper you attach |
 | Sarvam 105B | The simple explanation, the same in your language, and one sentence with what you added |
 | Prism | Kind of letter, warning signs, your yes or no, whether each sentence is true, and whether a translation still means the same |
-| Saaras | Your spoken answer, in any of the eleven languages |
+| Dictate | Your spoken answer, the way you meant it. Say "Tuesday, no sorry, Wednesday" and it writes Wednesday. The code uses the tidy text only if every number in it was really heard |
+| Saaras | Takes over if Dictate does not answer. Also writes down the voice notes you send to the agent on WhatsApp |
 | Mayura | Your own words, put into the language of the letter |
-| Bulbul | Reads the letter, the question and the reply aloud, in eleven languages |
+| Bulbul | Reads the letter, the question and the reply aloud, in eleven languages. Also tells the Hindi and English films |
+| Content Studio, Dubbing | The "How it works" film in Tamil and Telugu, made with `scripts/dub-film.mjs` |
 
 ## What else it does
 
+- **Shows itself in 50 seconds.** Press **Watch the film** on the first screen. It speaks English, Hindi, Tamil or Telugu.
 - **Checks the paper you attach:** the right one, your name, the whole page.
 - **Warns about fakes:** a letter that asks for a PIN, an OTP or money today.
 - **Reminds you** before the last date, and again if nobody answers.
