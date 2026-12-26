@@ -1,6 +1,7 @@
 import 'server-only';
 import { fullDate } from './dates';
 import { factsFor } from './facts';
+import { letterFrom } from './frame';
 import { factCount, rupees, strangers } from './match';
 import { decide, translate, write } from './sarvam';
 import { inScript, isMain, LANGS, type Lang, type Main } from './langs';
@@ -24,11 +25,6 @@ Never show whether the person is a man or a woman: in Hindi write "मुझे 
 Say "the hospital" or "the bank", never "they" or "we".`;
 
 const hindi = (i: Input) => i.info.letterLang === 'hi';
-const signer = ({ raw, info }: Input) => (info.letterLang === 'hi' ? raw.recipient.value : info.recipientEn || raw.recipient.value) ?? '';
-/** An English reply does not greet an office in another script. */
-const toWhom = ({ raw, info }: Input) => info.senderEn ?? (raw.sender.value && !/[\u0900-\u0d7f]/.test(raw.sender.value) ? raw.sender.value : 'Sir or Madam');
-const letterFrom = (i: Input, middle: string) =>
-  `${hindi(i) ? (i.raw.sender.value ? `सेवा में,\n${i.raw.sender.value}` : 'नमस्कार,') : `Dear ${toWhom(i)},`}\n\n${middle}\n\n${hindi(i) ? 'धन्यवाद' : 'Yours sincerely'},\n${signer(i)}`.trim();
 const subjectFor = (i: Input) => (i.raw.reference.value ? `${hindi(i) ? 'जवाब' : 'Reply'}: ${i.raw.reference.value}` : hindi(i) ? 'आपकी चिट्ठी का जवाब' : 'Reply to your letter');
 
 /** Which letter this is about. Written by code, so every number and date in it is the letter's own. */

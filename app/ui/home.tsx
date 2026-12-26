@@ -6,6 +6,8 @@ import type { Both, Letter } from '@/lib/types';
 import type { Go } from './app';
 import * as I from './icons';
 import { Example } from './beside';
+import { askNow } from '@/lib/again';
+import { AskCard, DrawerCard, type DrawerProps } from './drawer';
 import { Logo, Mark } from './logo';
 import { byDue, Dial, isOpen, LangButton, leftOf, nameOf, Sheet, Top, useT } from './parts';
 
@@ -42,12 +44,12 @@ function LetterRow({ l, open }: { l: Letter; open: (l: Letter) => void }) {
   const { t, lang } = useT();
   const left = leftOf(l);
   const closed = !isOpen(l);
-  const line = closed ? (l.status === 'sent' ? t('जवाब भेज दिया', 'Reply sent') : t('हो गया', 'Done')) : l.info.suspicious ? t('पहले जाँच लें', 'Check it first') : l.due.state === 'known' ? dayMonth(l.due.date, lang) : t('तारीख़ पक्की करनी है', 'The date needs checking');
+  const line = closed ? (askNow(l) ? t('क्या उनका जवाब आया?', 'Did they answer?') : l.status === 'sent' ? t('जवाब भेज दिया', 'Reply sent') : t('हो गया', 'Done')) : l.info.suspicious ? t('पहले जाँच लें', 'Check it first') : l.due.state === 'known' ? dayMonth(l.due.date, lang) : t('तारीख़ पक्की करनी है', 'The date needs checking');
   return (
     <button className="letter" onClick={() => open(l)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={l.info.suspicious ? '/art/hook.webp' : l.info.kind === 'other' ? '/art/pile.webp' : `/art/${l.info.kind}.webp`} alt="" />
-      <span className="grow"><h3>{t(nameOf(l))}</h3><span className="small soft">{l.info.suspicious && !closed ? t(l.info.headline) : line}{l.raw.sender.value && !l.info.suspicious ? `, ${l.raw.sender.value}` : ''}</span></span>
+      <span className="grow"><h3>{t(nameOf(l))}</h3><span className="small soft">{l.info.suspicious && !closed ? t(l.info.headline) : line}{l.raw.sender.value && !l.info.suspicious && !askNow(l) ? `, ${l.raw.sender.value}` : ''}</span></span>
       {closed ? <span className="done"><I.Check /></span> : <span className="pill s num">{l.info.suspicious ? t('रुकें', 'Stop') : left === null ? t('तारीख़?', 'Date?') : left < 0 ? t('निकल गई', 'Passed') : left === 0 ? t('आज', 'Today') : t(`${left} दिन`, `${left} days`)}</span>}
     </button>
   );
@@ -97,7 +99,7 @@ function HowItWorks({ go }: { go: Go }) {
   return <button className="pill phone-only" style={{ alignSelf: 'center' }} onClick={() => go({ at: 'start' })}><I.Ask />{t('कैसे चलता है', 'How it works')}</button>;
 }
 
-export function Home({ letters, go, open, openSample }: { letters: Letter[]; go: Go; open: (l: Letter) => void; openSample: (id: string) => void }) {
+export function Home({ letters, go, open, openSample, update, ...drawer }: { letters: Letter[]; go: Go; open: (l: Letter) => void; openSample: (id: string) => void; update: (id: string, x: Partial<Letter>) => void } & DrawerProps) {
   const { t, lang } = useT();
   const [sheet, setSheet] = useState(false);
   const now = today();
@@ -133,6 +135,8 @@ export function Home({ letters, go, open, openSample }: { letters: Letter[]; go:
       <main className="screen home">
         {top}
         <div className="board">
+          <DrawerCard {...drawer} />
+          <AskCard letters={letters} go={go} update={update} />
           <section className="col week" style={{ gap: 8 }}>
             <h1 className="small soft"><b className="b" style={{ color: 'var(--ink)' }}>{t('आज', 'Today')}</b> {fullDate(now, lang)}</h1>
             <div className="days">

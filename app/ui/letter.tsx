@@ -18,14 +18,21 @@ function useStory({ letter: l }: Pick<LetterProps, 'letter'>) {
   return `${t(l.info.headline)}${/[\u0900-\u0b7f]/.test(t(l.info.headline)) ? '। ' : '. '}${t(l.info.todo)} ${when}`;
 }
 
+/** The days until the last date, for one letter. */
 export function Remind({ letter: l, close }: Pick<LetterProps, 'letter'> & { close: () => void }) {
   const { t, lang } = useT();
   const now = today();
   const last = l.due.state === 'known' && l.due.date >= now ? l.due.date : addDays(now, 30);
   const days = [now, addDays(now, 1), addDays(now, 2), addDays(now, 3), addDays(now, 5), addDays(now, 7)].filter((d) => d <= last);
-  const soon = new Date().getHours() < 19;
-  const [day, setDay] = useState(soon ? now : days[1] ?? now);
-  const [hour, setHour] = useState(19);
+  return <Ring id={l.id} title={t(nameOf(l))} note={`${t(l.info.todo)} ${l.due.state === 'known' ? t(`आख़िरी तारीख़ ${fullDate(l.due.date, lang)}`, `Last date ${fullDate(l.due.date, lang)}`) : ''}`} days={days} at={19} close={close} />;
+}
+
+/** Picks a day and an hour. The Android app rings itself, a browser gives a calendar file. The id says which screen the bell opens. */
+export function Ring({ id, title, note, days, at, close }: { id: string; title: string; note: string; days: string[]; at: number; close: () => void }) {
+  const { t, lang } = useT();
+  const now = today();
+  const [day, setDay] = useState(days[0] !== now || new Date().getHours() < at ? days[0] : days[1] ?? now);
+  const [hour, setHour] = useState(at);
   const [saved, setSaved] = useState(false);
   const [refused, setRefused] = useState(false);
   const app = onPhone();
@@ -35,7 +42,7 @@ export function Remind({ letter: l, close }: Pick<LetterProps, 'letter'> & { clo
       <div className="choices three">{days.map((d) => <button key={d} className={`choice ${d === day ? 'on' : ''}`} aria-pressed={d === day} onClick={() => { setDay(d); setSaved(false); }}><span className="small soft" style={{ display: 'block', fontWeight: 400 }}>{d === now ? t('आज', 'Today') : weekday(d, lang)}</span>{dayMonth(d, lang)}</button>)}</div>
       <div className="choices three">{[9, 13, 19].map((h) => <button key={h} className={`choice ${h === hour ? 'on' : ''}`} aria-pressed={h === hour} onClick={() => { setHour(h); setSaved(false); }}>{t({ 9: 'सुबह 9', 13: 'दोपहर 1', 19: 'शाम 7' }[h]!, { 9: '9 AM', 13: '1 PM', 19: '7 PM' }[h]!)}</button>)}</div>
       <p className="soft small">{late ? t('यह समय निकल गया है। दूसरा चुनें।', 'That time has passed. Choose another.') : refused ? t('सूचना की इजाज़त नहीं मिली। फ़ोन की सेटिंग में चालू करें।', 'Notifications are off for Kal Nahi. Turn them on in your phone’s settings.') : saved && app ? t('हो गया। यह फ़ोन उस समय के आसपास याद दिलाएगा।', 'Done. This phone will remind you around then.') : app ? t('यह फ़ोन उस समय के आसपास सूचना देगा।', 'This phone will notify you around that time.') : saved ? t('फ़ाइल खोलें और कैलेंडर में सेव करें। घंटी वहीं से बजेगी।', 'Open the file and save it in your calendar. The alert comes from there.') : t('यह आपके फ़ोन के कैलेंडर में जुड़ेगा।', 'This goes into your phone’s own calendar.')}</p>
-      <button className="btn main" style={{ flex: 'none' }} disabled={late} onClick={async () => { const words = [`${t('कल नहीं', 'Kal Nahi')}: ${t(nameOf(l))}`, `${t(l.info.todo)} ${l.due.state === 'known' ? t(`आख़िरी तारीख़ ${fullDate(l.due.date, lang)}`, `Last date ${fullDate(l.due.date, lang)}`) : ''}`, day, hour] as const; if (app) { const ok = await ring(...words, l.id).catch(() => false); setRefused(!ok); setSaved(ok); } else { saveReminder(...words); setSaved(true); } }}><I.Bell />{app ? saved ? t('समय बदलें', 'Change the time') : t('याद दिलाएँ', 'Remind me') : saved ? t('फिर से जोड़ें', 'Add again') : t('कैलेंडर में जोड़ें', 'Add to calendar')}</button>
+      <button className="btn main" style={{ flex: 'none' }} disabled={late} onClick={async () => { const words = [`${t('कल नहीं', 'Kal Nahi')}: ${title}`, note, day, hour] as const; if (app) { const ok = await ring(...words, id).catch(() => false); setRefused(!ok); setSaved(ok); } else { saveReminder(...words); setSaved(true); } }}><I.Bell />{app ? saved ? t('समय बदलें', 'Change the time') : t('याद दिलाएँ', 'Remind me') : saved ? t('फिर से जोड़ें', 'Add again') : t('कैलेंडर में जोड़ें', 'Add to calendar')}</button>
     </Sheet>
   );
 }

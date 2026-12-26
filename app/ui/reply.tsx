@@ -1,18 +1,20 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { hush, getReply, Trouble, understand } from '@/lib/client';
-import { addDays, dayMonth, fullDate, today } from '@/lib/dates';
+import { checkAfter, checkOn, wroteOn } from '@/lib/again';
+import { addDays, dayMonth, daysBetween, fullDate, today } from '@/lib/dates';
 import { factsFor } from '@/lib/facts';
 import { mark, rupees, strangers } from '@/lib/match';
 import { paperFine } from '@/lib/paper';
 import { isMain } from '@/lib/langs';
 import { loadPaper } from '@/lib/store';
-import { onPhone, shareOut } from '@/lib/phone';
 import type { Answer, Letter } from '@/lib/types';
 import type { LetterProps } from './app';
 import * as I from './icons';
-import { Remind } from './letter';
+import { Answered, DrawerArt, ShareCard, wide } from './drawer';
+import { Remind, Ring } from './letter';
 import { byDue, Hear, isOpen, leftOf, nameOf, Sheet, Top, troubleText, useT } from './parts';
+import { SendSheet } from './send';
 
 const SHAPE = [0.25, 0.42, 0.7, 0.5, 0.86, 1, 0.64, 0.9, 0.55, 0.74, 0.38, 0.25];
 
@@ -164,8 +166,6 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
   const meaning = useMeaning(l);
   const [sheet, setSheet] = useState<'send' | 'edit' | 'remind' | null>(null);
   const [text, setText] = useState(l.reply?.body ?? '');
-  const [copied, setCopied] = useState(false);
-  const [opened, setOpened] = useState(false);
   useEffect(() => { if (!l.reply) go({ at: 'question', id: l.id }, true); }, [l, go]);
   const [file, setFile] = useState<File | null>(null);
   useEffect(() => {
@@ -179,12 +179,6 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
   const odd = strangers(text, { ...facts, recipient: [facts.recipient, l.raw.recipient.value].filter(Boolean).join(' ') }).filter((x) => /\d|blank/.test(x)).map((x) => (x.startsWith('date ') ? t('एक तारीख़', 'a date') : x));
   const item = t(l.info.item);
   const attach = l.answer === 'yes' && l.info.action !== 'answer';
-  const to = l.raw.senderEmail.value ?? '';
-  const mail = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(reply.subject)}&body=${encodeURIComponent(reply.body)}`;
-  const copy = async () => { try { await navigator.clipboard.writeText(reply.body); setCopied(true); setOpened(true); setTimeout(() => setCopied(false), 2500); } catch { /* The text can still be selected. */ } };
-  const canShare = onPhone() || (typeof navigator !== 'undefined' && !!navigator.share);
-  const savePaper = () => { if (!file) return; const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
-  const share = async () => { try { if (onPhone()) { await shareOut(reply.subject, reply.body, file); setOpened(true); return; } const withFile = file && navigator.canShare?.({ files: [file] }); await navigator.share({ title: reply.subject, text: reply.body, ...(withFile ? { files: [file] } : {}) }); setOpened(true); } catch { /* They closed the share box. */ } };
   return (
     <>
       <main className="screen">
@@ -219,46 +213,49 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
           <button className="btn main" style={{ flex: 'none' }} disabled={!text.trim()} onClick={() => { const same = text === reply.body; update({ reply: { ...reply, body: text, checked: mark(text, facts).filter((m) => m.fact).length, changed: reply.changed || !same } }); setSheet(null); }}><I.Check />{t('सेव करें', 'Save')}</button>
         </Sheet>
       )}
-      {sheet === 'send' && (
-        <Sheet title={t('कैसे भेजना है?', 'How do you want to send it?')} close={() => setSheet(null)}>
-          <div className="icons" style={{ gridTemplateColumns: `repeat(${canShare || file ? 3 : 2}, 1fr)` }}>
-            <button onClick={() => { setOpened(true); window.location.href = mail; }}><I.Mail />{t('ईमेल', 'Email')}</button>
-            <button onClick={copy}><I.Copy />{copied ? t('कॉपी हुआ', 'Copied') : t('कॉपी करें', 'Copy')}</button>
-            {canShare ? <button onClick={share}><I.Share />{t('शेयर करें', 'Share')}</button> : file ? <button onClick={savePaper}><I.Picture />{t('काग़ज़ सेव करें', 'Save paper')}</button> : null}
-          </div>
-          <p className="soft small">{to ? t(`पता चिट्ठी से लिया है: ${to}`, `The address is from the letter: ${to}`) : t('चिट्ठी में ईमेल पता नहीं मिला। कंपनी की वेबसाइट से देखकर डालें।', 'The letter has no email address. Take it from the company’s website.')}{attach ? ` ${file && canShare ? t('शेयर करने पर काग़ज़ साथ जाएगा। ईमेल में खुद जोड़ना होगा।', 'Sharing sends the paper too. In email you add it yourself.') : t(`${item} खुद जोड़ना न भूलें।`, `Remember to add the ${item.replace(/^the /i, '')} yourself.`)}` : ''}</p>
-          <button className="btn main" style={{ flex: 'none' }} disabled={!opened} onClick={() => { update({ status: 'sent', finishedAt: new Date().toISOString() }); go({ at: 'sent', id: l.id }, true); }}><I.Check />{t('मैंने भेज दिया', 'I have sent it')}</button>
-        </Sheet>
-      )}
+      {sheet === 'send' && <SendSheet subject={reply.subject} body={reply.body} to={l.raw.senderEmail.value ?? ''} file={file} item={attach ? item : undefined} close={() => setSheet(null)} sent={() => { const now = new Date().toISOString(); update({ status: 'sent', finishedAt: now, wrote: [now], check: checkAfter(l, today()) }); go({ at: 'sent', id: l.id }, true); }} />}
     </>
   );
 }
 
-export function Sent({ letter: l, letters, go, back, open }: LetterProps & { letters: Letter[]; open: (l: Letter) => void }) {
+export function Sent({ letter: l, letters, inside, out, go, back, open, update }: LetterProps & { letters: Letter[]; inside: number; out: number; open: (l: Letter) => void }) {
   const { t, lang } = useT();
-  const [show, setShow] = useState(false);
+  const [sheet, setSheet] = useState<'copy' | 'check' | 'next' | 'came' | 'card' | null>(null);
+  // Only a letter answered just now lifts out of the drawer.
+  const [fresh] = useState(() => (l.wrote ?? []).length === 1 && Date.now() - Date.parse(l.wrote![0]) < 6000);
   const next = letters.filter((x) => isOpen(x) && !x.info.suspicious).sort(byDue)[0];
-  const at = l.finishedAt ? new Date(l.finishedAt) : new Date();
-  const left = leftOf(l);
   const nextLeft = next ? leftOf(next) : null;
-  const time = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' }).format(at);
-  const check = l.due.state === 'known' && l.due.date >= today() ? addDays(l.due.date, 1) : addDays(today(), 7);
+  const wrote = wroteOn(l), day = wrote[0] ?? today(), check = checkOn(l);
+  const left = l.due.state === 'known' ? daysBetween(day, l.due.date) : null;
+  const tomorrow = addDays(today(), 1);
   return (
     <>
       <main className="screen">
         <Top title={t(nameOf(l))} back={back} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="art"><img src="/art/plane.webp" alt="" /></div>
-        <div><h2 className="title">{t('जवाब चला गया', 'Your reply is on its way')}</h2><p className="soft">{left === null ? t('यह काम अब टला हुआ नहीं है।', 'This one is no longer waiting.') : left > 0 ? t(`आख़िरी तारीख़ से ${left} दिन पहले।`, `${left} days before the last date.`) : left === 0 ? t('आख़िरी तारीख़ के दिन।', 'On the last date.') : t('तारीख़ निकल गई थी, पर जवाब गया।', 'The date had passed, but the reply has gone.')}</p></div>
-        <section className="card steps">
-          <i className="a"><I.Check n={14} /></i><div><b className="b">{t('जवाब भेज दिया', 'Reply sent')}</b><p className="small soft">{dayMonth(`${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`, lang)}, {time}</p></div>
-          <i className="b" /><div><b className="b">{t('कंपनी के जवाब का इंतज़ार', 'Waiting for their answer')}</b><p className="small soft">{t('जवाब आए तो उसकी भी फ़ोटो लें', 'When it comes, photograph that too')}</p></div>
-          <i className="c" /><div><b className="b">{t(`${dayMonth(check, lang)} को देख लें`, `Check on ${dayMonth(check, lang)}`)}</b><p className="small soft">{t('तब तक जवाब न आए तो फिर लिखें', 'If nothing has come, write again')}</p></div>
+        <div className="art"><DrawerArt inside={inside} leaving={fresh} /></div>
+        <div>
+          <h2 className="title">{inside ? t('दराज़ से एक चिट्ठी कम हुई', 'One less in the drawer') : t('आपकी दराज़ ख़ाली है', 'Your drawer is empty')}</h2>
+          <p className="soft">{left === null ? t('यह काम अब टला हुआ नहीं है।', 'This one is no longer waiting.') : left > 0 ? t(`जवाब आख़िरी तारीख़ से ${left} दिन पहले गया।`, `Your reply went ${left} days before the last date.`) : left === 0 ? t('जवाब आख़िरी तारीख़ के दिन गया।', 'Your reply went on the last date.') : t('तारीख़ निकल गई थी, पर जवाब गया।', 'The date had passed, but the reply has gone.')}{inside ? ` ${t(`${inside} बाकी हैं।`, inside === 1 ? `${inside} letter is left.` : `${inside} letters are left.`)}` : ''}</p>
+        </div>
+        {!inside && <button className="btn" onClick={() => setSheet('card')}><I.Share />{t('कार्ड बनाएँ', 'Make a card')}</button>}
+        <section className="card">
+          <div className="steps">
+            <i className="a"><I.Check n={14} /></i><div><b className="b">{t('जवाब भेज दिया', 'Reply sent')}</b><p className="small soft">{dayMonth(day, lang)}{wrote.length > 1 ? `, ${t(`फिर लिखा: ${dayMonth(wrote.at(-1)!, lang)}`, `wrote again on ${dayMonth(wrote.at(-1)!, lang)}`)}` : ''}</p></div>
+            <i className="b" /><div><b className="b">{t('कंपनी के जवाब का इंतज़ार', 'Waiting for their answer')}</b><p className="small soft">{t('जवाब आए तो उसकी भी फ़ोटो लें', 'When it comes, photograph that too')}</p></div>
+            <i className="c" /><div><b className="b">{t(`${dayMonth(check, lang)} को हम पूछेंगे`, `We ask on ${dayMonth(check, lang)}`)}</b><p className="small soft">{t('तब तक कुछ न आए तो दूसरी चिट्ठी तैयार है', 'If nothing has come, a second letter is ready')}</p></div>
+          </div>
+          <div className="row pairs"><button className="btn mid" onClick={() => setSheet('came')}><I.Check />{t('जवाब आ गया', 'They answered')}</button><button className="btn mid" onClick={() => go({ at: 'again', id: l.id })}><I.Pen />{t('फिर लिखें', 'Write again')}</button></div>
         </section>
-        <button className="tint row tap" style={{ minHeight: 60, padding: '10px 16px', borderRadius: 22 }} onClick={() => setShow(true)}><span className="vio"><I.Page /></span><span className="grow">{t('भेजे गए जवाब की कॉपी', 'Copy of the reply you sent')}</span><b className="b" style={{ color: 'var(--deep)', fontSize: 14 }}>{t('खोलें', 'Open')}</b></button>
+        <button className="tint row tap" style={wide} onClick={() => setSheet('check')}><span className="vio"><I.Bell /></span><span className="grow">{t(`${dayMonth(check, lang)} को याद दिलाएँ`, `Remind me on ${dayMonth(check, lang)}`)}</span><span className="vio"><I.Next /></span></button>
+        {inside > 0 && <button className="tint row tap" style={wide} onClick={() => setSheet('next')}><span className="vio"><I.Cal /></span><span className="grow">{t('अगली चिट्ठी का समय चुनें', 'Pick a time for the next letter')}</span><span className="vio"><I.Next /></span></button>}
+        {l.reply && <button className="tint row tap" style={wide} onClick={() => setSheet('copy')}><span className="vio"><I.Page /></span><span className="grow">{t('भेजे गए जवाब की कॉपी', 'Copy of the reply you sent')}</span><span className="vio"><I.Next /></span></button>}
       </main>
       <div className="acts"><button className="btn" onClick={() => go({ at: 'home' })}><I.Home />{t('होम', 'Home')}</button>{next ? <button className="btn main" onClick={() => open(next)}>{nextLeft !== null && nextLeft >= 0 ? t(`अगली चिट्ठी, ${nextLeft} दिन बाकी`, `Next letter, ${nextLeft} days left`) : t('अगली चिट्ठी', 'Next letter')}<I.Go /></button> : <button className="btn main" onClick={() => go({ at: 'photo' })}><I.Camera />{t('एक और चिट्ठी', 'Another letter')}</button>}</div>
-      {show && <Sheet title={l.reply?.subject ?? ''} close={() => setShow(false)}><p className="reply">{l.reply?.body}</p></Sheet>}
+      {sheet === 'copy' && <Sheet title={l.reply?.subject ?? ''} close={() => setSheet(null)}><p className="reply">{l.reply?.body}</p></Sheet>}
+      {sheet === 'card' && <ShareCard out={out} close={() => setSheet(null)} />}
+      {sheet === 'came' && <Answered close={() => setSheet(null)} settle={() => { update({ status: 'done' }); go({ at: 'home' }); }} go={go} />}
+      {sheet === 'check' && <Ring id={`sent/${l.id}`} title={t('क्या उनका जवाब आया?', 'Did they answer?')} note={`${t(nameOf(l))}. ${t('तब तक कुछ न आए तो दूसरी चिट्ठी तैयार है', 'If nothing has come, a second letter is ready')}`} days={[check, addDays(check, 1), addDays(check, 2)]} at={9} close={() => setSheet(null)} />}
+      {sheet === 'next' && <Ring id={next ? `letter/${next.id}` : 'home'} title={t('दराज़ से एक चिट्ठी निकालें', 'Take one letter out of the drawer')} note={t('पहला कदम बस एक फ़ोटो है।', 'The first step is only a photo.')} days={[tomorrow, addDays(tomorrow, 1), addDays(tomorrow, 2)]} at={19} close={() => setSheet(null)} />}
     </>
   );
 }

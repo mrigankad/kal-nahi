@@ -14,13 +14,22 @@ export function onBackButton(isFirst: () => boolean) {
   return () => { sub.then((s) => s.remove()); };
 }
 
+/** One reminder for each letter, whichever of its screens it opens. */
+const bell = (letter: string) => [...letter.split('/').pop()!].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7) & 0x7fffffff;
+
+/** Takes back the reminder of a letter that is dealt with. */
+export async function unring(letter: string) {
+  if (!onPhone()) return;
+  const { LocalNotifications } = await import('@capacitor/local-notifications');
+  await LocalNotifications.cancel({ notifications: [{ id: bell(letter) }] }).catch(() => {});
+}
+
 /** A real notification around the chosen hour. Exact timing would send people to a settings page first. False when the person says no to notifications. */
 export async function ring(title: string, body: string, date: string, hour: number, letter: string) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
   if ((await LocalNotifications.requestPermissions()).display !== 'granted') return false;
   const at = new Date(`${date}T${String(hour).padStart(2, '0')}:00:00`);
-  const id = [...letter].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7) & 0x7fffffff; // One reminder for each letter.
-  await LocalNotifications.schedule({ notifications: [{ id, title, body, schedule: { at, allowWhileIdle: true }, isExactNotification: false, extra: { letter } }] });
+  await LocalNotifications.schedule({ notifications: [{ id: bell(letter), title, body, schedule: { at, allowWhileIdle: true }, isExactNotification: false, extra: { letter } }] });
   return true;
 }
 

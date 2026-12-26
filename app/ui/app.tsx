@@ -2,33 +2,36 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { decideDue } from '@/lib/deadline';
 import samples from '@/lib/samples.json';
-import { saveImage, useImage, useLetters } from '@/lib/store';
+import { countDrawer } from '@/lib/drawer';
+import { saveImage, useDrawer, useImage, useLetters } from '@/lib/store';
 import { guess, isLang, type Lang } from '@/lib/langs';
 import type { Info, Letter, Raw } from '@/lib/types';
 import { All, Home, Side } from './home';
 import { Question, ReplyScreen, Sent } from './reply';
 import { Deadline, Line, SetDate, Warning } from './letter';
 import { PaperScreen } from './paper';
+import { Again } from './drawer';
 import { Beside } from './beside';
 import { Start } from './start';
 import { Photo } from './photo';
-import { onBackButton, onPhone, onReminder } from '@/lib/phone';
+import { onBackButton, onPhone, onReminder, unring } from '@/lib/phone';
 import { firstScreenShown, onShared, sharing } from '@/lib/shared';
 import { isOpen, LangCtx } from './parts';
 import { useSay } from './say';
 
-export type View = { at: 'home' | 'all' | 'photo' | 'start' } | { at: 'letter' | 'line' | 'date' | 'question' | 'reply' | 'paper' | 'sent'; id: string };
+export type View = { at: 'home' | 'all' | 'photo' | 'start' } | { at: 'letter' | 'line' | 'date' | 'question' | 'reply' | 'paper' | 'sent' | 'again'; id: string };
 export type Go = (v: View, replace?: boolean) => void;
 
 const TOURED = 'kal-nahi:start';
 const fromHash = (): View => {
   const [at, id] = window.location.hash.slice(1).split('/');
-  if (id && ['letter', 'line', 'date', 'question', 'reply', 'paper', 'sent'].includes(at)) return { at, id } as View;
+  if (id && ['letter', 'line', 'date', 'question', 'reply', 'paper', 'sent', 'again'].includes(at)) return { at, id } as View;
   return { at: at === 'all' || at === 'photo' || at === 'start' ? at : 'home' };
 };
 
 export function App() {
   const { letters, ready, add, update, remove } = useLetters();
+  const [drawer, setDrawer] = useDrawer();
   const [view, setView] = useState<View>({ at: 'home' });
   const { lang, choose, say, prepare, forget } = useSay();
 
@@ -61,6 +64,8 @@ export function App() {
     await prepare([info.headline.en, info.todo.en, info.item.en, info.question.en]);
     const l: Letter = { id, addedAt: new Date().toISOString(), sample, hasImage: !!photo || !!sample, raw, info, due: decideDue(raw), status: 'new' };
     add(l);
+    // It was one of the letters at home, and now it is here.
+    if (!sample) setDrawer((d) => ({ ...d, home: Math.max(0, d.home - 1) }));
     open(l, true);
   };
   const openSample = (id: string) => {
@@ -76,7 +81,7 @@ export function App() {
   useEffect(() => {
     if (onPhone()) document.documentElement.classList.add('android');
     const offBack = onBackButton(() => at.current.at === 'home' || at.current.at === 'start');
-    const offRing = onReminder((id) => { window.location.hash = `letter/${id}`; });
+    const offRing = onReminder((id) => { window.location.hash = id.includes('/') || id === 'home' ? id : `letter/${id}`; });
     return () => { offBack(); offRing(); };
   }, []);
 
@@ -104,25 +109,30 @@ export function App() {
 
   useEffect(() => { if (ready) firstScreenShown(); }, [ready]);
 
+  // A letter that is dealt with does not ring any more.
+  const change = (id: string, x: Partial<Letter>) => { update(id, x); if (x.status === 'sent' || x.status === 'done') unring(id); };
+  const counts = countDrawer(letters, drawer);
+
   let screen = null;
   if (ready) {
-    if (view.at === 'home') screen = <Home letters={letters} go={go} open={open} openSample={openSample} />;
+    if (view.at === 'home') screen = <Home letters={letters} go={go} open={open} openSample={openSample} update={change} drawer={drawer} setDrawer={setDrawer} {...counts} />;
     else if (view.at === 'all') screen = <All letters={letters} go={go} open={open} remove={(id) => { remove(id); forget(); }} />;
     else if (view.at === 'photo') screen = <Photo back={back} done={create} openSample={openSample} waiting={() => !!dropped.current} given={() => { const f = dropped.current; dropped.current = null; return f; }} />;
     else if (view.at === 'start') screen = <Start done={finishTour} first={!localStorage.getItem(TOURED)} />;
     else if (letter) {
-      const p = { letter, src, go, back, update: (x: Partial<Letter>) => update(letter.id, x) };
+      const p = { letter, src, go, back, update: (x: Partial<Letter>) => change(letter.id, x) };
       if (view.at === 'letter') screen = letter.info.suspicious ? <Warning {...p} /> : letter.due.state === 'ask' && letter.due.why !== 'none' ? <SetDate {...p} /> : <Deadline {...p} />;
       if (view.at === 'line') screen = <Line {...p} />;
       if (view.at === 'date') screen = <SetDate {...p} change />;
       if (view.at === 'question') screen = <Question {...p} />;
       if (view.at === 'reply') screen = <ReplyScreen {...p} />;
       if (view.at === 'paper') screen = <PaperScreen {...p} />;
-      if (view.at === 'sent') screen = <Sent {...p} letters={letters} open={open} />;
+      if (view.at === 'sent') screen = <Sent {...p} letters={letters} open={open} {...counts} />;
+      if (view.at === 'again') screen = <Again {...p} />;
     }
   }
   const tour = view.at === 'start';
-  const pair = !!letter && !!src && !letter.info.suspicious && view.at !== 'sent';
+  const pair = !!letter && !!src && !letter.info.suspicious && view.at !== 'sent' && view.at !== 'again';
   return (
     <LangCtx.Provider value={{ lang, setLang, say, prepare }}>
       <div className={`shell ${tour ? 'tour' : pair ? 'pair' : ''}`} onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setOver(true); } }} onDragLeave={(e) => { if (!e.relatedTarget) setOver(false); }} onDrop={drop}>

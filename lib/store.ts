@@ -1,6 +1,7 @@
 'use client';
 import { del, get, set } from 'idb-keyval';
 import { useCallback, useEffect, useState } from 'react';
+import { EMPTY, readDrawer, type Drawer } from './drawer';
 import type { Letter } from './types';
 
 const KEY = 'kal-nahi:letters';
@@ -24,6 +25,18 @@ export function useLetters() {
   const update = useCallback((id: string, p: Partial<Letter>) => change((x) => x.map((l) => (l.id === id ? { ...l, ...p } : l))), [change]);
   const remove = useCallback((id: string) => { change((x) => x.filter((l) => l.id !== id)); del(id).catch(() => {}); del(`${id}:paper`).catch(() => {}); }, [change]);
   return { letters, ready, add, update, remove };
+}
+
+const DRAWER = 'kal-nahi:drawer';
+export function useDrawer() {
+  const [drawer, setDrawer] = useState<Drawer>(EMPTY);
+  useEffect(() => setDrawer(readDrawer(localStorage.getItem(DRAWER))), []);
+  const change = useCallback((f: (d: Drawer) => Drawer) => setDrawer((old) => {
+    const next = f(old);
+    try { localStorage.setItem(DRAWER, JSON.stringify(next)); } catch { /* Not saved, still works. */ }
+    return next;
+  }), []);
+  return [drawer, change] as const;
 }
 
 export const saveImage = (id: string, b: Blob) => set(id, b).catch(() => {});

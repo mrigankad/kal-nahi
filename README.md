@@ -87,6 +87,9 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 - **Checks the paper you attach:** the right one, your name, the whole page.
 - **Warns about fakes:** a letter that asks for a PIN, an OTP or money today.
 - **Reminds you** before the last date, and again if nobody answers.
+- **Shows your letters as a drawer.** Say how many are still waiting at home and pick a day to be done. Each reply takes one letter out. There are no points and no streaks to lose.
+- **Asks if they answered.** If nothing came, a second letter is ready. Every date and number in it comes from the first letter and your reply, and no model writes it.
+- **Marks the end.** When the drawer is empty you can make a card with only the number and the date on it.
 - **Shows the reply in your language,** so you know what you are sending.
 - **Tells you when it leaves something out.** If a sentence with your words does not pass the checks, the app says so and you can add it yourself.
 - **Runs as an Android app,** with real notifications and the phone's own share menu.

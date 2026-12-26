@@ -78,6 +78,29 @@ svg, img { display: block; flex: none; }
 .day.due i { background: #c98200; border-color: #c98200; }
 .day.now.due i { background: #fff; }
 
+/* The drawer of letters. All pictures share one camera, so one can fade into the next. */
+.drawer { position: absolute; inset: 0; }
+.drawer img { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.drawer img:not(.one) { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 91%, transparent); }
+.art .drawer img { object-fit: contain; }
+.drawer.leaving .now { animation: fade 0.35s 0.45s both; }
+.drawer .one, .art .drawer .one { width: 27%; height: auto; right: 38%; bottom: 42%; opacity: 0; animation: lift 1.5s 0.35s cubic-bezier(0.3, 0, 0.3, 1) both; }
+@keyframes lift { 0% { opacity: 0; transform: none; } 14% { opacity: 1; } 55% { opacity: 1; transform: translate(26%, -78%) rotate(7deg); } 100% { opacity: 0; transform: translate(130%, -190%) rotate(16deg); } }
+.drawercard { position: relative; display: flex; flex-direction: column; gap: 10px; border-radius: 26px; overflow: hidden; background: #f2eefe; padding: 14px; }
+.drawercard > .drawer { left: auto; right: -6px; top: 4px; bottom: 56px; width: 59%; }
+.drawercard > .col { position: relative; min-height: 116px; max-width: 50%; padding-left: 2px; }
+.drawercard .big { font-size: 40px; line-height: 44px; letter-spacing: -0.03em; }
+.drawercard .col .title { font-size: 19px; line-height: 27px; }
+.drawercard .h2 { font-size: 17px; line-height: 25px; }
+.drawercard .pill { position: relative; width: 100%; height: auto; min-height: 42px; padding-block: 6px; background: #fff; white-space: normal; }
+.goalart { position: relative; height: 170px; border-radius: 24px; overflow: hidden; background: #f2eefe; flex: none; }
+.sharecard { align-self: center; width: min(100%, 264px); aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #f2eefe; flex: none; }
+.sharecard img { width: 100%; }
+.askcard { display: flex; flex-direction: column; gap: 12px; background: var(--yellow); border-radius: 26px; padding: 16px; }
+.askcard .btn, .pairs .btn { flex: 1 1 auto; padding: 6px 10px; gap: 6px; }
+.askcard .btn { background: #fff; color: var(--ink); }
+.pairs { gap: 8px; margin-top: 14px; }
+
 .next { background: #f7f7f9; border: 1px solid #ededf1; border-radius: 26px; padding: 14px; gap: 14px; }
 .dial { position: relative; width: 128px; height: 128px; border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgba(60, 40, 140, 0.08); flex: none; }
 .dial > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -304,7 +327,11 @@ svg, img { display: block; flex: none; }
 
   .letters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .board { grid-template-columns: 1fr 1fr; gap: 16px; }
-  .board .week { grid-column: 1 / -1; }
+  .board > :is(.week, .askcard) { grid-column: 1 / -1; }
+  .askcard { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 22px; }
+  .askcard .btn { flex: none; padding-inline: 20px; }
+  .board .drawercard { grid-column: 1; grid-row: 1; }
+  .board .drop { grid-column: 2; grid-row: 1; }
   .day { min-height: 78px; }
   .next { grid-column: 1 / -1; padding: 22px; gap: 24px; background: #fff; border: 0; box-shadow: var(--shadow); }
   .next h2 { font-size: 24px; line-height: 32px; }
@@ -383,11 +410,17 @@ svg, img { display: block; flex: none; }
   .side button > .num { position: static; margin-left: auto; min-width: 24px; height: 24px; border-radius: 12px; font-size: 13px; line-height: 24px; text-align: center; }
   .screen.home, .screen.all { padding: 32px 36px; }
   .board { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; }
-  .board .next { grid-column: 1; grid-row: 1 / span 2; padding: 28px; }
-  .board .next .dial { scale: 1.2; margin: 14px; }
-  .board .week { grid-column: 2; }
-  .board .drop { grid-column: 2; }
-  .board:not(:has(.next)) .week, .board:not(:has(.next)) .drop { grid-column: auto; }
+  .board .askcard { grid-row: 1; }
+  .board .drawercard { grid-column: 1; grid-row: 2 / span 2; }
+  .board .week { grid-column: 2; grid-row: 2; }
+  .board .next { grid-column: 1 / -1; grid-row: 4; }
+  .board .drop { grid-column: 2; grid-row: 3; }
+  .drawercard .big { font-size: 56px; line-height: 60px; }
+  .drawercard .col .title { font-size: 26px; line-height: 36px; }
+  .drawercard > .col { min-height: 150px; padding: 6px 0 0 8px; }
+  .drawercard > .drawer { width: 58%; right: 4px; }
+  .drawercard .pill { width: max-content; padding-inline: 18px; }
+  .drawercard > .drawer { bottom: 10px; }
   .week h1 { font-size: 15px; line-height: 22px; }
   .letters { grid-template-columns: repeat(auto-fill, minmax(min(232px, 100%), 1fr)); gap: 16px; }
   .letters .letter { flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 14px; border-radius: 24px; overflow: hidden; position: relative; transition: transform 0.15s, box-shadow 0.15s; }

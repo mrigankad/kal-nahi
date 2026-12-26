@@ -74,4 +74,8 @@ export type Letter = {
   reply?: Reply;
   paper?: Paper;
   finishedAt?: string;
+  /** Each time they wrote to the office. */
+  wrote?: string[];
+  /** The day we ask if an answer came. */
+  check?: string;
 };
