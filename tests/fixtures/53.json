@@ -1,0 +1,121 @@
+{
+  "file": "53-photo.jpg",
+  "raw": {
+    "sender": {
+      "value": "Vidyut Nagar Power Supply",
+      "confidence": 0.942,
+      "box": [
+        0.19200475,
+        0.09049374999999998,
+        0.92082025,
+        0.16538750000000002
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Imran Qureshi",
+      "confidence": 0.9823,
+      "box": [
+        0.16285000000000002,
+        0.15,
+        0.89215,
+        0.54875
+      ]
+    },
+    "letterDate": {
+      "value": null,
+      "confidence": 0,
+      "box": null
+    },
+    "reference": {
+      "value": "VN-300-9025",
+      "confidence": 0.9843,
+      "box": [
+        0.16285000000000002,
+        0.15,
+        0.89215,
+        0.54875
+      ]
+    },
+    "amount": {
+      "value": 3418,
+      "confidence": 0.9716,
+      "box": [
+        0.16285000000000002,
+        0.15,
+        0.89215,
+        0.54875
+      ]
+    },
+    "days": {
+      "value": 15,
+      "confidence": 0.9953,
+      "box": [
+        0.14800833333333333,
+        0.525,
+        0.8611583333333332,
+        0.610625
+      ]
+    },
+    "countFrom": "other",
+    "replyDates": [
+      {
+        "value": "2026-12-29",
+        "confidence": 0.286,
+        "box": [
+          0.17,
+          0.155,
+          0.885,
+          0.54375
+        ]
+      }
+    ],
+    "deadlineSentence": {
+      "value": "Supply is liable to be disconnected if the bill is not paid within 15 days after the due date, with notice as per rules.",
+      "confidence": 0.9262,
+      "box": [
+        0.14800833333333333,
+        0.525,
+        0.8611583333333332,
+        0.610625
+      ]
+    },
+    "requestSentence": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "items": [
+      "AMOUNT PAYABLE ₹3,418.00"
+    ],
+    "text": "Vidyut Nagar Power Supply\nConsumer Services, Subdivision 3, Sub-station Road, Vidyut Nagar\nELECTRICITY BILL\nDecember 2026\nConsumer numberVN-300-9025 \nNameImran Qureshi \nCategoryDomestic, 3 kW \nBill number2612/88341 \nBill date12-12-2026 \nMeter numberS 7740192 \nPrevious reading, 10-11-202618,204 \nPresent reading, 10-12-202618,611 \nUnits used407 \nCharge \nAmount (₹) \nEnergy charge \n2,645.50 \nFixed charge \n330.00 \nFuel adjustment \n183.15 \nElectricity duty \n259.35 \nArrears \n0.00 \nTotal for this month \n3,418.00 \nPAY BY29-12-2026 \nAMOUNT PAYABLE₹3,418.00 \nAFTER DUE DATE₹3,486.00\nSupply is liable to be disconnected if the bill is not paid within 15 days after the due date, with notice as per rules. A reconnection charge\nof ₹200 applies. Pay at any collection centre with this bill, or online with your consumer number.\nThis image contains a barcode and does not have any text to transcribe.\nCounter copy, tear here\nVN-300-9025\nBill 2612/88341\n29-12-2026\nSample letter for testing. The office, person and numbers are made up.\n₹3,418.00"
+  },
+  "info": {
+    "kind": "power",
+    "action": "pay",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बिजली विभाग ने ₹3,418 का बिल भेजा है",
+      "en": "The power company has sent a bill for ₹3,418"
+    },
+    "todo": {
+      "hi": "बिल का भुगतान करना है।",
+      "en": "Pay the bill."
+    },
+    "item": {
+      "hi": "बिजली का बिल",
+      "en": "electricity bill"
+    },
+    "question": {
+      "hi": "बिजली का बिल आपके पास है?",
+      "en": "Do you have the electricity bill?"
+    },
+    "recipientEn": "Imran Qureshi",
+    "letterLang": "en"
+  }
+}

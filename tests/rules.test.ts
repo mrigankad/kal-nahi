@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, dayMonth, daysBetween, isIso } from '../lib/dates';
 import { decideDue } from '../lib/deadline';
+import { noTitle, sameName } from '../lib/names';
 import { moneySeen, toRaw } from '../lib/read';
 import { mark, strangers, type Facts } from '../lib/match';
 import { looksSuspicious, ruleSigns } from '../lib/signs';
@@ -64,10 +65,20 @@ describe('a year that was misread', () => {
   it('does not trust a last date from years ago', () => expect(decideDue(read('2026-12-16', ['2023-01-05']))).toEqual({ state: 'ask', why: 'date_unclear' }));
 });
 
+describe('the name at the end of the reply', () => {
+  it.each([
+    ['Anirban Sen', 'অনির্বাণ সেন'], ['Sumita Ghosh', 'সুমিতা ঘোষ'], ['Meera Kulkarni', 'मीरा कुलकर्णी'], ['Lakshmi Reddy', 'లక్ష్మి రెడ్డి'], ['Kavitha Sundaram', 'கவிதா சுந்தரம்'], ['Hetal Patel', 'હેતલ પટેલ'],
+    ['Suma Hegde', 'ಸುಮಾ ಹೆಗಡೆ'], ['Manjunatha Gowda', 'ಮಂಜುನಾಥ ಗೌಡ'], ['Latha Menon', 'ലത മേനോൻ'], ['Harpreet Singh', 'ਹਰਪ੍ਰੀਤ ਸਿੰਘ'], ['Sujata Das', 'ସୁଜାତା ଦାସ'], ['Murugan Vel', 'முருகன் வேல்'], ['Sarita Yadav', 'सरिता यादव'],
+  ])('%s is %s', (a, b) => expect(sameName(a, b)).toBe(true));
+  it.each([['Aarogyam Sen', 'অনির্বাণ সেন'], ['Unbarban Sen', 'অনির্বাণ সেন'], ['Udaan Yadav', 'सरिता यादव'], ['Sumita Das', 'সুমিতা ঘোষ'], ['', 'সুমিতা ঘোষ']])('%s is not %s', (a, b) => expect(sameName(a, b)).toBe(false));
+  it('has no title', () => expect(['Smt. Sarita Yadav', 'Shri Devendra Joshi', 'Mr. Ravi', 'Drishti Rao'].map(noTitle)).toEqual(['Sarita Yadav', 'Devendra Joshi', 'Ravi', 'Drishti Rao']));
+});
+
 describe('the last date', () => {
   it('counts days from the date of the letter', () => expect(decideDue(letter())).toEqual({ state: 'known', date: '2027-01-06', how: 'counted', from: '2026-12-16', days: 21 }));
   it('takes a printed date as it is', () => expect(decideDue(letter({ days: f<number>(null), replyDates: [f('2026-12-31', 0.79)] }))).toMatchObject({ state: 'known', date: '2026-12-31', how: 'printed' }));
   it('asks when a digit is smudged', () => expect(decideDue(letter({ days: f(2, 0) }))).toMatchObject({ state: 'ask', why: 'days_unclear' }));
+  it('is not confused by days counted from the due date', () => expect(decideDue(letter({ letterDate: f('2026-12-12'), days: f(15), countFrom: 'other', replyDates: [f('2026-12-29')] }))).toMatchObject({ state: 'known', date: '2026-12-29', how: 'printed' }));
   it('asks when the letter has no date', () => expect(decideDue(letter({ letterDate: f<string>(null, 1) }))).toMatchObject({ state: 'ask', why: 'no_letter_date', days: 21 }));
   it('asks for the arrival date when days run from receipt', () => expect(decideDue(letter({ countFrom: 'receipt', days: f(15) }))).toMatchObject({ state: 'ask', why: 'from_receipt', days: 15 }));
   it('shows both when two dates are printed', () => expect(decideDue(letter({ days: f<number>(null), replyDates: [f('2027-01-12', 0.79), f('2027-01-02', 0.79)] }))).toEqual({ state: 'ask', why: 'two_dates', options: ['2027-01-02', '2027-01-12'] }));

@@ -13,7 +13,8 @@ const same = (a: string[], b: string[]) => a.length === b.length && [...a].sort(
 /** Which translations can be shown: right letters, the same numbers and dates, and Prism finds the same meaning. */
 async function passed(lang: Lang, lines: string[], said: (string | undefined)[]): Promise<(string | null)[]> {
   const kept = said.map((x, i) => {
-    const to = x?.trim();
+    // The name of a paper has no full stop. One added here would show up in the middle of a sentence.
+    const to = /[.!?।]$/.test(lines[i]) ? x?.trim() : x?.trim().replace(/[।.]+$/, '');
     // The numbers were checked once already. They must come through untouched.
     if (!to || !inScript(to, lang) || !same(numbersIn(lines[i]), numbersIn(to)) || !datesIn(lines[i]).every((d) => datesIn(to).includes(d)) || !keepsLimit(lines[i], to, lang) || to.length > lines[i].length * 2.5 + 40) return null;
     return to;

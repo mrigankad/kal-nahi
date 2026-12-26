@@ -449,5 +449,72 @@
   "amount": 10,
   "days_to_reply": null,
   "last_date": null
+ },
+ {
+  "id": "51",
+  "group": "photo",
+  "kind": "other",
+  "language": "en-IN",
+  "reference": "NPN/TAX/2026-27/1183",
+  "letter_date": "2026-12-18",
+  "amount": 11966,
+  "days_to_reply": 15,
+  "last_date": "2027-01-02"
+ },
+ {
+  "id": "52",
+  "group": "photo",
+  "kind": "health",
+  "language": "en-IN",
+  "reference": "NHC-2206418",
+  "letter_date": "2026-12-17",
+  "amount": 138650,
+  "days_to_reply": 21,
+  "last_date": "2027-01-07"
+ },
+ {
+  "id": "53",
+  "group": "photo",
+  "kind": "power",
+  "language": "en-IN",
+  "reference": "VN-300-9025",
+  "letter_date": "2026-12-12",
+  "amount": 3418,
+  "days_to_reply": null,
+  "last_date": "2026-12-29"
+ },
+ {
+  "id": "54",
+  "group": "photo",
+  "kind": "bank",
+  "language": "hi-IN",
+  "reference": "40017726",
+  "letter_date": "2026-12-19",
+  "amount": null,
+  "days_to_reply": null,
+  "last_date": "2027-01-15"
+ },
+ {
+  "id": "55",
+  "group": "photo",
+  "kind": "other",
+  "language": "kn-IN",
+  "reference": "BW-2-06613",
+  "letter_date": "2026-12-14",
+  "amount": 1740,
+  "days_to_reply": 20,
+  "last_date": "2027-01-03"
+ },
+ {
+  "id": "56",
+  "group": "photo",
+  "kind": "health",
+  "language": "bn-IN",
+  "reference": "ACL/26/7864",
+  "letter_date": "2026-12-15",
+  "amount": null,
+  "note": "The rupee sign was read as a digit, so the amount must be left out",
+  "days_to_reply": 18,
+  "last_date": "2027-01-02"
  }
 ]

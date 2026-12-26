@@ -1,0 +1,120 @@
+{
+  "file": "52-photo.jpg",
+  "raw": {
+    "sender": {
+      "value": "Nirmal Health Cover",
+      "confidence": 0.9678,
+      "box": [
+        0.1577238333333333,
+        0.0953625,
+        0.8709928333333333,
+        0.1807125
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Lakshmi Narayanan",
+      "confidence": 0.937,
+      "box": [
+        0.1577238333333333,
+        0.0953625,
+        0.8709928333333333,
+        0.1807125
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-17",
+      "confidence": 0.79,
+      "box": [
+        0.7291666666666666,
+        0.180625,
+        0.8366666666666667,
+        0.20625000000000002
+      ]
+    },
+    "reference": {
+      "value": "NHC-2206418",
+      "confidence": 0.9868,
+      "box": [
+        0.15990000000000001,
+        0.206875,
+        0.6801,
+        0.368125
+      ]
+    },
+    "amount": {
+      "value": 138650,
+      "confidence": 0.9912,
+      "box": [
+        0.15990000000000001,
+        0.206875,
+        0.6801,
+        0.368125
+      ]
+    },
+    "days": {
+      "value": 21,
+      "confidence": 0.9939,
+      "box": [
+        0.4141666666666667,
+        0.504375,
+        0.4266666666666667,
+        0.51125
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "We request you to send these documents within 21 days from the date of this letter.",
+      "confidence": 0.942,
+      "box": [
+        0.134775,
+        0.49,
+        0.8377249999999999,
+        0.544375
+      ]
+    },
+    "requestSentence": {
+      "value": "On going through them we find that the claim cannot be decided until the following are received:",
+      "confidence": 0.9395,
+      "box": [
+        0.14324166666666666,
+        0.405625,
+        0.8325916666666666,
+        0.46125
+      ]
+    },
+    "items": [
+      "Itemised final hospital bill with the break-up of room, medicine and procedure charges"
+    ],
+    "text": "Nirmal Health Cover\nCustomer Claims, Plot 8, Peepal Park, Hyderabad 000081\nQuery letter 1 of 2\nThrough registered post\nMrs. Lakshmi Narayanan\n17 December 2026\nMrs. Lakshmi Narayanan\nFlat 3C, Silver Oak Residency\nMango Garden Lane, Hyderabad\nClaim number \nNHC-2206418 \nPolicy number \nNH/FAM/0093317 \nPolicy period \n01/04/2026 to 31/03/2027 \nDate of admission \n27/11/2026 \nDate of discharge \n30/11/2026 \nAmount claimed \n₹1,38,650\nSubject: Further documents needed for your claim\nDear Mrs. Narayanan,\nWe thank you for sending your claim papers, which reached us on 4 December 2026. On going through them we find that the\nclaim cannot be decided until the following are received:\n1. Itemised final hospital bill with the break-up of room, medicine and procedure charges.\n2. Investigation reports supporting it.\n2. Investigation reports supporting the diagnosis, including the scan report.\nWe request you to send these documents within 21 days from the date of this letter. If they are not received, we shall presume that you do not wish to pursue the claim and it will be closed.\nDocuments may be sent by post to the address above or by email. Please write your claim number on every page.\nFor Nirmal Health Cover\nManager, Customer Claims\nIf you are not satisfied with our decision you may write to the Grievance Cell within 30 days of the decision. The cell replies within 14 days. Policy benefits are subject to waiting periods, sub-limits and exclusions. Room rent above ₹5,000 a day is payable in proportion. Please keep copies of all documents for at least 3 years.\nSample letter for testing. The office, person and numbers are made up."
+  },
+  "info": {
+    "kind": "health",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बीमा कंपनी ने आपका क्लेम रोका है",
+      "en": "Your insurer has paused your claim"
+    },
+    "todo": {
+      "hi": "दस्तावेज़ भेजने हैं।",
+      "en": "Send the documents."
+    },
+    "item": {
+      "hi": "अस्पताल का बिल और रिपोर्ट",
+      "en": "hospital bill and reports"
+    },
+    "question": {
+      "hi": "अस्पताल का बिल और रिपोर्ट आपके पास है?",
+      "en": "Do you have the hospital bill and reports?"
+    },
+    "recipientEn": "Lakshmi Narayanan",
+    "letterLang": "en"
+  }
+}

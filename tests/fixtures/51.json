@@ -1,0 +1,120 @@
+{
+  "file": "51-photo.jpg",
+  "raw": {
+    "sender": {
+      "value": "Nagar Palika Parishad, Neempur",
+      "confidence": 0.9369,
+      "box": [
+        0.10156666666666665,
+        0.090975,
+        0.5941500000000001,
+        0.18908750000000002
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "Shri Devendra Joshi",
+      "confidence": 0.9741,
+      "box": [
+        0.1325,
+        0.270625,
+        0.2575,
+        0.279375
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-18",
+      "confidence": 0.79,
+      "box": [
+        0.6533333333333333,
+        0.188125,
+        0.8033333333333333,
+        0.2125
+      ]
+    },
+    "reference": {
+      "value": "NPN/TAX/2026-27/1183",
+      "confidence": 0.98,
+      "box": [
+        0.20583333333333334,
+        0.198125,
+        0.3525,
+        0.205625
+      ]
+    },
+    "amount": {
+      "value": 11966,
+      "confidence": 0.9922,
+      "box": [
+        0.7408333333333333,
+        0.47625,
+        0.785,
+        0.48625
+      ]
+    },
+    "days": {
+      "value": 15,
+      "confidence": 0.9938,
+      "box": [
+        0.12578333333333333,
+        0.5,
+        0.8108833333333334,
+        0.57
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "You are hereby called upon to deposit the total amount within 15 days from the date of issue of this notice, at the counter of this office between 10:30 AM and 3:00 PM on any working day, or through the citizen portal.",
+      "confidence": 0.7346,
+      "box": [
+        0.12578333333333333,
+        0.5,
+        0.8108833333333334,
+        0.57
+      ]
+    },
+    "requestSentence": {
+      "value": "It is seen from the records of this office that the property tax for the premises named above has not been deposited.",
+      "confidence": 0.9548,
+      "box": [
+        0.12169999999999999,
+        0.32,
+        0.7983,
+        0.37375
+      ]
+    },
+    "items": [
+      "total amount"
+    ],
+    "text": "नगर पालिका परिषद, नीमपुर\nNagar Palika Parishad, Neempur\nRevenue and Property Tax Section, Station Road, Neempur 000417\nNotice No.: NPN/TAX/2026-27/1183\nProperty ID: 14/0372/B\nWard: 14, Peepal Mohalla\nDate of issue: 18/12/2026\nTo,\nShri Devendra Joshi, S/o Late Shri K. Joshi\nHouse No. 372/B, Peepal Mohalla, Neempur\nDEMAND NOTICE FOR PROPERTY TAX (Section 11, Local Tax Bye-laws)\nIt is seen from the records of this office that the property tax for the premises named above has not been deposited.\nThe amount outstanding is shown below.\nParticulars \nAmount \nArrears for 2025-26 \n₹3,860 \nTax for 2026-27 \n₹7,720 \nLate fee at 10% on arrears \n₹386 \nTotal payable \n₹11,966\nYou are hereby called upon to deposit the total amount within 15 days from the date of issue of this notice, at the counter of this office between 10:30 AM and 3:00 PM on any working day, or through the citizen portal.\npoint at this office. Where payment is not received\ncounter of this office between 10:30 AM and 5:00 PM\nIf the tax has already been paid, kindly produce the original receipt at this office. Where payment is not received in\ntime, a further penalty of 2% per month shall be levied and recovery shall be started as per rules.\nyears that may come to light later.\ntime, a further penalty of 2% per\nThis notice is issued without prejudice to any dues of earlier years that may come to light later.\nNAGAR PALIKA\nNEEMPUR\n18 DEC 2026\nThis image contains a stamp with the text \"NAGAR PALIKA NEEMPUR 18 DEC 2026\". The text is in English.\nRevenue Officer\nNagar Palika Parishad, Neempur\nSample letter for testing. The office, person and numbers are made up."
+  },
+  "info": {
+    "kind": "other",
+    "action": "pay",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "नगर पालिका ने ₹11,966 का टैक्स मांग लिया है",
+      "en": "The municipality has demanded ₹11,966 in tax"
+    },
+    "todo": {
+      "hi": "कुल राशि जमा करनी है।",
+      "en": "Deposit the total amount."
+    },
+    "item": {
+      "hi": "कुल राशि",
+      "en": "total amount"
+    },
+    "question": {
+      "hi": "कुल राशि आपके पास है?",
+      "en": "Do you have the total amount?"
+    },
+    "recipientEn": "Devendra Joshi",
+    "letterLang": "en"
+  }
+}

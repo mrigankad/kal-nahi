@@ -123,7 +123,7 @@ To read your own letters, add a Sarvam key. [Getting started](GETTING_STARTED.md
 
 ## How well it reads
 
-`npm test` checks the date rules, the fact matching, and saved readings of 27 made-up letters against their right answers. They include letters in all eleven languages, a smudged number, two dates, no date and fakes.
+`npm test` checks the date rules, the fact matching, and saved readings of 33 made-up letters against their right answers. They include letters in all eleven languages, six tilted and folded pages with small print, a smudged number, two dates, no date and fakes.
 
 The test letters are made up, and the test photos were made to look like phone photos. It has not been tried on a large set of real letters yet, so check the last date against the paper. The app shows you the line.
 

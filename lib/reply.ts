@@ -25,8 +25,10 @@ Say "the hospital" or "the bank", never "they" or "we".`;
 
 const hindi = (i: Input) => i.info.letterLang === 'hi';
 const signer = ({ raw, info }: Input) => (info.letterLang === 'hi' ? raw.recipient.value : info.recipientEn || raw.recipient.value) ?? '';
+/** An English reply does not greet an office in another script. */
+const toWhom = ({ raw, info }: Input) => info.senderEn ?? (raw.sender.value && !/[\u0900-\u0d7f]/.test(raw.sender.value) ? raw.sender.value : 'Sir or Madam');
 const letterFrom = (i: Input, middle: string) =>
-  `${hindi(i) ? (i.raw.sender.value ? `सेवा में,\n${i.raw.sender.value}` : 'नमस्कार,') : `Dear ${i.raw.sender.value ?? 'Sir or Madam'},`}\n\n${middle}\n\n${hindi(i) ? 'धन्यवाद' : 'Yours sincerely'},\n${signer(i)}`.trim();
+  `${hindi(i) ? (i.raw.sender.value ? `सेवा में,\n${i.raw.sender.value}` : 'नमस्कार,') : `Dear ${toWhom(i)},`}\n\n${middle}\n\n${hindi(i) ? 'धन्यवाद' : 'Yours sincerely'},\n${signer(i)}`.trim();
 const subjectFor = (i: Input) => (i.raw.reference.value ? `${hindi(i) ? 'जवाब' : 'Reply'}: ${i.raw.reference.value}` : hindi(i) ? 'आपकी चिट्ठी का जवाब' : 'Reply to your letter');
 
 /** Which letter this is about. Written by code, so every number and date in it is the letter's own. */
@@ -129,6 +131,7 @@ export async function makeReply(input: Input): Promise<Reply> {
   const extra = found === 'lost' ? null : found;
   const say = (lang: Main) => [telling && extra ? '' : fixedLine(input, lang), extra?.[lang]].filter(Boolean).join(' ');
   const both = (lang: Main) => `${firstLine(input, lang)} ${say(lang)}`;
-  const body = letterFrom(input, `${firstLine(input)}\n\n${say(from)}`);
+  // To the office, "the paper they asked for" is "the paper named in your letter".
+  const body = letterFrom(input, `${firstLine(input)}\n\n${say(from).replace(': the paper they asked for.', ': the paper named in your letter.').replace(': माँगा गया काग़ज़।', ': आपकी चिट्ठी में लिखा काग़ज़।')}`);
   return { subject: subjectFor(input), body, meaning: { hi: both('hi'), en: both('en') }, checked: factCount(body, factsFor(input)), source: extra ? 'model' : 'template', leftOut: found === 'lost', extra };
 }

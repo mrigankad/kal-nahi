@@ -43,6 +43,8 @@ export type Info = {
   question: Both;
   item: Both;
   recipientEn: string;
+  /** The sender's name in English letters, when the letter prints both. */
+  senderEn?: string;
   letterLang: Main;
 };
 

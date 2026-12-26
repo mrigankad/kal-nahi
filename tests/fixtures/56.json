@@ -1,0 +1,115 @@
+{
+  "file": "56-photo.jpg",
+  "raw": {
+    "sender": {
+      "value": "Aarogyam General Insurance",
+      "confidence": 0.9475,
+      "box": [
+        0.115985,
+        0.090525,
+        0.838315,
+        0.2104375
+      ]
+    },
+    "senderEmail": {
+      "value": null,
+      "confidence": 1,
+      "box": null
+    },
+    "recipient": {
+      "value": "অনির্বাণ সেন",
+      "confidence": 0.9406,
+      "box": [
+        0.1325,
+        0.20249999999999999,
+        0.2425,
+        0.226875
+      ]
+    },
+    "letterDate": {
+      "value": "2026-12-15",
+      "confidence": 0.79,
+      "box": [
+        0.115985,
+        0.090525,
+        0.838315,
+        0.2104375
+      ]
+    },
+    "reference": {
+      "value": "ACL/26/7864",
+      "confidence": 0.9823,
+      "box": [
+        0.20333333333333334,
+        0.17125,
+        0.2875,
+        0.179375
+      ]
+    },
+    "amount": {
+      "value": null,
+      "confidence": 0,
+      "box": null
+    },
+    "days": {
+      "value": 18,
+      "confidence": 0.9945,
+      "box": [
+        0.5008333333333334,
+        0.329375,
+        0.5175,
+        0.338125
+      ]
+    },
+    "countFrom": "letter_date",
+    "replyDates": [],
+    "deadlineSentence": {
+      "value": "এই চিঠির তারিখ থেকে ১৮ দিনের মধ্যে প্রেসক্রিপশনের কপি পাঠান।",
+      "confidence": 0.9105,
+      "box": [
+        0.12915833333333332,
+        0.318125,
+        0.8100083333333333,
+        0.368125
+      ]
+    },
+    "requestSentence": {
+      "value": "কাগজপত্র দেখে জানা গেছে যে ডাক্তারের প্রেসক্রিপশনের কপি নেই।",
+      "confidence": 0.9426,
+      "box": [
+        0.12915833333333332,
+        0.318125,
+        0.8100083333333333,
+        0.368125
+      ]
+    },
+    "items": [
+      "ডাক্তারের প্রেসক্রিপশনের কপি"
+    ],
+    "text": "Aarogyam General Insurance\nHealth Claims Cell, 12 Banyan Road, Pune\nদাবি নম্বর: ACL/26/7864 তারিখ: ১৫ ডিসেম্বর ২০২৬\nপলিসি নম্বর: AG/IND/551902\nশ্রী অনির্বাণ সেন\n৪১/২ বটতলা লেন, নিমপুর\nবিষয়: আপনার স্বাস্থ্য বিমার দাবির জন্য কাগজ প্রয়োজন\nমহাশয়,\nআপনার ২৪৭,৩৮০ টাকার দাবিটি আমরা পেয়েছি। ২২ থেকে ২৪ নভেম্বর ২০২৬ পর্যন্ত চিকিৎসার জন্য এই দাবি করা হয়েছে।\nকাগজপত্র দেখে জানা গেছে যে ডাক্তারের প্রেসক্রিপশনের কপি নেই। এই চিঠির তারিখ থেকে ১৮ দিনের মধ্যে প্রেসক্রিপশনের কপি\nপাঠান।\nসময়মতো কাগজ না পেলে দাবিটি বন্ধ করে দেওয়া হবে। প্রতিটি পাতায় দাবি নম্বর লিখবেন।\nধন্যবাদান্তে,\nদাবি বিভাগ\nAarogyam General Insurance\nSample letter for testing. The office, person and numbers are made up."
+  },
+  "info": {
+    "kind": "health",
+    "action": "send",
+    "signs": [],
+    "suspicious": false,
+    "headline": {
+      "hi": "बीमा कंपनी ने आपको लिखा है",
+      "en": "Your insurer wrote to you"
+    },
+    "todo": {
+      "hi": "डॉक्टर की प्रिस्क्रिप्शन की कॉपी भेजनी है",
+      "en": "Send a copy of the doctor's prescription"
+    },
+    "item": {
+      "hi": "डॉक्टर की प्रिस्क्रिप्शन की कॉपी",
+      "en": "doctor's prescription copy"
+    },
+    "question": {
+      "hi": "डॉक्टर की प्रिस्क्रिप्शन की कॉपी आपके पास है?",
+      "en": "Do you have the doctor's prescription copy?"
+    },
+    "recipientEn": "Anirban Sen",
+    "letterLang": "en"
+  }
+}

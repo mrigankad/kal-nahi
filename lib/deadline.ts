@@ -26,7 +26,8 @@ export function decideDue(raw: Raw): Due {
   if (dates.length === 1) {
     const only = dates[0];
     if (!printed.some(isSure)) return { state: 'ask', why: 'date_unclear' };
-    if (counted && counted !== only) return { state: 'ask', why: 'two_dates', options: [only, counted].sort() };
+    // "15 days after the due date" is about what happens next. It is not a second last date.
+    if (counted && counted !== only && raw.countFrom !== 'other') return { state: 'ask', why: 'two_dates', options: [only, counted].sort() };
     if (letterDate && daysBetween(letterDate, only) < 0) return { state: 'ask', why: 'date_unclear' };
     return { state: 'known', date: only, how: 'printed' };
   }
