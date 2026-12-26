@@ -334,5 +334,12 @@
  "Do you have the lab reports?": "ലാബ് റിപ്പോർട്ടുകൾ നിങ്ങളുടെ പക്കലുണ്ടോ?",
  "The power company has asked to change the meter": "വൈദ്യുതി ബോർഡ് മീറ്റർ മാറ്റാൻ ആവശ്യപ്പെട്ടിട്ടുണ്ട്",
  "Tell a day that suits you": "നിങ്ങൾക്ക് അനുയോജ്യമായ ഒരു ദിവസം പറയുക",
- "a day that suits you": "നിങ്ങൾക്ക് അനുയോജ്യമായ ഒരു ദിവസം"
+ "a day that suits you": "നിങ്ങൾക്ക് അനുയോജ്യമായ ഒരു ദിവസം",
+ "The water board": "ജല ബോർഡ്",
+ "The city council": "നഗരസഭ",
+ "The income tax department": "ആദായനികുതി വകുപ്പ്",
+ "The gas company": "ഗ്യാസ് കമ്പനി",
+ "The phone company": "ഫോൺ കമ്പനി",
+ "Your housing society": "നിങ്ങളുടെ ഹൗസിംഗ് സൊസൈറ്റി",
+ "The school or college": "സ്കൂൾ അല്ലെങ്കിൽ കോളേജ്"
 }
