@@ -59,6 +59,9 @@ svg, img { display: block; flex: none; }
 .btn { --cut: var(--l3); } .btn.main, .side button.btn { --cut: var(--violet); }
 .btn:disabled { opacity: 0.5; }
 .btn.mid { min-height: 44px; font-size: 15px; }
+/* Two buttons side by side keep their words on one line, in nearly every language and phone. */
+.acts .btn { padding: 6px 14px; gap: 6px; }
+@media (max-width: 420px) { .acts { gap: 8px; padding-left: 16px; padding-right: 16px; } .acts .btn { padding: 6px 10px; font-size: 15px; } }
 
 .tabs { width: max-content; white-space: nowrap; position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; display: flex; gap: 6px; padding: 6px; border-radius: 34px; background: #fff; box-shadow: var(--lift); z-index: 5; }
 .tabs button { height: 56px; min-width: 64px; padding: 0 20px; border-radius: 28px; background: var(--grey); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
