@@ -124,6 +124,7 @@ export function Photo({ back, done, openSample, given, waiting }: { given?: () =
   );
   return (
     <Camera title={t('चिट्ठी की फ़ोटो', 'Photo of the letter')} back={back} take={start}>
+      <button className="pill sample" onClick={() => openSample('01')}><I.File />{t('नमूना देखें', 'See a sample')}</button>
       {trouble && (
         <Sheet title={t('चिट्ठी नहीं पढ़ी गई', 'The letter was not read')} close={() => setTrouble(null)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

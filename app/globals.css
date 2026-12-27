@@ -322,6 +322,8 @@ svg, img { display: block; flex: none; }
 .tile.kind img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; background: var(--l2); }
 .tile.kind .tick { position: absolute; left: 50px; top: 50px; box-shadow: 0 0 0 3px #fff; }
 .start-acts { display: flex; gap: 10px; margin-top: 16px; }
+.start-acts .btn { flex: 1 1 auto; padding-inline: 12px; }
+.pill.sample { align-self: center; min-height: 44px; background: #fff; }
 
 /* ---------- pieces with a name under the picture ---------- */
 .picks { justify-content: space-between; align-items: flex-start; }
@@ -408,7 +410,7 @@ svg, img { display: block; flex: none; }
   .say h1 { font-size: 32px; line-height: 44px; }
   .say .soft { font-size: 17px; line-height: 27px; }
   .sheet .letters { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .shot { flex: none; height: min(64dvh, 760px); }
+  .shot { flex: none; height: min(100dvh - 330px, 760px); }
   .picks { justify-content: center; gap: 44px; }
   .art.count { height: 180px; }
   .dropping { display: grid; place-items: center; position: fixed; inset: 12px; z-index: 30; border: 3px dashed #fff; border-radius: 32px; background: rgba(84, 48, 219, 0.9); color: #fff; font-size: 30px; font-weight: 600; pointer-events: none; }
