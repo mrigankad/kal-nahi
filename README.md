@@ -91,13 +91,17 @@ A wrong date can cost someone their claim. So these parts are plain code, with t
 - **Checks the paper you attach:** the right one, your name, the whole page.
 - **Warns about fakes:** a letter that asks for a PIN, an OTP or money today.
 - **Reminds you** before the last date, and again if nobody answers.
-- **Shows your letters as a drawer.** Say how many are still waiting at home and pick a day to be done. Each reply takes one letter out. There are no points and no streaks to lose.
+- **Gives the drawer a face.** Taalu (टालू, someone who keeps putting things off) is the drawer. The knob is his nose and the letters are his hair. He looks more worried with every letter and falls asleep when he is empty. His mood follows the number of letters, never how long you were away.
+- **Gives a stamp for every letter you deal with.** It shows the kind of office and that day's postmark, and six fill a page of your stamp book. Taalu's own stamp comes only on the day the drawer is empty. There are no points and no streaks, so there is nothing to lose by staying away.
+- **Counts what is left.** Say how many letters are still waiting at home and pick a day to be done.
 - **Asks if they answered.** If nothing came, a second letter is ready. Every date and number in it comes from the first letter and your reply, and no model writes it.
 - **Marks the end.** When the drawer is empty you can make a card with only the number and the date on it.
 - **Shows the reply in your language,** so you know what you are sending.
 - **Tells you when it leaves something out.** If a sentence with your words does not pass the checks, the app says so and you can add it yourself.
 - **Runs as an Android app,** with real notifications and the phone's own share menu.
 - **Takes letters from other apps.** In Google Photos, WhatsApp or email, press Share and choose Kal Nahi. This works in the Android app.
+
+<img src="docs/media/taalu.webp" alt="Taalu with seven letters, three, one and none, and the five stamps: health, power, bank, other letters and the empty drawer." width="100%">
 
 ## Try it
 

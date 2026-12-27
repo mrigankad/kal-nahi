@@ -18,6 +18,7 @@ Rules:
 - Numbers and amounts stay as they are, with 0-9 digits.
 - "Letter" is a letter that comes by post, never a letter of the alphabet. "Sign" is a warning sign, never a signature. "Line" is a line of text. "The app" speaks as "we". Never show whether anyone is a man or a woman.
 - "Paper" is a document the person has to send, never blank paper. "Passed" means the date is over. "From" is who sent the letter. "Set one" means choose a date. "Keep them" means do not delete. "Take it along" is a document to carry with you. "{0} waiting" counts letters not answered yet. "Not sure" is a person's answer. "Wanted" marks the document they asked for.
+- "Taalu" is the name of a small friendly drawer who talks to the person: write the name in ${l} letters, the same way every time. When Taalu says "I", keep it short and warm. "Stamp" is always a postage stamp, never a rubber stamp or a ticket, and "page" is a page of the stamp book.
 - Do not add a full stop that the English does not have, and keep the ones it has. If a short word exists, prefer it to a long verb form.`;
 
 const seg = new Intl.Segmenter('en', { granularity: 'grapheme' });

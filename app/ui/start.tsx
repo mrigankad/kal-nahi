@@ -87,7 +87,7 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
       </header>
 
       <div className="scene" key={`a${step}`} aria-hidden="true">
-        {step === 0 && <Film name="drawer" wait={opening ? 1250 : 0} />}
+        {step === 0 && <><Film name="taalu" wait={opening ? 1250 : 0} loop /><div className="float hi card"><b className="b">{t('नमस्ते, मैं टालू हूँ।', 'Hello, I am Taalu.')}</b><span className="soft">{t('मैं भी काम टालता हूँ। मेरे बाल देखिए।', 'I put things off too. Look at my hair.')}</span></div></>}
         {step === 1 && <Film key={lang} name={lang === 'hi' ? 'scan-hi' : 'scan-en'} />}
         {step === 2 && <Film name="voice" loop />}
         {step === LAST && <Film name="ready" />}

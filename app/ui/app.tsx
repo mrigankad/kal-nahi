@@ -2,10 +2,12 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { decideDue } from '@/lib/deadline';
 import samples from '@/lib/samples.json';
-import { countDrawer } from '@/lib/drawer';
+import { today } from '@/lib/dates';
+import { countDrawer, EMPTY } from '@/lib/drawer';
 import { saveImage, useDrawer, useImage, useLetters } from '@/lib/store';
 import { guess, isLang, type Lang } from '@/lib/langs';
 import type { Info, Letter, Raw } from '@/lib/types';
+import { Book } from './book';
 import { All, Home, Side } from './home';
 import { Question, ReplyScreen, Sent } from './reply';
 import { Deadline, Line, SetDate, Warning } from './letter';
@@ -19,14 +21,14 @@ import { firstScreenShown, onShared, sharing } from '@/lib/shared';
 import { isOpen, LangCtx } from './parts';
 import { useSay } from './say';
 
-export type View = { at: 'home' | 'all' | 'photo' | 'start' } | { at: 'letter' | 'line' | 'date' | 'question' | 'reply' | 'paper' | 'sent' | 'again'; id: string };
+export type View = { at: 'home' | 'all' | 'photo' | 'start' | 'book' } | { at: 'letter' | 'line' | 'date' | 'question' | 'reply' | 'paper' | 'sent' | 'again'; id: string };
 export type Go = (v: View, replace?: boolean) => void;
 
 const TOURED = 'kal-nahi:start';
 const fromHash = (): View => {
   const [at, id] = window.location.hash.slice(1).split('/');
   if (id && ['letter', 'line', 'date', 'question', 'reply', 'paper', 'sent', 'again'].includes(at)) return { at, id } as View;
-  return { at: at === 'all' || at === 'photo' || at === 'start' ? at : 'home' };
+  return { at: at === 'all' || at === 'photo' || at === 'start' || at === 'book' ? at : 'home' };
 };
 
 export function App() {
@@ -110,13 +112,20 @@ export function App() {
   useEffect(() => { if (ready) firstScreenShown(); }, [ready]);
 
   // A letter that is dealt with does not ring any more.
-  const change = (id: string, x: Partial<Letter>) => { update(id, x); if (x.status === 'sent' || x.status === 'done') unring(id); };
   const counts = countDrawer(letters, drawer);
+  const change = (id: string, x: Partial<Letter>) => {
+    update(id, x);
+    if (x.status !== 'sent' && x.status !== 'done') return;
+    unring(id);
+    // The last one out. Only that day brings Taalu's own stamp.
+    if (counts.inside === 1 && letters.some((l) => l.id === id && isOpen(l))) setDrawer((d) => ({ ...d, emptied: today() }));
+  };
 
   let screen = null;
   if (ready) {
     if (view.at === 'home') screen = <Home letters={letters} go={go} open={open} openSample={openSample} update={change} drawer={drawer} setDrawer={setDrawer} {...counts} />;
-    else if (view.at === 'all') screen = <All letters={letters} go={go} open={open} remove={(id) => { remove(id); forget(); }} />;
+    else if (view.at === 'all') screen = <All letters={letters} go={go} open={open} clear={() => { letters.forEach((l) => remove(l.id)); setDrawer(() => EMPTY); forget(); }} />;
+    else if (view.at === 'book') screen = <Book letters={letters} inside={counts.inside} emptied={drawer.emptied} open={open} back={back} go={go} />;
     else if (view.at === 'photo') screen = <Photo back={back} done={create} openSample={openSample} waiting={() => !!dropped.current} given={() => { const f = dropped.current; dropped.current = null; return f; }} />;
     else if (view.at === 'start') screen = <Start done={finishTour} first={!localStorage.getItem(TOURED)} />;
     else if (letter) {
@@ -127,7 +136,7 @@ export function App() {
       if (view.at === 'question') screen = <Question {...p} />;
       if (view.at === 'reply') screen = <ReplyScreen {...p} />;
       if (view.at === 'paper') screen = <PaperScreen {...p} />;
-      if (view.at === 'sent') screen = <Sent {...p} letters={letters} open={open} {...counts} />;
+      if (view.at === 'sent') screen = <Sent {...p} letters={letters} open={open} emptied={drawer.emptied} {...counts} />;
       if (view.at === 'again') screen = <Again {...p} />;
     }
   }

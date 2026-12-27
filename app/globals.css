@@ -78,21 +78,76 @@ svg, img { display: block; flex: none; }
 .day.due i { background: #c98200; border-color: #c98200; }
 .day.now.due i { background: #fff; }
 
-/* The drawer of letters. All pictures share one camera, so one can fade into the next. */
-.drawer { position: absolute; inset: 0; }
-.drawer img { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
-.drawer img:not(.one) { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 91%, transparent); }
-.art .drawer img { object-fit: contain; }
-.drawer.leaving .now { animation: fade 0.35s 0.45s both; }
-.drawer .one, .art .drawer .one { width: 27%; height: auto; right: 38%; bottom: 42%; opacity: 0; animation: lift 1.5s 0.35s cubic-bezier(0.3, 0, 0.3, 1) both; }
-@keyframes lift { 0% { opacity: 0; transform: none; } 14% { opacity: 1; } 55% { opacity: 1; transform: translate(26%, -78%) rotate(7deg); } 100% { opacity: 0; transform: translate(130%, -190%) rotate(16deg); } }
-.drawercard { position: relative; display: flex; flex-direction: column; gap: 10px; border-radius: 26px; overflow: hidden; background: #f2eefe; padding: 14px; }
-.drawercard > .drawer { left: auto; right: -6px; top: 4px; bottom: 56px; width: 59%; }
-.drawercard > .col { position: relative; min-height: 116px; max-width: 50%; padding-left: 2px; }
-.drawercard .big { font-size: 40px; line-height: 44px; letter-spacing: -0.03em; }
-.drawercard .col .title { font-size: 19px; line-height: 27px; }
-.drawercard .h2 { font-size: 17px; line-height: 25px; }
-.drawercard .pill { position: relative; width: 100%; height: auto; min-height: 42px; padding-block: 6px; background: #fff; white-space: normal; }
+/* Taalu, the drawer with a face. The second picture is the same one with his eyes shut. */
+.taalu { position: relative; display: block; }
+.taalu img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.taalu .blink { position: absolute; inset: 0; opacity: 0; animation: blink 5.2s 1.6s infinite; }
+@keyframes blink { 0%, 2.4%, 100% { opacity: 0; } 0.2%, 2.2% { opacity: 1; } }
+.bubble { background: #fff; border-radius: 20px; padding: 10px 15px; font-size: 15px; line-height: 21px; font-weight: 500; overflow-wrap: break-word; }
+.bubble.right { border-bottom-right-radius: 6px; }
+.bubble.left { border-bottom-left-radius: 6px; }
+.drawercard { position: relative; display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: #f2eefe; padding: 14px; }
+.drawercard .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.drawercard .head > .col { flex: 0 0 auto; max-width: 52%; padding: 2px 0 0 4px; }
+.drawercard .bubble { flex: 0 1 206px; }
+.drawercard .taalu { width: min(100%, 330px); aspect-ratio: 16 / 9.4; margin: -4px auto 0; }
+.drawercard .taalu img { object-fit: cover; }
+.drawercard .big { font-size: 42px; line-height: 46px; letter-spacing: -0.03em; }
+.drawercard .col .title { font-size: 20px; line-height: 28px; }
+.drawercard .h2 { font-size: 18px; line-height: 26px; } .drawercard .left { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.art.count .taalu { position: absolute; right: -10px; bottom: -4px; width: min(60%, 290px); aspect-ratio: 16 / 9.6; } .art.count .taalu img { position: static; } .art.count .taalu .blink { position: absolute; }
+.drawercard .pill { position: relative; width: 100%; height: auto; min-height: 44px; padding-block: 6px; background: #fff; white-space: normal; border-radius: 22px; }
+.drawerside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.drawerside .drawercard { flex: 1; }
+/* On a phone the next letter comes before the calendar, so its button is on the first screen. */
+@media (max-width: 699px) { .board .week { order: 1; } }
+
+/* A stamp, its postmark, and the book they go in. */
+.stamp { position: relative; display: block; aspect-ratio: 4 / 5; filter: drop-shadow(0 2px 5px rgba(40, 20, 120, 0.2)); }
+.stamp img { width: 100%; height: 100%; }
+.postmark { position: absolute; width: 74%; left: 23%; bottom: 5%; rotate: -10deg; color: #3b2a8c; overflow: visible; }
+.postmark text { fill: currentColor; stroke: none; font-size: 15px; font-weight: 700; } .postmark .year { font-size: 10px; }
+.stampstrip { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 82px; padding: 10px 18px 10px 14px; border-radius: 24px; background: var(--violet); color: #fff; text-align: left; transition: transform 0.12s; }
+.stampstrip:active { transform: scale(0.98); }
+.stampstrip .b { font-size: 17px; line-height: 23px; } .stampstrip .small { color: #e4dcff; }
+.pairof { display: flex; flex: none; padding-left: 2px; }
+.pairof .stamp { width: 46px; rotate: -6deg; } .pairof .stamp + .stamp { margin-left: -11px; rotate: 6deg; }
+.slot { display: block; aspect-ratio: 4 / 5; border-radius: 10px; border: 2px dashed #a48af8; }
+.pairof .slot { width: 46px; border-radius: 7px; }
+.pages { display: grid; gap: 14px; }
+.page6 { border-radius: 28px; background: var(--violet); color: #e4dcff; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.grid6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; align-items: start; }
+.grid6 button { display: grid; gap: 8px; font-size: 13px; line-height: 18px; min-width: 0; overflow-wrap: break-word; transition: transform 0.15s; } .grid6 .b { color: #fff; font-size: 14px; }
+.grid6 button:nth-child(3n + 1) .stamp { rotate: -2deg; } .grid6 button:nth-child(3n + 2) .stamp { rotate: 1.5deg; }
+.rare { border-radius: 26px; background: #e3f4ea; padding: 14px 18px 14px 16px; display: flex; align-items: center; gap: 18px; color: #45564d; }
+.rare .stamp { width: 90px; flex: none; rotate: -3deg; } .rare h2 { color: var(--ink); }
+.rare.yet .stamp { opacity: 0.55; }
+
+/* The reply is sent: Taalu is happy, and the stamp comes down on the picture. */
+.art.sentart { height: 344px; background: #f2eefe; }
+.art.sentart .cheer { height: auto; width: min(118%, 440px); left: 50%; translate: -50% 0; bottom: -26px; object-fit: contain; }
+.art.sentart .taalu { position: absolute; left: 50%; translate: -50% 0; bottom: -4px; width: min(100%, 360px); aspect-ratio: 16 / 9.4; }
+.art.sentart .stamp img, .art.sentart .taalu img { position: static; } .art.sentart .taalu .blink { position: absolute; }
+.pressed { position: absolute; left: 0; right: 0; top: 16px; display: flex; justify-content: center; }
+.pressed .stamp { width: 114px; rotate: -5deg; } .pressed .stamp + .stamp { rotate: 5deg; margin-left: 4px; }
+.sentart.rest .pressed { justify-content: flex-start; left: 22px; right: auto; } .sentart.rest .pressed .stamp { width: 84px; }
+.sentart.rest .bubble { position: absolute; left: 214px; width: max-content; max-width: min(200px, calc(100% - 228px)); top: 30px; }
+.fresh .cheer { animation: hop 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.fresh .stamp { animation: press 0.42s 0.55s cubic-bezier(0.3, 0, 0.2, 1) backwards; } .fresh .stamp + .stamp { animation-delay: 1.15s; }
+.fresh .postmark { animation: ink 0.2s 1.05s ease-out backwards; } .fresh .stamp + .stamp .postmark { animation-delay: 1.6s; }
+@keyframes hop { 0% { transform: translateY(46px); } 55% { transform: translateY(-16px); } 100% { transform: none; } }
+@keyframes press { 0% { opacity: 0; transform: translateY(-46px) scale(1.7) rotate(9deg); } 60% { opacity: 1; } 82% { transform: scale(0.95); } 100% { transform: none; } }
+@keyframes ink { from { opacity: 0; transform: scale(1.5); } }
+
+@media (max-width: 699px) { .sentart.rest .bubble { left: 22px; top: 138px; max-width: calc(100% - 44px); } }
+@media (max-width: 359px) { .drawercard .head { flex-direction: column; } .drawercard .bubble { flex: none; } .drawercard .head > .col { max-width: 100%; } }
+
+/* He reads along, and he shrugs when the photo was no good. */
+.reads { display: flex; align-items: center; gap: 8px; }
+.reads img { width: 46%; max-width: 210px; aspect-ratio: 1.15; object-fit: cover; margin: -14px 0 -10px -14px; mask: radial-gradient(closest-side, #000 78%, #0000); }
+.oops img { width: 128px; aspect-ratio: 1.3; object-fit: cover; border-radius: 20px; }
+.art.hello { background: #f2eefe; } .art.hello img { object-fit: contain; }
+.goalart .taalu { height: 100%; }
 .goalart { position: relative; height: 170px; border-radius: 24px; overflow: hidden; background: #f2eefe; flex: none; }
 .sharecard { align-self: center; width: min(100%, 264px); aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #f2eefe; flex: none; }
 .sharecard img { width: 100%; }
@@ -245,6 +300,7 @@ svg, img { display: block; flex: none; }
 .float { position: absolute; z-index: 1; animation: rise 0.5s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .float.a { animation-delay: 2.25s; left: 20px; bottom: 18px; width: min(236px, 62%); padding: 12px 16px 14px; border-radius: 20px; box-shadow: var(--lift); display: grid; }
 .float.b { left: 20px; top: 8%; background: var(--violet); color: #fff; font-weight: 600; font-size: 16px; padding: 10px 16px; border-radius: 20px 20px 20px 6px; box-shadow: var(--lift); }
+.float.hi { left: 20px; top: 4%; max-width: min(268px, 74%); padding: 12px 17px; border-radius: 22px 22px 22px 6px; display: grid; animation-delay: 0.5s; } .float.hi .soft { text-wrap: balance; } .float.hi .b { font-size: 18px; line-height: 25px; }
 .float.c { right: 20px; bottom: 14px; padding: 12px 18px 12px 12px; border-radius: 20px; box-shadow: var(--lift); display: flex; align-items: center; gap: 12px; animation-delay: 1.7s; }
 .talk { position: relative; z-index: 1; background: #fff; border-radius: 32px 32px 0 0; padding: 24px 20px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -10px 40px rgba(60, 40, 140, 0.07); }
 .talk > * { animation: ahead 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
@@ -301,6 +357,7 @@ svg, img { display: block; flex: none; }
 @media (max-width: 699px) { .start[data-step='4'] .film { height: min(165%, 100vw); }
   .start[data-step='0'] .bits { display: none; } .start[data-step='0'] .start-top { grid-template-columns: 1fr auto; } }
 /* ---------- short phones: the picture gives way, never the words ---------- */
+@media (max-height: 700px) and (max-width: 699px) { .float.hi { display: none; } }
 @media (max-height: 640px) and (max-width: 699px) { .scene { min-height: 130px; } .talk { padding-top: 18px; } .talk h1 { font-size: 23px; line-height: 33px; } }
 
 /* ---------- tablet: a slim rail, two columns ---------- */
@@ -336,7 +393,7 @@ svg, img { display: block; flex: none; }
   .board > :is(.week, .askcard) { grid-column: 1 / -1; }
   .askcard { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 22px; }
   .askcard .btn { flex: none; padding-inline: 20px; }
-  .board .drawercard { grid-column: 1; grid-row: 1; }
+  .board .drawerside { grid-column: 1; grid-row: 1; }
   .board .drop { grid-column: 2; grid-row: 1; }
   .day { min-height: 78px; }
   .next { grid-column: 1 / -1; padding: 22px; gap: 24px; background: #fff; border: 0; box-shadow: var(--shadow); }
@@ -417,16 +474,19 @@ svg, img { display: block; flex: none; }
   .screen.home, .screen.all { padding: 32px 36px; }
   .board { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; }
   .board .askcard { grid-row: 1; }
-  .board .drawercard { grid-column: 1; grid-row: 2 / span 2; }
+  .board .drawerside { grid-column: 1; grid-row: 2 / span 2; }
   .board .week { grid-column: 2; grid-row: 2; }
   .board .next { grid-column: 1 / -1; grid-row: 4; }
   .board .drop { grid-column: 2; grid-row: 3; }
   .drawercard .big { font-size: 56px; line-height: 60px; }
   .drawercard .col .title { font-size: 26px; line-height: 36px; }
-  .drawercard > .col { min-height: 150px; padding: 6px 0 0 8px; }
-  .drawercard > .drawer { width: 58%; right: 4px; }
-  .drawercard .pill { width: max-content; padding-inline: 18px; }
-  .drawercard > .drawer { bottom: 10px; }
+  .drawercard { padding: 18px; } .drawercard .taalu { width: min(100%, 400px); }
+  .art.sentart { height: 380px; }
+  .art.count .taalu { right: 24px; }
+  .start[data-step='0'] .film { height: min(100%, 45vw); }
+  .board { grid-template-rows: auto auto 1fr auto; }
+  .grid6 { width: min(100%, 440px); margin-inline: auto; }
+  .pages { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; }
   .week h1 { font-size: 15px; line-height: 22px; }
   .letters { grid-template-columns: repeat(auto-fill, minmax(min(232px, 100%), 1fr)); gap: 16px; }
   .letters .letter { flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 14px; border-radius: 24px; overflow: hidden; position: relative; transition: transform 0.15s, box-shadow 0.15s; }

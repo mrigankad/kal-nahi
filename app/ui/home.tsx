@@ -10,6 +10,8 @@ import { askNow } from '@/lib/again';
 import { AskCard, DrawerCard, type DrawerProps } from './drawer';
 import { WatchFilm } from './film';
 import { Logo, Mark } from './logo';
+import { stampsOf } from '@/lib/stamps';
+import { StampStrip, Taalu } from './taalu';
 import { byDue, Dial, isOpen, LangButton, leftOf, nameOf, Sheet, Top, useT } from './parts';
 
 function Tabs({ at, go }: { at: 'home' | 'all'; go: Go }) {
@@ -121,7 +123,7 @@ export function Home({ letters, go, open, openSample, update, ...drawer }: { let
       {top}
       <div className="intro">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="art"><img className="whole" src="/art/pile.webp" alt="" /></div>
+        <div className="art hello"><img src="/art/taalu-wave.webp" alt="" /></div>
         <div className="say">
           <h1 className="title">{t('जिस चिट्ठी को टाल रहे हैं, उसका जवाब आज भेजें', 'Answer the letter you keep putting off, today')}</h1>
           <p className="soft">{t('फ़ोटो लें। हम बताएँगे क्या चाहिए, कब तक, और जवाब लिखकर देंगे।', 'Take a photo. See what it wants and by when, and get a reply ready to send.')}</p>
@@ -141,7 +143,7 @@ export function Home({ letters, go, open, openSample, update, ...drawer }: { let
       <main className="screen home">
         {top}
         <div className="board">
-          <DrawerCard {...drawer} />
+          <div className="drawerside"><DrawerCard {...drawer} /><StampStrip stamps={stampsOf(letters)} go={go} /></div>
           <AskCard letters={letters} go={go} update={update} />
           <section className="col week" style={{ gap: 8 }}>
             <h1 className="small soft"><b className="b" style={{ color: 'var(--ink)' }}>{t('आज', 'Today')}</b> {fullDate(now, lang)}</h1>
@@ -179,7 +181,7 @@ export function Home({ letters, go, open, openSample, update, ...drawer }: { let
   );
 }
 
-export function All({ letters, go, open, remove }: { letters: Letter[]; go: Go; open: (l: Letter) => void; remove: (id: string) => void }) {
+export function All({ letters, go, open, clear }: { letters: Letter[]; go: Go; open: (l: Letter) => void; clear: () => void }) {
   const { t } = useT();
   const [clearing, setClearing] = useState(false);
   const [done, setDone] = useState(false);
@@ -190,8 +192,7 @@ export function All({ letters, go, open, remove }: { letters: Letter[]; go: Go; 
       <main className="screen all">
         <Top title={t('सभी चिट्ठियाँ', 'All letters')} back={() => go({ at: 'home' })} right={<button className="round" disabled={!letters.length} style={{ opacity: letters.length ? 1 : 0.35 }} onClick={() => setClearing(true)} aria-label={t('सब हटाएँ', 'Delete all')}><I.Bin /></button>} />
         <section className="art count">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/art/pile.webp" alt="" style={{ width: '56%', right: 0 }} />
+          <Taalu inside={waiting.length} />
           <div className="col" style={{ position: 'relative', height: '100%', padding: 18 }}>
             <p><b className="b num" style={{ fontSize: 38, lineHeight: '44px' }}>{waiting.length}</b> <b className="h2">{t('बाकी', 'waiting')}</b></p>
             <p className="small soft">{t(`${closed.length} हो गईं`, `${closed.length} done`)}</p>
@@ -202,13 +203,14 @@ export function All({ letters, go, open, remove }: { letters: Letter[]; go: Go; 
           <button className="pill" aria-pressed={!done} style={done ? undefined : { background: 'var(--violet)', color: '#fff' }} onClick={() => setDone(false)}>{t('पहले आख़िरी तारीख़', 'Soonest first')}</button>
           <button className="pill" aria-pressed={done} style={done ? { background: 'var(--violet)', color: '#fff' } : undefined} onClick={() => setDone(true)}>{t('हो गया', 'Done')}</button>
         </div>
+        {done && <StampStrip stamps={stampsOf(letters)} go={go} />}
         {show.length ? <div className="letters">{show.map((l) => <LetterRow key={l.id} l={l} open={open} />)}</div> : <p className="soft">{done ? t('अभी कोई चिट्ठी पूरी नहीं हुई।', 'No letters are finished yet.') : t('कोई चिट्ठी बाकी नहीं है।', 'No letters are waiting.')}</p>}
       </main>
       <Tabs at="all" go={go} />
       {clearing && (
         <Sheet title={t('इस डिवाइस से सब हटाएँ?', 'Delete everything from this device?')} close={() => setClearing(false)}>
           <p className="soft">{t('चिट्ठियाँ, फ़ोटो और जवाब इस डिवाइस से हट जाएँगे। यह वापस नहीं आएगा। Sarvam के पास पढ़ी गई फ़ोटो 45 दिन तक रह सकती है।', 'Letters, photos and replies will go from this device. This cannot be undone. Sarvam may keep photos it has read for 45 days.')}</p>
-          <div className="row" style={{ gap: 10 }}><button className="btn" onClick={() => setClearing(false)}><I.Undo />{t('रहने दें', 'Keep them')}</button><button className="btn main" onClick={() => { letters.forEach((l) => remove(l.id)); go({ at: 'home' }); }}><I.Bin />{t('सब हटाएँ', 'Delete all')}</button></div>
+          <div className="row" style={{ gap: 10 }}><button className="btn" onClick={() => setClearing(false)}><I.Undo />{t('रहने दें', 'Keep them')}</button><button className="btn main" onClick={() => { clear(); go({ at: 'home' }); }}><I.Bin />{t('सब हटाएँ', 'Delete all')}</button></div>
         </Sheet>
       )}
     </>

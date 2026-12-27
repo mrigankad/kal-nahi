@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { askNow, checkAfter, checkOn, secondLetter, wroteOn } from '../lib/again';
 import { fullDate } from '../lib/dates';
 import { decideDue } from '../lib/deadline';
+import { markOf, pagesOf, stampsOf, toFill } from '../lib/stamps';
 import { countDrawer, goalDays, readDrawer } from '../lib/drawer';
 import { factsFor } from '../lib/facts';
 import { strangers } from '../lib/match';
@@ -60,8 +61,30 @@ describe('the drawer', () => {
     expect(goalDays('2027-01-01')).toEqual(['2027-01-15', '2027-01-31', '2027-02-01']);
   });
   it('starts empty when the saved count is damaged', () => {
-    expect(readDrawer(null)).toEqual({ home: 0, by: null });
-    expect(readDrawer('{"home":-4,"by":7}')).toEqual({ home: 0, by: null });
+    expect(readDrawer(null)).toEqual({ home: 0, by: null, emptied: null });
+    expect(readDrawer('{"home":-4,"by":7}')).toEqual({ home: 0, by: null, emptied: null });
     expect(readDrawer('{"home":99}').home).toBe(6);
   });
+  it('remembers the day it became empty', () => {
+    expect(readDrawer('{"home":0,"by":null,"emptied":"2026-12-27"}').emptied).toBe('2026-12-27');
+  });
+});
+
+describe('the stamps', () => {
+  const a = load(files[0], { status: 'sent', wrote: ['2026-12-27T10:00:00', '2027-01-08T10:00:00'] });
+  const b = load(files[1], { status: 'done', wrote: undefined, finishedAt: '2026-12-26T10:00:00' });
+  it('gives one for each letter that is dealt with, by the first day they wrote', () => {
+    expect(stampsOf([a, b, load(files[2], { status: 'new' })]).map((s) => s.day)).toEqual(['2026-12-26', '2026-12-27']);
+  });
+  it('has as many stamps as the drawer counts letters out', () => {
+    const l = [a, b, load(files[2], { status: 'ready' })];
+    expect(stampsOf(l)).toHaveLength(countDrawer(l, { home: 3 }).out);
+  });
+  it('fills pages of six', () => {
+    const many = Array.from({ length: 13 }, () => ({ letter: a, day: '2026-12-27' }));
+    expect(pagesOf([])).toEqual([[]]);
+    expect(pagesOf(many).map((p) => p.length)).toEqual([6, 6, 1]);
+    expect([0, 1, 5, 6, 7, 12].map(toFill)).toEqual([6, 5, 1, 0, 5, 0]);
+  });
+  it('writes the day in digits', () => expect(markOf('2027-01-06')).toEqual(['6.1', '2027']));
 });

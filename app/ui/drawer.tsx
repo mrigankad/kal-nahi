@@ -10,35 +10,26 @@ import type { LetterProps } from './app';
 import * as I from './icons';
 import { Hear, nameOf, Sheet, Top, useT } from './parts';
 import { canShare, give, save, SendSheet } from './send';
+import { Bubble, Taalu, useWords } from './taalu';
 
 export type DrawerProps = { drawer: Drawer; inside: number; out: number; setDrawer: (f: (d: Drawer) => Drawer) => void };
-
-/** The drawer with that many letters in it. When one has just been answered, it lifts out. */
-export function DrawerArt({ inside, leaving }: { inside: number; leaving?: boolean }) {
-  const pic = (n: number) => `/art/drawer-${Math.min(7, n)}.webp`;
-  return (
-    <span className={`drawer ${leaving ? 'leaving' : ''}`} aria-hidden="true">
-      {/* eslint-disable @next/next/no-img-element */}
-      {leaving && <img src={pic(inside + 1)} alt="" />}
-      <img className="now" src={pic(inside)} alt="" />
-      {leaving && <img className="one" src="/art/one.webp" alt="" />}
-      {/* eslint-enable @next/next/no-img-element */}
-    </span>
-  );
-}
 
 /** The first thing on the home screen: what is left, and by when they want to be done. */
 export function DrawerCard({ drawer, inside, out, setDrawer }: DrawerProps) {
   const { t, lang } = useT();
   const [sheet, setSheet] = useState<'goal' | 'card' | null>(null);
   const goal = drawer.by && drawer.by >= today() ? drawer.by : null;
+  const words = useWords(inside);
   return (
     <section className="drawercard">
-      <DrawerArt inside={inside} />
-      <div className="col">
-        {inside ? <><b className="b num big">{inside}</b><b className="h2">{t('बाकी', 'waiting')}</b></> : <h2 className="title">{t('आपकी दराज़ ख़ाली है', 'Your drawer is empty')}</h2>}
-        {out > 0 && <p className="small soft">{t(`${out} हो गईं`, `${out} done`)}</p>}
+      <div className="head">
+        <div className="col">
+          {inside ? <p className="left"><b className="b num big">{inside}</b> <b className="h2">{t('बाकी', 'waiting')}</b></p> : <h2 className="title">{t('आपकी दराज़ ख़ाली है', 'Your drawer is empty')}</h2>}
+          {out > 0 && <p className="small soft">{t(`${out} हो गईं`, `${out} done`)}</p>}
+        </div>
+        <Bubble side="right">{words}</Bubble>
       </div>
+      <Taalu inside={inside} />
       {inside || !out ? <button className="pill s" onClick={() => setSheet('goal')}><I.Target c="var(--violet)" />{goal ? t(`${dayMonth(goal, lang)} तक ख़ाली`, `Empty by ${dayMonth(goal, lang)}`) : t('लक्ष्य चुनें', 'Set a goal')}</button>
         : <button className="pill s" onClick={() => setSheet('card')}><I.Share />{t('कार्ड बनाएँ', 'Make a card')}</button>}
       {sheet === 'goal' && <Goal drawer={drawer} photographed={inside - drawer.home} setDrawer={setDrawer} close={() => setSheet(null)} />}
@@ -54,12 +45,12 @@ function Goal({ drawer, photographed, setDrawer, close }: { drawer: Drawer; phot
   const [by, setBy] = useState(drawer.by && days.includes(drawer.by) ? drawer.by : days[1]);
   return (
     <Sheet title={t('घर पर और कितनी चिट्ठियाँ रुकी हैं?', 'How many more letters are waiting at home?')} close={close}>
-      <div className="goalart"><DrawerArt inside={photographed + home} /></div>
+      <div className="goalart"><Taalu inside={photographed + home} /></div>
       <p className="soft small">{t('अंदाज़ा भी चलेगा। उन्हें अभी खोलना ज़रूरी नहीं है।', 'A guess is fine. You do not have to open them now.')}</p>
       <div className="choices" style={{ gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>{[0, 1, 2, 3, 4, 5, 6].map((n) => <button key={n} className={`choice num ${n === home ? 'on' : ''}`} style={{ paddingInline: 0 }} aria-pressed={n === home} onClick={() => setHome(n)}>{n === 6 ? '6+' : n}</button>)}</div>
       <h3 style={{ fontSize: 16 }}>{t('दराज़ कब तक ख़ाली करनी है?', 'When should the drawer be empty?')}</h3>
       <div className="choices three">{days.map((d) => <button key={d} className={`choice ${d === by ? 'on' : ''}`} aria-pressed={d === by} onClick={() => setBy(d)}>{dayMonth(d, lang)}</button>)}</div>
-      <button className="btn main" style={{ flex: 'none' }} onClick={() => { setDrawer(() => ({ home, by })); close(); }}><I.Check />{t('सेव करें', 'Save')}</button>
+      <button className="btn main" style={{ flex: 'none' }} onClick={() => { setDrawer((d) => ({ ...d, home, by })); close(); }}><I.Check />{t('सेव करें', 'Save')}</button>
     </Sheet>
   );
 }
@@ -70,10 +61,10 @@ async function draw(words: { title: string; line: string; name: string }): Promi
   c.width = W; c.height = H;
   const x = c.getContext('2d')!, font = getComputedStyle(document.body).fontFamily;
   const img = new Image();
-  img.src = '/art/drawer-0.webp';
+  img.src = '/art/taalu-cheer-0.webp';
   await Promise.all([img.decode(), document.fonts.load(`600 100px ${font}`, words.title), document.fonts.load(`400 52px ${font}`, words.line)]);
   x.fillStyle = '#f2eefe'; x.fillRect(0, 0, W, H);
-  x.drawImage(img, 0, H - 790, W, 675);
+  x.drawImage(img, 0, H - 900, W, 774);
   const put = (text: string, weight: number, size: number, high: number, y: number, colour: string) => {
     x.font = `${weight} ${size}px ${font}`; x.fillStyle = colour;
     let line = '';

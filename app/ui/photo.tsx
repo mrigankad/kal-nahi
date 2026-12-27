@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { explainLetter, preparePhoto, readLetter, Trouble } from '@/lib/client';
 import type { Info, Raw } from '@/lib/types';
+import { Bubble } from './taalu';
 import * as I from './icons';
 import { Samples } from './home';
 import { Sheet, Top, troubleText, useT } from './parts';
@@ -66,6 +67,11 @@ export function Reading({ title, back, url, children }: { title: string; back: (
         {url ? <img className="page" src={url} alt={t('आपकी फ़ोटो', 'Your photo')} /> : <span className="vio" style={{ scale: '3' }}><I.Page /></span>}
         <span className="sweep" /><Corners />
       </div>
+      <div className="reads">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/taalu-read.webp" alt="" />
+        <Bubble side="left">{t('एक मिनट। सब कुछ दो बार पढ़ना है।', 'Give me a moment. I read everything twice.')}</Bubble>
+      </div>
       <div className="card list" role="status">{children}</div>
     </main>
   );
@@ -120,7 +126,8 @@ export function Photo({ back, done, openSample, given, waiting }: { given?: () =
     <Camera title={t('चिट्ठी की फ़ोटो', 'Photo of the letter')} back={back} take={start}>
       {trouble && (
         <Sheet title={t('चिट्ठी नहीं पढ़ी गई', 'The letter was not read')} close={() => setTrouble(null)}>
-          <p>{t(troubleText(trouble))}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <div className="row oops"><img src="/art/taalu-oops.webp" alt="" /><p>{t(troubleText(trouble))}</p></div>
           <button className="btn main" style={{ flex: 'none' }} onClick={() => setTrouble(null)}><I.Camera />{t('फिर कोशिश करें', 'Try again')}</button>
           {['credit', 'limit', 'key', 'busy', 'down'].includes(trouble) && <Samples pick={openSample} />}
         </Sheet>

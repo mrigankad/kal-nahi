@@ -11,7 +11,9 @@ import { loadPaper } from '@/lib/store';
 import type { Answer, Letter } from '@/lib/types';
 import type { LetterProps } from './app';
 import * as I from './icons';
-import { Answered, DrawerArt, ShareCard, wide } from './drawer';
+import { stampsOf } from '@/lib/stamps';
+import { Answered, ShareCard, wide } from './drawer';
+import { Bubble, Stamp, StampStrip, Taalu, useWords } from './taalu';
 import { Remind, Ring } from './letter';
 import { byDue, Hear, isOpen, leftOf, nameOf, Sheet, Top, troubleText, useT } from './parts';
 import { SendSheet } from './send';
@@ -227,10 +229,11 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
   );
 }
 
-export function Sent({ letter: l, letters, inside, out, go, back, open, update }: LetterProps & { letters: Letter[]; inside: number; out: number; open: (l: Letter) => void }) {
+export function Sent({ letter: l, letters, inside, out, emptied, go, back, open, update }: LetterProps & { letters: Letter[]; inside: number; out: number; emptied: string | null; open: (l: Letter) => void }) {
   const { t, lang } = useT();
   const [sheet, setSheet] = useState<'copy' | 'check' | 'next' | 'came' | 'card' | null>(null);
-  // Only a letter answered just now lifts out of the drawer.
+  const words = useWords(inside);
+  // Only a letter answered just now gets its stamp pressed on.
   const [fresh] = useState(() => (l.wrote ?? []).length === 1 && Date.now() - Date.parse(l.wrote![0]) < 6000);
   const next = letters.filter((x) => isOpen(x) && !x.info.suspicious).sort(byDue)[0];
   const nextLeft = next ? leftOf(next) : null;
@@ -241,11 +244,17 @@ export function Sent({ letter: l, letters, inside, out, go, back, open, update }
     <>
       <main className="screen">
         <Top title={t(nameOf(l))} back={back} />
-        <div className="art"><DrawerArt inside={inside} leaving={fresh} /></div>
+        <div className={`art sentart ${fresh ? 'fresh' : ''} ${inside ? '' : 'rest'}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {inside ? <img className="cheer" src={`/art/taalu-cheer-${Math.min(7, inside)}.webp`} alt="" /> : <Taalu inside={0} />}
+          <span className="pressed"><Stamp kind={l.info.kind} day={day} />{!inside && emptied && <Stamp kind="empty" day={emptied} />}</span>
+          {!inside && <Bubble side="left">{words}</Bubble>}
+        </div>
         <div>
           <h2 className="title">{inside ? t('दराज़ से एक चिट्ठी कम हुई', 'One less in the drawer') : t('आपकी दराज़ ख़ाली है', 'Your drawer is empty')}</h2>
           <p className="soft">{left === null ? t('यह काम अब टला हुआ नहीं है।', 'This one is no longer waiting.') : left > 0 ? t(`जवाब आख़िरी तारीख़ से ${left} दिन पहले गया।`, `Your reply went ${left} days before the last date.`) : left === 0 ? t('जवाब आख़िरी तारीख़ के दिन गया।', 'Your reply went on the last date.') : t('तारीख़ निकल गई थी, पर जवाब गया।', 'The date had passed, but the reply has gone.')}{inside ? ` ${t(`${inside} बाकी हैं।`, inside === 1 ? `${inside} letter is left.` : `${inside} letters are left.`)}` : ''}</p>
         </div>
+        <StampStrip stamps={stampsOf(letters)} go={go} />
         {!inside && <button className="btn" onClick={() => setSheet('card')}><I.Share />{t('कार्ड बनाएँ', 'Make a card')}</button>}
         <section className="card">
           <div className="steps">
