@@ -323,6 +323,8 @@ svg, img { display: block; flex: none; }
 .tile.kind .tick { position: absolute; left: 50px; top: 50px; box-shadow: 0 0 0 3px #fff; }
 .start-acts { display: flex; gap: 10px; margin-top: 16px; }
 .start-acts .btn { flex: 1 1 auto; padding-inline: 12px; }
+.signed { gap: 10px; padding-top: 10px; border-top: 1px solid #ddd3fb; }
+.signed .pill { background: #fff; flex: none; }
 .pill.sample { align-self: center; min-height: 44px; background: #fff; }
 
 /* ---------- pieces with a name under the picture ---------- */

@@ -4,6 +4,7 @@ import { hush, getReply, Trouble, understand } from '@/lib/client';
 import { checkAfter, checkOn, wroteOn } from '@/lib/again';
 import { addDays, dayMonth, daysBetween, fullDate, today } from '@/lib/dates';
 import { factsFor } from '@/lib/facts';
+import { signer } from '@/lib/frame';
 import { mark, rupees, strangers } from '@/lib/match';
 import { paperFine } from '@/lib/paper';
 import { isMain } from '@/lib/langs';
@@ -187,6 +188,8 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
   if (!l.reply) return null;
   const { reply } = l;
   const facts = factsFor(l);
+  const name = signer(l);
+  const edit = () => { setText(reply.body); setSheet('edit'); };
   const odd = strangers(text, { ...facts, recipient: [facts.recipient, l.raw.recipient.value].filter(Boolean).join(' ') }).filter((x) => /\d|blank/.test(x)).map((x) => (x.startsWith('date ') ? t('एक तारीख़', 'a date') : x));
   const item = t(l.info.item);
   const attach = l.answer === 'yes' && l.info.action !== 'answer';
@@ -198,6 +201,12 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
           <div className="row"><span className="round w vio"><I.Mail /></span><span className="grow"><b className="b">{reply.subject}</b><br /><span className="small soft">{t(`${l.raw.sender.value ?? 'कंपनी'} को`, `To ${l.raw.sender.value ?? 'the company'}`)}</span></span></div>
           <p className="reply" lang={l.info.letterLang}>{mark(reply.body, facts).map((m, i) => (m.fact ? <b key={i}>{m.text}</b> : m.text))}</p>
           <p className="row small" style={{ gap: 8, color: 'var(--deep)' }}><I.Check />{t(`${reply.checked} बातें चिट्ठी से मिलाई गईं`, `${reply.checked} facts matched with the letter`)}</p>
+          {(name ? reply.body.trimEnd().endsWith(name) : !reply.changed) && (
+            <div className="row signed">
+              <p className="grow small">{name ? t(`${name}: यह नाम चिट्ठी पर लिखा है।`, `${name} is the name on the letter.`) : t('आख़िर में अपना नाम लिख दें।', 'Add your name at the end.')}</p>
+              <button className="pill s" onClick={edit}>{t('बदलें', 'Change it')}</button>
+            </div>
+          )}
         </section>
         {attach && (
           <button className={`${l.paper && paperFine(l.paper) ? 'tint' : 'warnbox'} row tap`} style={{ borderRadius: 20, padding: '12px 16px' }} onClick={() => go({ at: 'paper', id: l.id })}>
@@ -213,7 +222,7 @@ export function ReplyScreen({ letter: l, go, back, update }: LetterProps) {
           {reply.leftOut && <p className="small b" style={{ color: 'var(--deep)' }}>{t('आपकी कही कुछ बात इसमें नहीं आई। आप ख़ुद जोड़ सकते हैं।', 'Some of what you said is not in here. You can add it yourself.')}</p>}
         </section>
         <Hear text={meaning} />
-        <button className="btn mid" onClick={() => { setText(reply.body); setSheet('edit'); }}><I.Pen />{t('बदलें', 'Change it')}</button>
+        <button className="btn mid" onClick={edit}><I.Pen />{t('बदलें', 'Change it')}</button>
       </main>
       <div className="acts"><button className="btn" onClick={() => setSheet('remind')}><I.Bell />{t('याद दिलाएँ', 'Remind me')}</button><button className="btn main" onClick={() => setSheet('send')}><I.Send />{t('अभी भेजें', 'Send it now')}</button></div>
       {sheet === 'remind' && <Remind letter={l} close={() => setSheet(null)} />}
