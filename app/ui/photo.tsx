@@ -43,7 +43,7 @@ export function Camera({ title, back, take, children }: { title: string; back: (
         {cam === 'off' && <p style={{ position: 'relative', padding: 32, fontSize: 17 }}>{t('कैमरा नहीं खुला। नीचे से फ़ोटो या PDF चुनें।', 'The camera did not open. Choose a photo or PDF below.')}</p>}
         <Corners />
       </div>
-      <p className="soft" style={{ textAlign: 'center', fontSize: 14, lineHeight: '21px' }}>{t('पढ़ने के लिए फ़ोटो Sarvam को जाएगी। वहाँ 45 दिन तक रह सकती है।', 'The photo goes to Sarvam to be read. It may stay there for 45 days.')}</p>
+      <p className="soft" style={{ textAlign: 'center', fontSize: 14, lineHeight: '21px' }}>{t('पढ़ने के लिए फ़ोटो भारत की AI कंपनी Sarvam को जाएगी। वहाँ 45 दिन तक रह सकती है।', 'The photo goes to Sarvam, an Indian AI company, to be read. It may stay there for 45 days.')}</p>
       <div className="row picks">
         <button className="pick" onClick={() => gallery.current?.click()}><span><I.Picture /></span>{t('गैलरी', 'Gallery')}</button>
         <button className="shutter" disabled={cam !== 'on'} onClick={snap} aria-label={t('फ़ोटो लें', 'Take the photo')} />

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Both, Info } from '@/lib/types';
 import * as I from './icons';
 import { Logo, Opening } from './logo';
+import { daysBetween, today } from '@/lib/dates';
 import { onPhone } from '@/lib/phone';
 import { LangList, useT } from './parts';
 
@@ -14,6 +15,7 @@ const KINDS: { kind: Kind; name: Both; eg: Both; art: string; sample: string }[]
   { kind: 'other', name: { hi: 'कुछ और', en: 'Other' }, eg: { hi: 'कोई भी चिट्ठी', en: 'Any other letter' }, art: 'pile', sample: '18' },
 ];
 const LAST = 4;
+const SHOWN_DATE = '2027-01-06'; // The last date in the letter the tour shows. It is the health claim sample.
 
 /** A short scene that plays once, or keeps going. A still takes its place if the film cannot play, or if less motion is asked for. */
 function Film({ name, wait = 0, loop = false }: { name: string; wait?: number; loop?: boolean }) {
@@ -61,6 +63,7 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
     return () => window.removeEventListener('keydown', key);
   }, [stuck]);
   const mine = KINDS.find((k) => k.kind === kind);
+  const left = Math.max(0, daysBetween(today(), SHOWN_DATE));
 
   const words: { title: string; note: string }[] = [
     { title: t('कोई चिट्ठी टाल रहे हैं?', 'Putting off a letter?'), note: t('आज उसका जवाब भेज देते हैं। पहले भाषा चुनें।', 'Let’s send the reply today. First, choose your language.') },
@@ -72,7 +75,7 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
   const tips = [
     [<I.Page key="i" />, t('पूरा पन्ना दिखे, रोशनी अच्छी हो', 'Show the whole page, in good light')],
     [<I.Lock key="i" />, t('जो निजी हो उसे पहले ढक दें', 'Cover anything private first')],
-    [<I.Ask key="i" />, t('फ़ोटो पढ़ने के लिए Sarvam को जाती है और वहाँ 45 दिन तक रह सकती है', 'The photo goes to Sarvam to be read and may stay there for 45 days')],
+    [<I.Ask key="i" />, t('फ़ोटो पढ़ने के लिए भारत की AI कंपनी Sarvam को जाती है और वहाँ 45 दिन तक रह सकती है', 'The photo goes to Sarvam, an Indian AI company, to be read and may stay there for 45 days')],
   ] as const;
 
   return (
@@ -96,8 +99,8 @@ export function Start({ done, first = false }: { done: (then: string) => void; f
         {step === 1 && (
           <div className="float a card">
             <span className="small soft">{t('बुधवार तक का समय है', 'You have until Wednesday')}</span>
-            <span className="row until"><b className="b" style={{ fontSize: 21, lineHeight: '28px' }}>{t('6 जनवरी', '6 January')}</b><b className="b small vio">{t('12 दिन बाकी', '12 days left')}</b></span>
-            <span className="bars" style={{ height: 16, marginTop: 6 }}>{Array.from({ length: 21 }, (_, i) => <i key={i} className={i < 9 ? 'gone' : ''} style={{ animationDelay: `${2.5 + i * 0.03}s` }} />)}</span>
+            <span className="row until"><b className="b" style={{ fontSize: 21, lineHeight: '28px' }}>{t('6 जनवरी', '6 January')}</b>{left > 0 && <b className="b small vio num">{t(`${left} दिन बाकी`, left === 1 ? '1 day left' : `${left} days left`)}</b>}</span>
+            <span className="bars" style={{ height: 16, marginTop: 6 }}>{Array.from({ length: 21 }, (_, i) => <i key={i} className={i < 21 - left ? 'gone' : ''} style={{ animationDelay: `${2.5 + i * 0.03}s` }} />)}</span>
           </div>
         )}
         {step === 2 && (
