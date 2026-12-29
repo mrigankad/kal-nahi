@@ -15,7 +15,7 @@ npm run dev
 
 Open http://localhost:3040. The first visit starts with a short tour. At the end, choose **See a sample**.
 
-Seven sample letters are included: a health claim, an electricity bill, a bank KYC notice, a Hindi letter, one with a smudged number, one with two dates and one that looks fake. Each was read once and saved, so opening them costs nothing. Writing a reply, speaking and listening need a key.
+Eight sample letters are included: a health claim, an electricity bill, a bank KYC notice, a Hindi letter, a Tamil letter, one with a smudged number, one with two dates and one that looks fake. Each was read once and saved, so opening them costs nothing. Writing a reply, speaking and listening need a key.
 
 ## 2. Add your Sarvam key
 
