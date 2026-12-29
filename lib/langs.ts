@@ -29,3 +29,17 @@ const BY: Record<Exclude<Lang, Main>, RegExp> = {
 };
 /** True when the English gives a last date or a number of days, and the translation still says so. Lines with no limit always pass. */
 export const keepsLimit = (en: string, to: string, l: Lang) => isMain(l) || !/\b(?:by|before|within)\s+(?:the\s+)?\d/i.test(en) || BY[l].test(to);
+
+/** "Rupees" in each language, and what it becomes before an ending. The voice reads the sign ₹ as the English word everywhere but in Hindi. */
+const RUPEES: Record<Exclude<Lang, Main>, { word: string; ends?: [RegExp, string] }> = {
+  bn: { word: 'টাকা', ends: [/টাকা-?\s?এর/g, 'টাকার'] }, mr: { word: 'रुपये', ends: [/रुपये\s?(?=च)/g, 'रुपयां'] }, te: { word: 'రూపాయల', ends: [/రూపాయల(?=\s*(?:[.,;!?)]|$))/g, 'రూపాయలు'] },
+  ta: { word: 'ரூபாய்', ends: [/ரூபாய்-/g, 'ரூபாய்'] }, gu: { word: 'રૂપિયા' }, kn: { word: 'ರೂಪಾಯಿ', ends: [/ರೂಪಾಯಿ\s?ರ(?=\s|$)/g, 'ರೂಪಾಯಿಯ'] },
+  ml: { word: 'രൂപ', ends: [/രൂപ-ന്(?=\s|$)/g, 'രൂപയ്ക്ക്'] }, pa: { word: 'ਰੁਪਏ' }, or: { word: 'ଟଙ୍କା' },
+};
+/** The same text, written the way the voice should say it. */
+export function aloud(text: string, l: Lang) {
+  if (isMain(l)) return text;
+  const { word, ends } = RUPEES[l];
+  const t = text.replace(/₹\s?(\d[\d,]*(?:\.\d+)?)/g, `$1 ${word}`);
+  return ends ? t.replace(...ends) : t;
+}

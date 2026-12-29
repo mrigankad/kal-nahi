@@ -1,5 +1,5 @@
 import 'server-only';
-import { LANGS, type Lang } from './langs';
+import { aloud, LANGS, type Lang } from './langs';
 import { meant } from './spoken';
 import type { Box, Line } from './types';
 
@@ -157,7 +157,7 @@ export async function dictate(audio: Blob, name: string, names: string[] = []): 
 
 /** Bulbul. Text to an MP3. */
 export async function speak(text: string, lang: Lang): Promise<Uint8Array<ArrayBuffer>> {
-  const r = await json('/text-to-speech', { text, language_code: LANGS[lang].code, model: 'bulbul:v4-flash', speaker: LANGS[lang].voice, output_audio_codec: 'mp3', pace: 0.95, enable_preprocessing: true }, 30_000);
+  const r = await json('/text-to-speech', { text: aloud(text, lang), language_code: LANGS[lang].code, model: 'bulbul:v4-flash', speaker: LANGS[lang].voice, output_audio_codec: 'mp3', pace: 0.95, enable_preprocessing: true }, 30_000);
   return Uint8Array.from(Buffer.from(r.audios[0], 'base64'));
 }
 

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { dayMonth, weekday } from '../lib/dates';
-import { guess, inScript, isMain, keepsLimit, LANGS, type Lang } from '../lib/langs';
+import { aloud, guess, inScript, isMain, keepsLimit, LANGS, type Lang } from '../lib/langs';
 import { datesIn, numbersIn, strangers, type Facts } from '../lib/match';
 import { finder } from '../lib/words';
 import { collect } from '../scripts/words.mjs';
@@ -71,4 +71,25 @@ describe('a last date stays a last date', () => {
   it('refuses "on 9 February" for "by 9 February"', () => expect(keepsLimit('Send it by 9 February.', '৯ ফেব্রুয়ারি জমা দিন।', 'bn')).toBe(false));
   it('accepts "by"', () => expect(keepsLimit('Send it by 9 February.', '৯ ফেব্রুয়ারির মধ্যে জমা দিন।', 'bn')).toBe(true));
   it('leaves other lines alone', () => expect(keepsLimit('The bank wants your papers', 'ব্যাংক কাগজ চায়', 'bn')).toBe(true));
+});
+
+describe('amounts read aloud', () => {
+  it.each(others)('says rupees in %s, not in English', (l) => {
+    const said = aloud('₹64,200', l);
+    expect(said).toMatch(/^64,200 \S+$/);
+    expect(inScript(said, l)).toBe(true);
+  });
+  it('joins the endings', () => {
+    expect(aloud('₹2,340-এর বিল', 'bn')).toBe('2,340 টাকার বিল');
+    expect(aloud('₹2,340 चे बिल', 'mr')).toBe('2,340 रुपयांचे बिल');
+    expect(aloud('₹2,340-க்கு பில்', 'ta')).toBe('2,340 ரூபாய்க்கு பில்');
+    expect(aloud('₹2,340 బిల్లు', 'te')).toBe('2,340 రూపాయల బిల్లు');
+    expect(aloud('మొత్తం ₹2,340.', 'te')).toBe('మొత్తం 2,340 రూపాయలు.');
+    expect(aloud('₹2,340 ರ ಬಿಲ್', 'kn')).toBe('2,340 ರೂಪಾಯಿಯ ಬಿಲ್');
+    expect(aloud('₹2,340-ന് ഒരു ബിൽ', 'ml')).toBe('2,340 രൂപയ്ക്ക് ഒരു ബിൽ');
+  });
+  it('leaves Hindi and English as they are', () => {
+    expect(aloud('रकम ₹64,200 है।', 'hi')).toBe('रकम ₹64,200 है।');
+    expect(aloud('for ₹64,200.', 'en')).toBe('for ₹64,200.');
+  });
 });
