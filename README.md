@@ -10,7 +10,7 @@ Take a photo of an official letter. Kal Nahi shows what it wants and by when,<br
 
 <a href="https://cdn.jsdelivr.net/gh/mrigankad/kal-nahi@v0.2.0/docs/media/kal-nahi-film.mp4"><img src="docs/media/hero.webp" alt="Letters pile up in a drawer, the days run out, and then Kal Nahi reads one, matches every fact and writes the reply. Click to watch the 72 second film with sound." width="100%"></a>
 
-<sub>Click for the full film, 72 seconds, with sound</sub>
+<sub>Click for the short film, 72 seconds, with sound. <a href="https://youtu.be/2GU1akBgNKg">The full story of version 0.3 is on YouTube, 2 minutes 53 seconds</a></sub>
 
 </div>
 
